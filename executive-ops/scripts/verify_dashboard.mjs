@@ -117,10 +117,27 @@ const pubJsonPath = path.join(EXEC_OPS_DIR, "data", "public_overview.json");
 const pubJsPath = path.join(EXEC_OPS_DIR, "data", "public_overview.js");
 const vaultJsonPath = path.join(EXEC_OPS_DIR, "data", "protected_vault.json");
 const vaultJsPath = path.join(EXEC_OPS_DIR, "data", "protected_vault.js");
+const museJsonPath = path.join(EXEC_OPS_DIR, "data", "muse_layer.json");
+const museJsPath = path.join(EXEC_OPS_DIR, "data", "muse_layer.js");
 const dashHtmlPath = path.join(EXEC_OPS_DIR, "index.html");
+const deckHtmlPath = path.join(EXEC_OPS_DIR, "deck", "index.html");
+const pdfExportPath = path.join(EXEC_OPS_DIR, "exports", "muse-agent-layer-sep-nov-2026.pdf");
+const pptxExportPath = path.join(EXEC_OPS_DIR, "exports", "muse-agent-layer-sep-nov-2026.pptx");
 const rootHtmlPath = path.join(SITE_ROOT, "index.html");
 
-for (const p of [pubJsonPath, pubJsPath, vaultJsonPath, vaultJsPath, dashHtmlPath, rootHtmlPath]) {
+for (const p of [
+  pubJsonPath,
+  pubJsPath,
+  vaultJsonPath,
+  vaultJsPath,
+  museJsonPath,
+  museJsPath,
+  dashHtmlPath,
+  deckHtmlPath,
+  pdfExportPath,
+  pptxExportPath,
+  rootHtmlPath,
+]) {
   assert.ok(fs.existsSync(p), `Missing required file: ${p}`);
 }
 
@@ -169,6 +186,37 @@ for (const k of ["salt", "nonce", "mac", "ct"]) {
 }
 assert.ok(!/\bOPS-\d{3}\b/.test(vaultJsonRaw), "Plaintext task ID leaked inside protected_vault.json");
 
+// 3b. Validate muse_layer parity, schema, and PDF/PPTX/deck/agent artifacts
+const museJsonRaw = fs.readFileSync(museJsonPath, "utf8");
+const museJsRaw = fs.readFileSync(museJsPath, "utf8");
+const museData = JSON.parse(museJsonRaw);
+const musePrefix = "window.MUSE_AGENT_DATA = ";
+assert.ok(museJsRaw.startsWith(musePrefix), "muse_layer.js missing window.MUSE_AGENT_DATA prefix");
+assert.deepEqual(JSON.parse(museJsRaw.slice(musePrefix.length).replace(/;\s*$/, "")), museData);
+assert.ok(Array.isArray(museData.tierMapping) && museData.tierMapping.length === 4, "muse_layer.json tierMapping.length must === 4");
+assert.ok(Array.isArray(museData.kpiCategories) && museData.kpiCategories.length === 5, "muse_layer.json kpiCategories.length must === 5");
+assert.ok(Array.isArray(museData.agents) && museData.agents.length === 6, "muse_layer.json agents.length must === 6");
+assert.ok(Array.isArray(museData.slides) && museData.slides.length === 8, "muse_layer.json slides.length must === 8");
+
+const agentPages = [];
+for (const ag of museData.agents) {
+  assert.ok(typeof ag.slug === "string" && ag.slug.length > 0, "Agent missing slug");
+  assert.ok(typeof ag.narrative === "string" && ag.narrative.trim().length > 0, `Agent '${ag.slug}' missing non-empty narrative`);
+  assert.ok(Array.isArray(ag.sop) && ag.sop.length >= 4, `Agent '${ag.slug}' sop.length must be >= 4`);
+  assert.ok(Array.isArray(ag.datedMetrics) && ag.datedMetrics.length >= 2, `Agent '${ag.slug}' datedMetrics.length must be >= 2`);
+  const agentHtmlPath = path.join(EXEC_OPS_DIR, "agents", ag.slug, "index.html");
+  assert.ok(fs.existsSync(agentHtmlPath), `Missing agent case-study page: ${agentHtmlPath}`);
+  agentPages.push({ slug: ag.slug, path: agentHtmlPath, text: fs.readFileSync(agentHtmlPath, "utf8") });
+}
+
+const pdfBuf = fs.readFileSync(pdfExportPath);
+assert.ok(pdfBuf.subarray(0, 5).toString("ascii") === "%PDF-", "PDF export must start with %PDF-");
+assert.ok(pdfBuf.length > 5000, `PDF export size must be > 5000 bytes, got ${pdfBuf.length}`);
+
+const pptxBuf = fs.readFileSync(pptxExportPath);
+assert.ok(pptxBuf.subarray(0, 2).toString("ascii") === "PK", "PPTX export must start with PK");
+assert.ok(pptxBuf.length > 15000, `PPTX export size must be > 15000 bytes, got ${pptxBuf.length}`);
+
 // 4. Validate root index.html integration cleanly preserves existing sections
 const rootHtml = fs.readFileSync(rootHtmlPath, "utf8");
 const navMatches = rootHtml.match(/href="executive-ops\/"/g) || [];
@@ -190,19 +238,33 @@ for (const cardTitle of [
 ]) {
   assert.ok(rootHtml.includes(cardTitle), `Root index.html missing workstream card: ${cardTitle}`);
 }
+for (const museToken of [
+  "Muse Agent Layer",
+  "executive-ops/#muse-layer",
+  "executive-ops/#agents",
+  "executive-ops/deck/",
+]) {
+  assert.ok(rootHtml.includes(museToken), `Root index.html missing expected Muse token: ${museToken}`);
+}
 
 // 5. Validate HTML DOM IDs, inline JS syntax, and zero dev/task leaks on public HTML
 const dashHtml = fs.readFileSync(dashHtmlPath, "utf8");
+const deckHtml = fs.readFileSync(deckHtmlPath, "utf8");
 for (const reqId of [
   'id="model"',
   'id="strategy"',
   'id="workstreams"',
+  'id="muse-layer"',
+  'id="agents"',
+  'id="deck"',
   'id="vault-section"',
   'id="vault-locked-card"',
   'id="vault-unlocked-panel"',
   'id="pub-tokens-total"',
   'id="pub-cache-hit"',
   'id="public-workstreams-tbody"',
+  "exports/muse-agent-layer-sep-nov-2026.pdf",
+  "exports/muse-agent-layer-sep-nov-2026.pptx",
 ]) {
   assert.ok(dashHtml.includes(reqId), `executive-ops/index.html missing required element ${reqId}`);
 }
@@ -230,8 +292,21 @@ function validateHtmlDomAndScripts(htmlText, label, minScripts) {
 
 const dashChecks = validateHtmlDomAndScripts(dashHtml, "executive-ops/index.html", 2);
 const rootChecks = validateHtmlDomAndScripts(rootHtml, "Personal-Website/index.html", 2);
-const inlineScriptsChecked = dashChecks.scriptsChecked + rootChecks.scriptsChecked;
-const referencedIds = [...dashChecks.referencedIds, ...rootChecks.referencedIds];
+const deckChecks = validateHtmlDomAndScripts(deckHtml, "executive-ops/deck/index.html", 2);
+const agentChecks = agentPages.map((ap) =>
+  validateHtmlDomAndScripts(ap.text, `executive-ops/agents/${ap.slug}/index.html`, 2)
+);
+const inlineScriptsChecked =
+  dashChecks.scriptsChecked +
+  rootChecks.scriptsChecked +
+  deckChecks.scriptsChecked +
+  agentChecks.reduce((acc, c) => acc + c.scriptsChecked, 0);
+const referencedIds = [
+  ...dashChecks.referencedIds,
+  ...rootChecks.referencedIds,
+  ...deckChecks.referencedIds,
+  ...agentChecks.flatMap((c) => c.referencedIds),
+];
 
 // 6. Strict Privacy, NDA Confidentiality & Public Jargon Gate
 const FORBIDDEN_ALL = [
@@ -249,6 +324,8 @@ const FORBIDDEN_ALL = [
   /Rental call sheet/i,
   /Mover Quotes/i,
   /SECRET_BALANCE/i,
+  /9285257/,
+  /\bChase\s+late\s+fee\b/i,
 ];
 
 const FORBIDDEN_PUBLIC_ONLY = [
@@ -263,6 +340,14 @@ const allFiles = [
   { name: "executive-ops/index.html", text: dashHtml, publicOnly: true },
   { name: "executive-ops/data/public_overview.json", text: pubJsonRaw, publicOnly: true },
   { name: "executive-ops/data/public_overview.js", text: pubJsRaw, publicOnly: true },
+  { name: "executive-ops/data/muse_layer.json", text: museJsonRaw, publicOnly: true },
+  { name: "executive-ops/data/muse_layer.js", text: museJsRaw, publicOnly: true },
+  { name: "executive-ops/deck/index.html", text: deckHtml, publicOnly: true },
+  ...agentPages.map((ap) => ({
+    name: `executive-ops/agents/${ap.slug}/index.html`,
+    text: ap.text,
+    publicOnly: true,
+  })),
   { name: "executive-ops/data/protected_vault.json", text: vaultJsonRaw, publicOnly: false },
   { name: "executive-ops/data/protected_vault.js", text: vaultJsRaw, publicOnly: false },
   { name: "Personal-Website/index.html", text: rootHtml, publicOnly: true },

@@ -101,15 +101,18 @@
         <span class="text-slate-300">/</span>
         <span class="text-xs font-semibold uppercase tracking-widest text-slate-600">AI Operating Model</span>
       </div>
-      <div class="hidden md:flex items-center space-x-7">
-        <a href="#model" class="nav-link text-sm font-medium">Operating Model</a>
-        <a href="#strategy" class="nav-link text-sm font-medium">Strategy</a>
-        <a href="#workstreams" class="nav-link text-sm font-medium">Workstreams</a>
-        <a href="#vault-section" class="nav-link text-sm font-medium inline-flex items-center gap-1.5">
+      <div class="hidden md:flex items-center space-x-5">
+        <a href="#model" class="nav-link text-sm font-medium whitespace-nowrap">Operating Model</a>
+        <a href="#strategy" class="nav-link text-sm font-medium whitespace-nowrap">Strategy</a>
+        <a href="#workstreams" class="nav-link text-sm font-medium whitespace-nowrap">Workstreams</a>
+        <a href="#muse-layer" class="nav-link text-sm font-medium whitespace-nowrap">Muse Layer</a>
+        <a href="#agents" class="nav-link text-sm font-medium whitespace-nowrap">Agents</a>
+        <a href="#deck" class="nav-link text-sm font-medium whitespace-nowrap">Deck</a>
+        <a href="#vault-section" class="nav-link text-sm font-medium inline-flex items-center gap-1.5 whitespace-nowrap">
           <svg class="w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0110 0v4"></path></svg>
           <span>Detailed Tracker</span>
         </a>
-        <a href="../" class="px-4 py-1.5 text-sm font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-full hover:text-slate-900 hover:border-slate-300 transition-all">&larr; Personal Site</a>
+        <a href="../" class="px-4 py-1.5 text-sm font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-full hover:text-slate-900 hover:border-slate-300 transition-all whitespace-nowrap">&larr; Personal Site</a>
       </div>
       <div class="md:hidden">
         <button id="mobile-menu-button" aria-label="Toggle mobile menu" class="text-slate-600 hover:text-slate-900 focus:outline-none p-2">
@@ -121,6 +124,9 @@
       <a href="#model" class="block text-slate-600 hover:bg-slate-50 hover:text-slate-900 px-6 py-3.5 text-sm font-medium border-b border-slate-100">Operating Model</a>
       <a href="#strategy" class="block text-slate-600 hover:bg-slate-50 hover:text-slate-900 px-6 py-3.5 text-sm font-medium border-b border-slate-100">Strategy</a>
       <a href="#workstreams" class="block text-slate-600 hover:bg-slate-50 hover:text-slate-900 px-6 py-3.5 text-sm font-medium border-b border-slate-100">Workstreams</a>
+      <a href="#muse-layer" class="block text-slate-600 hover:bg-slate-50 hover:text-slate-900 px-6 py-3.5 text-sm font-medium border-b border-slate-100">Muse Layer</a>
+      <a href="#agents" class="block text-slate-600 hover:bg-slate-50 hover:text-slate-900 px-6 py-3.5 text-sm font-medium border-b border-slate-100">Agents</a>
+      <a href="#deck" class="block text-slate-600 hover:bg-slate-50 hover:text-slate-900 px-6 py-3.5 text-sm font-medium border-b border-slate-100">Deck</a>
       <a href="#vault-section" class="block text-slate-600 hover:bg-slate-50 hover:text-slate-900 px-6 py-3.5 text-sm font-medium border-b border-slate-100">Detailed Tracker (Protected)</a>
       <a href="../" class="block text-slate-900 font-semibold hover:bg-slate-50 px-6 py-3.5 text-sm">&larr; Back to Personal Site</a>
     </div>
@@ -516,10 +522,69 @@
       </div>
     </section>
 
-    <!-- Section 4: Password-Protected Detailed Dashboard -->
+    <!-- Section 4: Muse Agent Layer (Lotus) & Impact KPIs -->
+    <section id="muse-layer" class="py-16 border-b border-slate-200">
+      <div class="flex items-center gap-4 mb-3">
+        <h2 class="text-2xl md:text-3xl font-serif font-semibold text-slate-900">4. Muse Agent Layer (Lotus) &amp; Impact KPIs</h2>
+        <div class="h-px bg-gradient-to-r from-slate-200 to-transparent flex-grow"></div>
+      </div>
+      <p class="text-slate-600 max-w-3xl mb-8">
+        Operating alongside the Antigravity build system across Tiers 0&ndash;3, Lotus (Muse) manages daily executive rhythm under strict live-verification discipline and exact-text approval gates&mdash;never sending external messages or committing bookings without explicit confirmation.
+      </p>
+
+      <div id="muse-tier-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8"></div>
+      <div id="muse-kpi-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- Section 5: Agent Case Studies -->
+    <section id="agents" class="py-16 border-b border-slate-200">
+      <div class="flex items-center gap-4 mb-3">
+        <h2 class="text-2xl md:text-3xl font-serif font-semibold text-slate-900">5. Agent Case Studies</h2>
+        <div class="h-px bg-gradient-to-r from-slate-200 to-transparent flex-grow"></div>
+      </div>
+      <p class="text-slate-600 max-w-3xl mb-8">
+        Clicking any public agent card below opens its dedicated case-study page detailing its Narrative, Standard Operating Procedure (SOP), and Dated Impact Metrics.
+      </p>
+
+      <div id="agents-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- Section 6: Exportable 8-Slide Executive Briefing -->
+    <section id="deck" class="py-16 border-b border-slate-200">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="flex items-center gap-4 mb-3">
+            <h2 class="text-2xl md:text-3xl font-serif font-semibold text-slate-900">6. Exportable 8-Slide Executive Briefing</h2>
+            <div class="h-px bg-gradient-to-r from-slate-200 to-transparent flex-grow hidden sm:block"></div>
+          </div>
+          <p class="text-slate-600 max-w-3xl">
+            Preview the Sep&ndash;Nov 2026 Muse Agent Layer &amp; Impact KPIs briefing inline, open full-screen presenter mode, or download canonical PDF and PowerPoint exports.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <a id="btn-download-pdf" href="exports/muse-agent-layer-sep-nov-2026.pdf" download="muse-agent-layer-sep-nov-2026.pdf" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-full hover:border-slate-300 hover:text-slate-900 shadow-sm transition-all">Download PDF</a>
+          <a id="btn-download-pptx" href="exports/muse-agent-layer-sep-nov-2026.pptx" download="muse-agent-layer-sep-nov-2026.pptx" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-full hover:border-slate-300 hover:text-slate-900 shadow-sm transition-all">Download PPTX</a>
+          <a href="deck/" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-full shadow-sm transition-all">Open Full-Screen Deck &rarr;</a>
+        </div>
+      </div>
+
+      <div class="glass-card overflow-hidden">
+        <div class="px-5 py-3.5 bg-slate-50/80 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div id="exec-deck-pills" class="flex flex-wrap items-center gap-1.5"></div>
+          <div class="flex items-center gap-2">
+            <span id="exec-deck-counter" class="text-xs font-semibold text-slate-500 tnum mr-1">Slide 1 / 8</span>
+            <button type="button" id="exec-deck-prev" class="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors">&larr; Prev</button>
+            <button type="button" id="exec-deck-next" class="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors">Next &rarr;</button>
+          </div>
+        </div>
+        <div id="exec-deck-stage" class="p-6 md:p-8 min-h-[280px] bg-white"></div>
+      </div>
+    </section>
+
+    <!-- Section 7: Password-Protected Detailed Dashboard -->
     <section id="vault-section" class="pt-16">
       <div class="flex items-center gap-4 mb-3">
-        <h2 class="text-2xl md:text-3xl font-serif font-semibold text-slate-900">4. Detailed Operations &amp; P0–P5 Tracker</h2>
+        <h2 class="text-2xl md:text-3xl font-serif font-semibold text-slate-900">7. Detailed Operations &amp; P0–P5 Tracker</h2>
         <div class="h-px bg-gradient-to-r from-slate-200 to-transparent flex-grow"></div>
       </div>
       <p class="text-slate-600 max-w-3xl mb-8">
@@ -685,6 +750,7 @@
 
   <script src="data/public_overview.js"></script>
   <script src="data/protected_vault.js"></script>
+  <script src="data/muse_layer.js"></script>
   <script>
     (function (global) {
       const K = new Uint32Array([
@@ -850,6 +916,10 @@
       const pubState = {
         overview: window.EXEC_OPS_PUBLIC || null
       };
+      const museState = {
+        data: window.MUSE_AGENT_DATA || null,
+        slideIdx: 0
+      };
       const vaultState = {
         envelope: window.EXEC_OPS_VAULT || null,
         data: null,
@@ -996,6 +1066,133 @@
             '</tr>'
           );
         }).join("");
+      }
+
+      const KPI_ACCENT_STYLES = {
+        blue: { border: "border-t-blue-600", badge: "bg-blue-50 text-blue-700 border-blue-200", dot: "bg-blue-600" },
+        emerald: { border: "border-t-emerald-600", badge: "bg-emerald-50 text-emerald-700 border-emerald-200", dot: "bg-emerald-600" },
+        indigo: { border: "border-t-indigo-600", badge: "bg-indigo-50 text-indigo-700 border-indigo-200", dot: "bg-indigo-600" },
+        amber: { border: "border-t-amber-500", badge: "bg-amber-50 text-amber-800 border-amber-200", dot: "bg-amber-500" },
+        slate: { border: "border-t-slate-600", badge: "bg-slate-100 text-slate-700 border-slate-200", dot: "bg-slate-500" }
+      };
+
+      function renderExecDeckSlide(museData) {
+        const slides = (museData && Array.isArray(museData.slides)) ? museData.slides : [];
+        const stageEl = document.getElementById("exec-deck-stage");
+        const pillsEl = document.getElementById("exec-deck-pills");
+        const counterEl = document.getElementById("exec-deck-counter");
+        const prevBtn = document.getElementById("exec-deck-prev");
+        const nextBtn = document.getElementById("exec-deck-next");
+        if (!slides.length) {
+          stageEl.innerHTML = '<p class="text-sm text-slate-500">Deck slides unavailable.</p>';
+          pillsEl.innerHTML = "";
+          counterEl.textContent = "Slide 0 / 0";
+          return;
+        }
+
+        const idx = Math.max(0, Math.min(museState.slideIdx, slides.length - 1));
+        museState.slideIdx = idx;
+        const slide = slides[idx];
+
+        counterEl.textContent = "Slide " + (idx + 1) + " / " + slides.length;
+        prevBtn.disabled = idx === 0;
+        prevBtn.classList.toggle("opacity-40", idx === 0);
+        nextBtn.disabled = idx === slides.length - 1;
+        nextBtn.classList.toggle("opacity-40", idx === slides.length - 1);
+
+        pillsEl.innerHTML = slides.map(function (s, sIdx) {
+          const active = sIdx === idx;
+          const cls = active
+            ? "bg-slate-900 text-white border-slate-900"
+            : "bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:text-slate-900";
+          return '<button type="button" data-slide-idx="' + sIdx + '" class="px-2.5 py-1 text-xs font-semibold rounded-md border transition-colors ' + cls + '">' + escapeHtml(s.number || (sIdx + 1)) + '</button>';
+        }).join("");
+
+        const bulletsHtml = (slide.bullets || []).map(function (b) {
+          return '<li class="flex items-start gap-2.5 text-sm text-slate-700 leading-relaxed"><span class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span><span>' + escapeHtml(b) + '</span></li>';
+        }).join("");
+
+        stageEl.innerHTML =
+          '<div class="flex flex-wrap items-center justify-between gap-2 mb-3">' +
+            '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200">' + escapeHtml(slide.eyebrow || "Briefing") + '</span>' +
+            '<span class="text-xs font-semibold text-slate-500">' + escapeHtml(slide.callout || "") + '</span>' +
+          '</div>' +
+          '<h3 class="text-xl md:text-2xl font-serif font-semibold text-slate-900 mb-1.5">' + escapeHtml(slide.title) + '</h3>' +
+          '<p class="text-sm text-slate-500 mb-5">' + escapeHtml(slide.subtitle || "") + '</p>' +
+          '<ul class="space-y-2.5">' + bulletsHtml + '</ul>';
+      }
+
+      function renderMuseSections(museData) {
+        if (!museData) return;
+
+        const tierGrid = document.getElementById("muse-tier-grid");
+        const tiers = Array.isArray(museData.tierMapping) ? museData.tierMapping : [];
+        tierGrid.innerHTML = tiers.map(function (t) {
+          return (
+            '<div class="glass-card p-5">' +
+              '<div class="flex items-center justify-between gap-2 mb-2.5">' +
+                '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-900 text-white">' + escapeHtml(t.tier) + '</span>' +
+                '<span class="text-[11px] font-semibold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">' + escapeHtml(t.badge) + '</span>' +
+              '</div>' +
+              '<h3 class="font-semibold text-slate-900 text-sm mb-1.5">' + escapeHtml(t.title) + '</h3>' +
+              '<p class="text-xs text-slate-600 leading-relaxed">' + escapeHtml(t.summary) + '</p>' +
+            '</div>'
+          );
+        }).join("");
+
+        const kpiGrid = document.getElementById("muse-kpi-grid");
+        const kpis = Array.isArray(museData.kpiCategories) ? museData.kpiCategories : [];
+        kpiGrid.innerHTML = kpis.map(function (cat) {
+          const st = KPI_ACCENT_STYLES[cat.accent] || KPI_ACCENT_STYLES.slate;
+          const bulletsHtml = (cat.bullets || []).map(function (b) {
+            return '<li class="flex items-start gap-2 text-xs text-slate-600 leading-relaxed"><span class="w-1.5 h-1.5 rounded-full ' + st.dot + ' mt-1.5 shrink-0"></span><span>' + escapeHtml(b) + '</span></li>';
+          }).join("");
+          return (
+            '<div class="glass-card p-6 border-t-4 ' + st.border + '">' +
+              '<div class="flex items-center justify-between gap-2 mb-2">' +
+                '<h3 class="text-base font-serif font-semibold text-slate-900">' + escapeHtml(cat.title) + '</h3>' +
+              '</div>' +
+              '<p class="inline-block text-[11px] font-semibold px-2.5 py-1 rounded-md border mb-3 ' + st.badge + '">' + escapeHtml(cat.headline) + '</p>' +
+              '<ul class="space-y-2">' + bulletsHtml + '</ul>' +
+            '</div>'
+          );
+        }).join("");
+
+        const agentsGrid = document.getElementById("agents-grid");
+        const agents = Array.isArray(museData.agents) ? museData.agents : [];
+        const publicCards = agents.map(function (ag) {
+          return (
+            '<a href="agents/' + escapeHtml(ag.slug) + '/" class="glass-card p-6 flex flex-col justify-between group hover:border-blue-300 transition-all">' +
+              '<div>' +
+                '<div class="flex items-center justify-between gap-2 mb-3">' +
+                  '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">' + escapeHtml(ag.layerBadge) + '</span>' +
+                  '<span class="text-xs font-semibold text-blue-600 group-hover:translate-x-0.5 transition-transform">Case Study &rarr;</span>' +
+                '</div>' +
+                '<h3 class="text-lg font-serif font-semibold text-slate-900 mb-1">' + escapeHtml(ag.name) + '</h3>' +
+                '<p class="text-xs font-medium text-slate-500 mb-3">' + escapeHtml(ag.role) + '</p>' +
+                '<p class="text-xs text-slate-600 leading-relaxed mb-4">' + escapeHtml(ag.summary) + '</p>' +
+              '</div>' +
+              '<div class="pt-3 border-t border-slate-100 text-[11px] font-semibold text-slate-700 tnum">' + escapeHtml(ag.headlineStats) + '</div>' +
+            '</a>'
+          );
+        }).join("");
+
+        const ndaCard =
+          '<div class="glass-card p-6 flex flex-col justify-between bg-slate-50/70 border-slate-200/90">' +
+            '<div>' +
+              '<div class="flex items-center justify-between gap-2 mb-3">' +
+                '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">Advisory Domain</span>' +
+                '<span class="text-[11px] font-semibold text-slate-400">Protected</span>' +
+              '</div>' +
+              '<h3 class="text-lg font-serif font-semibold text-slate-800 mb-1">Vivid Vision Advisory</h3>' +
+              '<p class="text-xs font-medium text-slate-500 mb-3">Confidential Client Strategy &amp; Operations</p>' +
+              '<p class="text-xs text-slate-500 leading-relaxed mb-4">Strategic advisory execution stays isolated behind strict confidentiality controls; no client names, partner deliverables, or engagement artifacts are published.</p>' +
+            '</div>' +
+            '<div class="pt-3 border-t border-slate-200/80 text-[11px] font-semibold text-slate-500">NDA Firewall Active &mdash; Client Details Excluded</div>' +
+          '</div>';
+
+        agentsGrid.innerHTML = publicCards + ndaCard;
+        renderExecDeckSlide(museData);
       }
 
       function b64ToBytes(b64) {
@@ -1440,8 +1637,37 @@
         renderTracker();
       });
 
+      document.getElementById("exec-deck-prev").addEventListener("click", function () {
+        if (museState.slideIdx > 0) {
+          museState.slideIdx -= 1;
+          renderExecDeckSlide(museState.data);
+        }
+      });
+
+      document.getElementById("exec-deck-next").addEventListener("click", function () {
+        const slides = (museState.data && Array.isArray(museState.data.slides)) ? museState.data.slides : [];
+        if (museState.slideIdx < slides.length - 1) {
+          museState.slideIdx += 1;
+          renderExecDeckSlide(museState.data);
+        }
+      });
+
+      document.getElementById("exec-deck-pills").addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-slide-idx]");
+        if (!btn) return;
+        const nextIdx = Number(btn.getAttribute("data-slide-idx"));
+        if (!Number.isNaN(nextIdx)) {
+          museState.slideIdx = nextIdx;
+          renderExecDeckSlide(museState.data);
+        }
+      });
+
       if (pubState.overview) {
         renderPublicOverview(pubState.overview);
+      }
+
+      if (museState.data) {
+        renderMuseSections(museState.data);
       }
 
       if (window.location.protocol === "http:" || window.location.protocol === "https:") {
@@ -1460,6 +1686,16 @@
           .then(function (freshVault) {
             if (freshVault && freshVault.ct) {
               vaultState.envelope = freshVault;
+            }
+          })
+          .catch(function () {});
+
+        fetch("./data/muse_layer.json", { cache: "no-store" })
+          .then(function (resp) { return resp.ok ? resp.json() : null; })
+          .then(function (freshMuse) {
+            if (freshMuse && Array.isArray(freshMuse.slides)) {
+              museState.data = freshMuse;
+              renderMuseSections(freshMuse);
             }
           })
           .catch(function () {});

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muse Agent Layer: Impact KPIs, Sep–Nov 2026 &mdash; 8-Slide Briefing | Caleb Li</title>
+  <meta name="description" content="Personal Chief of Staff &amp; Execution Layer across the 4-Tier AI Operating Model" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230f172a'/><text x='50' y='65' font-family='serif' font-size='45' font-weight='bold' fill='white' text-anchor='middle'>CL<tspan fill='%232563eb'>.</tspan></text></svg>" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #334155;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tnum { font-variant-numeric: tabular-nums; }
+    .glass-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      box-shadow: 0 12px 30px -15px rgba(15, 23, 42, 0.1);
+    }
+    @media print {
+      @page { size: landscape; margin: 0.4in; }
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .deck-slide {
+        display: flex !important;
+        break-after: page;
+        page-break-after: always;
+        box-shadow: none !important;
+        min-height: 92vh !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <header class="no-print fixed w-full top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+    <nav class="container mx-auto px-6 py-3.5 flex flex-wrap justify-between items-center gap-3 max-w-5xl">
+      <div class="flex items-center gap-2.5">
+        <a href="../../" class="font-serif text-xl font-bold text-slate-900">CL<span class="text-blue-600">.</span></a>
+        <span class="text-slate-300">/</span>
+        <a href="../" class="text-xs font-semibold uppercase tracking-widest text-slate-500 hover:text-slate-900">AI Ops</a>
+        <span class="text-slate-300">/</span>
+        <span class="text-xs font-semibold uppercase tracking-widest text-blue-700">8-Slide Deck</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <a id="deck-download-pdf" href="../exports/muse-agent-layer-sep-nov-2026.pdf" download="muse-agent-layer-sep-nov-2026.pdf" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-full transition-all">
+          Download PDF
+        </a>
+        <a id="deck-download-pptx" href="../exports/muse-agent-layer-sep-nov-2026.pptx" download="muse-agent-layer-sep-nov-2026.pptx" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-full transition-all">
+          Download PPTX
+        </a>
+        <button id="deck-print-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:border-slate-300 rounded-full transition-all">
+          Print View
+        </button>
+        <a href="../" class="inline-flex items-center px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900">&larr; Back</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container mx-auto px-6 md:px-10 pt-24 pb-16 max-w-5xl space-y-6">
+    <div class="no-print flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <button id="deck-prev-btn" type="button" class="px-4 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-full hover:border-slate-300 transition-all">&larr; Previous</button>
+        <button id="deck-next-btn" type="button" class="px-4 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-full hover:border-slate-300 transition-all">Next &rarr;</button>
+        <span id="deck-counter" class="text-xs font-mono text-slate-500 ml-2 tnum">1 / 8</span>
+      </div>
+      <span class="text-xs text-slate-500">Keyboard: Left / Right arrows &bull; Exports share the exact canonical metrics</span>
+    </div>
+
+    <div class="no-print flex flex-wrap gap-2" id="deck-slide-pills">
+        <button type="button" data-slide-jump="0" class="slide-pill px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-white text-slate-600 hover:border-slate-300 tnum">1. Muse Agent Layer: Impact KPIs, Sep–Nov 2026</button>
+        <button type="button" data-slide-jump="1" class="slide-pill px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-white text-slate-600 hover:border-slate-300 tnum">2. The Model</button>
+        <button type="button" data-slide-jump="2" class="slide-pill px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-white text-slate-600 hover:border-slate-300 tnum">3. Where Muse Sits</button>
+        <button type="button" data-slide-jump="3" class="slide-pill px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-white text-slate-600 hover:border-slate-300 tnum">4. KPI Dashboard</button>
+        <button type="button" data-slide-jump="4" class="slide-pill px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-white text-slate-600 hover:border-slate-300 tnum">5. OpenPHR Case Study</button>
+        <button type="button" data-slide-jump="5" class="slide-pill px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-white text-slate-600 hover:border-slate-300 tnum">6. Regulator Escalations &amp; Documented Claims</button>
+        <button type="button" data-slide-jump="6" class="slide-pill px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-white text-slate-600 hover:border-slate-300 tnum">7. Money Closed &amp; Care Coordination</button>
+        <button type="button" data-slide-jump="7" class="slide-pill px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-white text-slate-600 hover:border-slate-300 tnum">8. Governance</button>
+    </div>
+
+    <section id="deck-slides-stage" class="space-y-6">
+      <article class="deck-slide glass-card p-7 md:p-10 border-t-4 border-t-slate-900 flex flex-col justify-between min-h-[420px]" data-slide-index="0">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">Executive AI Operations</span>
+            <span class="text-xs font-mono font-semibold text-slate-400 tnum">Slide 1 of 8</span>
+          </div>
+          <h2 class="text-2xl md:text-4xl font-serif font-bold text-slate-900 tracking-tight mb-3">Muse Agent Layer: Impact KPIs, Sep–Nov 2026</h2>
+          <p class="text-base text-slate-500 mb-6">How Lotus (Muse) operates alongside Antigravity inside Caleb Li&#x27;s 4-Tier AI Operating Model</p>
+          <div class="inline-flex items-center px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs md:text-sm font-semibold mb-6 tnum">
+            Sep–Nov 2026 • $0 Free Tiers Only • Privacy Firewall Enforced
+          </div>
+          <ul class="space-y-3.5">
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">Combines autonomous build engineering (Antigravity) with daily executive Chief-of-Staff rhythm (Muse / Lotus)</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">Strict maker-checker governance: Lotus drafts, checks live pages, and logs; Caleb approves every external send</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">All metrics below reflect verified outcomes across Sep–Nov 2026 — zero invented figures, full client/personal redaction</span>
+          </li>
+          </ul>
+        </div>
+        <div class="pt-6 mt-8 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+          <span>Caleb Li &bull; Muse Agent Layer &amp; 4-Tier AI Operating Model</span>
+          <span class="tnum">Sep–Nov 2026 &bull; Updated 2026-11-29</span>
+        </div>
+      </article>
+      <article class="deck-slide glass-card p-7 md:p-10 border-t-4 border-t-slate-900 flex flex-col justify-between min-h-[420px]" data-slide-index="1">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">Architecture</span>
+            <span class="text-xs font-mono font-semibold text-slate-400 tnum">Slide 2 of 8</span>
+          </div>
+          <h2 class="text-2xl md:text-4xl font-serif font-bold text-slate-900 tracking-tight mb-3">The Model — 4 Tiers + P0–P5</h2>
+          <p class="text-base text-slate-500 mb-6">Separating deterministic preflight, strategic triage, bounded execution, and independent QA</p>
+          <div class="inline-flex items-center px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs md:text-sm font-semibold mb-6 tnum">
+            97.6% High-Speed Compute • 601.7M Tokens Processed • 13 QA Gates
+          </div>
+          <ul class="space-y-3.5">
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">Tier 0 (Deterministic Preflight): zero-/low-cost digests and inbox/health checks skip clean repos and idle queues</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">Tier 1 (Frontier Triage): compact executive summaries allocate attention to the highest-ROI item per cycle</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">Tier 2 (Bounded Execution): vertical leads scope atomic work packages and approval-gated communications</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">Tier 3 (Independent QA): verify on live URLs, Sent folders, and automated regression suites before reporting</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">P0–P5 Prioritization: P0 Release/Risk, P1 Core Audit, P2 Hardening, P3 Tooling, P4 Growth, P5 Horizon</span>
+          </li>
+          </ul>
+        </div>
+        <div class="pt-6 mt-8 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+          <span>Caleb Li &bull; Muse Agent Layer &amp; 4-Tier AI Operating Model</span>
+          <span class="tnum">Sep–Nov 2026 &bull; Updated 2026-11-29</span>
+        </div>
+      </article>
+      <article class="deck-slide glass-card p-7 md:p-10 border-t-4 border-t-slate-900 flex flex-col justify-between min-h-[420px]" data-slide-index="2">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">Agent Placement</span>
+            <span class="text-xs font-mono font-semibold text-slate-400 tnum">Slide 3 of 8</span>
+          </div>
+          <h2 class="text-2xl md:text-4xl font-serif font-bold text-slate-900 tracking-tight mb-3">Where Muse Sits — Tier Mapping</h2>
+          <p class="text-base text-slate-500 mb-6">Lotus operates as Caleb&#x27;s personal Chief of Staff and execution layer across all four tiers</p>
+          <div class="inline-flex items-center px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs md:text-sm font-semibold mb-6 tnum">
+            Personal Chief of Staff &amp; Operating Rhythm Layer
+          </div>
+          <ul class="space-y-3.5">
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">Tier 0 — Deterministic Preflight: scheduled health checks — daily sweep across 3 Gmail accounts, Marketplace buyer watch (2h), weekly growth check-ins, deadline surfacing</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">Tier 1 — Frontier Triage support: compact portfolio summaries for allocation decisions (e.g., weekly OpenPHR engaged sessions vs. target, indexation trend, 1 assigned action)</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">Tier 2 — Bounded Execution: research briefs, draft communications (exact recipient/subject/body approval gate), regulator/complaint filings, evidence packages</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">Tier 3 — Independent QA habit: verify on live pages/sources and Sent folder before reporting; Lotus drafts and verifies, Caleb approves</span>
+          </li>
+          </ul>
+        </div>
+        <div class="pt-6 mt-8 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+          <span>Caleb Li &bull; Muse Agent Layer &amp; 4-Tier AI Operating Model</span>
+          <span class="tnum">Sep–Nov 2026 &bull; Updated 2026-11-29</span>
+        </div>
+      </article>
+      <article class="deck-slide glass-card p-7 md:p-10 border-t-4 border-t-slate-900 flex flex-col justify-between min-h-[420px]" data-slide-index="3">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">Operating Telemetry</span>
+            <span class="text-xs font-mono font-semibold text-slate-400 tnum">Slide 4 of 8</span>
+          </div>
+          <h2 class="text-2xl md:text-4xl font-serif font-bold text-slate-900 tracking-tight mb-3">KPI Dashboard — Operating Scale &amp; Discipline</h2>
+          <p class="text-base text-slate-500 mb-6">Measured executive throughput across mailboxes, commitments, and zero-leak approval gates</p>
+          <div class="inline-flex items-center px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs md:text-sm font-semibold mb-6 tnum">
+            3 Mailboxes • 46–75 Filings/Day • ~36 Goals • 0 Unapproved Sends
+          </div>
+          <ul class="space-y-3.5">
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">3 mailboxes managed under automated daily triage sweeps (archive-only hygiene)</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">46–75 emails/day filed cleanly during daily inbox sweeps without polluting focus time</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">~36 tracked goals and commitments under active lifecycle management</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">0 sends executed without Caleb&#x27;s exact-text approval; 100% of external sends verified directly in Sent</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">Bundled drafts split into separate single-ask approvals; booking/form commitments confirmed explicitly before submission</span>
+          </li>
+          </ul>
+        </div>
+        <div class="pt-6 mt-8 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+          <span>Caleb Li &bull; Muse Agent Layer &amp; 4-Tier AI Operating Model</span>
+          <span class="tnum">Sep–Nov 2026 &bull; Updated 2026-11-29</span>
+        </div>
+      </article>
+      <article class="deck-slide glass-card p-7 md:p-10 border-t-4 border-t-slate-900 flex flex-col justify-between min-h-[420px]" data-slide-index="4">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">Flagship Portfolio Workstream</span>
+            <span class="text-xs font-mono font-semibold text-slate-400 tnum">Slide 5 of 8</span>
+          </div>
+          <h2 class="text-2xl md:text-4xl font-serif font-bold text-slate-900 tracking-tight mb-3">OpenPHR Case Study — Pivot, Phoenix Launch &amp; Indexation</h2>
+          <p class="text-base text-slate-500 mb-6">Coordinating strategic pivot (Lotus) and full-stack Next.js execution &amp; live SEO fixes (Antigravity)</p>
+          <div class="inline-flex items-center px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs md:text-sm font-semibold mb-6 tnum">
+            135 → 148 Indexed • ~886 → ~107 Sitemap • Target 20 Sessions/Wk
+          </div>
+          <ul class="space-y-3.5">
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">Flagship pivot executed Oct 31, 2026 around Parkinson&#x27;s disease, clinical trials, and Medicare/Medicaid guides</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">Phoenix price pages verified live Nov 14, 2026 across 6 hospitals and 9 Parkinson&#x27;s care-pathway procedures</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">Search Console indexation rose 135 → 148 (Nov 22–23); sitemap trimmed ~886 → ~107 index-worthy URLs</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">Failed GitHub Pages deploy diagnosed from live checks and unblocked Nov 26, 2026 same day</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">Engaged sessions baseline at 11–15/week; target 20/week by end of Dec 2026</span>
+          </li>
+          </ul>
+        </div>
+        <div class="pt-6 mt-8 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+          <span>Caleb Li &bull; Muse Agent Layer &amp; 4-Tier AI Operating Model</span>
+          <span class="tnum">Sep–Nov 2026 &bull; Updated 2026-11-29</span>
+        </div>
+      </article>
+      <article class="deck-slide glass-card p-7 md:p-10 border-t-4 border-t-slate-900 flex flex-col justify-between min-h-[420px]" data-slide-index="5">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">Case Operations (Sanitized)</span>
+            <span class="text-xs font-mono font-semibold text-slate-400 tnum">Slide 6 of 8</span>
+          </div>
+          <h2 class="text-2xl md:text-4xl font-serif font-bold text-slate-900 tracking-tight mb-3">Regulator Escalations &amp; Documented Claims</h2>
+          <p class="text-base text-slate-500 mb-6">Evidence packages and multi-round regulatory filings — outcomes only, personal identifiers excluded</p>
+          <div class="inline-flex items-center px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs md:text-sm font-semibold mb-6 tnum">
+            $5,800 Resolved • 8 Agency Filings • 16 Calls / $8K–$24K Documented
+          </div>
+          <ul class="space-y-3.5">
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">$5,800 fraudulent transaction resolved in client&#x27;s favor via federal regulator complaint</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">8 agency filings completed; structured law-enforcement evidence package sent and accepted (detective acknowledgment Nov 23)</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">16 unlawful robocalls logged chronologically from Oct 21 through Nov 23, 2026</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">$8,000–$24,000 in statutory damages documented in evidentiary log</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">FCC and FTC regulatory filings submitted and tracked across 3 coordinated rounds</span>
+          </li>
+          </ul>
+        </div>
+        <div class="pt-6 mt-8 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+          <span>Caleb Li &bull; Muse Agent Layer &amp; 4-Tier AI Operating Model</span>
+          <span class="tnum">Sep–Nov 2026 &bull; Updated 2026-11-29</span>
+        </div>
+      </article>
+      <article class="deck-slide glass-card p-7 md:p-10 border-t-4 border-t-slate-900 flex flex-col justify-between min-h-[420px]" data-slide-index="6">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">Verified Financial &amp; Care Outcomes</span>
+            <span class="text-xs font-mono font-semibold text-slate-400 tnum">Slide 7 of 8</span>
+          </div>
+          <h2 class="text-2xl md:text-4xl font-serif font-bold text-slate-900 tracking-tight mb-3">Money Closed &amp; Care Coordination</h2>
+          <p class="text-base text-slate-500 mb-6">Audited dispute resolutions, point recoveries, bill audits, and source-verified care navigation</p>
+          <div class="inline-flex items-center px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs md:text-sm font-semibold mb-6 tnum">
+            $639.64 Closed • $0 Balances • 4,465 Pts • $2,349.56 Analyzed
+          </div>
+          <ul class="space-y-3.5">
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">$639.64 late fee resolved (Nov 9–10), account brought current, and credit-reporting risk cleared</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">Two telecom final bills closed cleanly to verified $0.00 balances; 4,465 loyalty points recovered (+2,921 via receipt resubmission)</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">12 utility bills analyzed totaling $2,349.56, with ~$1,600 future true-up exposure flagged in advance</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">Elder-law consults submitted across 2 firms (1 reply received, 1 referral to a Certified Elder Law Attorney)</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">Caregiver searches across 3 cities (110+ narrowed to top 10); memory-care pricing verified from source ($8,850/mo two-person math)</span>
+          </li>
+          </ul>
+        </div>
+        <div class="pt-6 mt-8 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+          <span>Caleb Li &bull; Muse Agent Layer &amp; 4-Tier AI Operating Model</span>
+          <span class="tnum">Sep–Nov 2026 &bull; Updated 2026-11-29</span>
+        </div>
+      </article>
+      <article class="deck-slide glass-card p-7 md:p-10 border-t-4 border-t-slate-900 flex flex-col justify-between min-h-[420px]" data-slide-index="7">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">Trust &amp; Safeguards</span>
+            <span class="text-xs font-mono font-semibold text-slate-400 tnum">Slide 8 of 8</span>
+          </div>
+          <h2 class="text-2xl md:text-4xl font-serif font-bold text-slate-900 tracking-tight mb-3">Governance — Approval Gates, Live QA &amp; Firewall</h2>
+          <p class="text-base text-slate-500 mb-6">Root-cause error harnessing, live verification discipline, and absolute confidentiality boundaries</p>
+          <div class="inline-flex items-center px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs md:text-sm font-semibold mb-6 tnum">
+            0 Privacy Violations • Live Verification Only • Root-Cause Fixes
+          </div>
+          <ul class="space-y-3.5">
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">Approval gates: exact recipient, subject, and body approved per message; purchases pause at exact total; appointments confirmed before submission</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">Mistaken Nov 19 tour booking owned immediately: same-day cancellation plus permanent form-submission commitment gate</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">Live-verification standard: Sent folder checks, live HTTPS HTML inspection, and Nov 25 12-team integrity audit (0 violations)</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-2.5"></span>
+            <span class="text-sm md:text-base text-slate-700 leading-relaxed">Absolute Privacy Firewall: zero person names, case/ticket IDs, account institutions, or private personal finance details published</span>
+          </li>
+          </ul>
+        </div>
+        <div class="pt-6 mt-8 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+          <span>Caleb Li &bull; Muse Agent Layer &amp; 4-Tier AI Operating Model</span>
+          <span class="tnum">Sep–Nov 2026 &bull; Updated 2026-11-29</span>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="../data/muse_layer.js"></script>
+  <script>
+    (function () {
+      let activeIndex = 0;
+      const slideEls = Array.from(document.querySelectorAll('.deck-slide'));
+      const pillEls = Array.from(document.querySelectorAll('[data-slide-jump]'));
+      const counterEl = document.getElementById('deck-counter');
+
+      function showSlide(idx) {
+        const total = slideEls.length;
+        if (!total) return;
+        activeIndex = ((idx % total) + total) % total;
+        slideEls.forEach(function (el, i) {
+          el.classList.toggle('hidden', i !== activeIndex);
+        });
+        pillEls.forEach(function (btn, i) {
+          const active = i === activeIndex;
+          btn.className = active
+            ? 'slide-pill px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-900 bg-slate-900 text-white tnum'
+            : 'slide-pill px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-white text-slate-600 hover:border-slate-300 tnum';
+        });
+        if (counterEl) counterEl.textContent = (activeIndex + 1) + ' / ' + total;
+      }
+
+      document.getElementById('deck-prev-btn').addEventListener('click', function () { showSlide(activeIndex - 1); });
+      document.getElementById('deck-next-btn').addEventListener('click', function () { showSlide(activeIndex + 1); });
+      document.getElementById('deck-print-btn').addEventListener('click', function () { window.print(); });
+      pillEls.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          showSlide(Number(btn.getAttribute('data-slide-jump') || 0));
+        });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') showSlide(activeIndex + 1);
+        if (e.key === 'ArrowLeft') showSlide(activeIndex - 1);
+      });
+
+      showSlide(0);
+    })();
+  </script>
+</body>
+</html>
