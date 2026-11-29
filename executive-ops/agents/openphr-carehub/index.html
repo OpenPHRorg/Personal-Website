@@ -50,8 +50,9 @@
         <span class="text-slate-300">/</span>
         <span class="text-xs font-semibold uppercase tracking-widest text-blue-700">Agent Study</span>
       </div>
-      <div class="flex items-center gap-3">
-        <a href="../../#agents" class="px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-full hover:border-slate-300 hover:text-slate-900 transition-all">&larr; All Agents</a>
+      <div class="flex items-center gap-2.5">
+        <a href="../../../#live-agents" class="px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-full hover:border-slate-300 hover:text-slate-900 transition-all">&larr; Live Agents</a>
+        <a href="../../#agents" class="hidden sm:inline-flex px-3.5 py-1.5 text-xs font-semibold text-slate-600 bg-slate-50 border border-slate-200 rounded-full hover:border-slate-300 hover:text-slate-900 transition-all">AI Ops Hub</a>
         <a href="../../deck/" class="hidden sm:inline-flex px-3.5 py-1.5 text-xs font-semibold text-white bg-slate-900 rounded-full hover:bg-slate-800 transition-all">8-Slide Deck</a>
       </div>
     </nav>
@@ -60,11 +61,17 @@
   <main class="container mx-auto px-6 md:px-10 pt-28 pb-20 max-w-5xl space-y-10">
     <section class="pb-8 border-b border-slate-200">
       <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <a href="https://openphr.org" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span></span>Live &bull; openphr.org &rarr;</a>
         <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">Tiers 2–3 • Antigravity Build</span>
-        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 tnum">563 commits (+42 30d) • 26 PRs • 7 sprints • 5 QA gates • 501.8M tokens</span>
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200 tnum">563 commits (+42 30d) • 26 PRs • 7 sprints • 5 QA gates • 501.8M tokens</span>
       </div>
       <h1 class="text-3xl md:text-5xl font-serif font-bold text-slate-900 tracking-tight mb-3">OpenPHR &amp; CareHub Build Agent</h1>
-      <p class="text-base md:text-lg text-slate-600 max-w-3xl">Healthcare AI Engineering &amp; QA Agent &mdash; Ships clinical navigation tools, CMS hospital price transparency tables, and Search Console indexation fixes under five automated gates.</p>
+      <p class="text-base md:text-lg text-slate-600 max-w-3xl mb-5">Healthcare AI Engineering &amp; QA Agent &mdash; Ships clinical navigation tools, CMS hospital price transparency tables, and Search Console indexation fixes under five automated gates.</p>
+      <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+        <a href="#narrative" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">01. Narrative</a>
+        <a href="#sop" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">02. SOP</a>
+        <a href="#dated-metrics" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">03. Time-Series &amp; Dated Impact</a>
+      </div>
     </section>
 
     <!-- 1. Narrative -->
@@ -81,35 +88,114 @@
       <ol class="space-y-3">
           <li class="flex items-start gap-3.5 p-4 rounded-xl bg-slate-50/90 border border-slate-200/80">
             <span class="w-7 h-7 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5 tnum">1</span>
-            <p class="text-sm text-slate-700 leading-relaxed">Preflight check: run deterministic repository snapshot and verify clean build harness sync on local SSD before allocating LLM compute.</p>
+            <p class="text-sm text-slate-700 leading-relaxed"><strong class="font-semibold text-slate-900">Preflight check:</strong> run deterministic repository snapshot and verify clean build harness sync on local SSD before allocating LLM compute.</p>
           </li>
           <li class="flex items-start gap-3.5 p-4 rounded-xl bg-slate-50/90 border border-slate-200/80">
             <span class="w-7 h-7 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5 tnum">2</span>
-            <p class="text-sm text-slate-700 leading-relaxed">Scope cap: vertical lead plans &lt;= 2 atomic work orders targeting explicit Next.js routes, JSON data modules, or CI scripts without touching unrelated content.</p>
+            <p class="text-sm text-slate-700 leading-relaxed"><strong class="font-semibold text-slate-900">Scope cap:</strong> vertical lead plans &lt;= 2 atomic work orders targeting explicit Next.js routes, JSON data modules, or CI scripts without touching unrelated content.</p>
           </li>
           <li class="flex items-start gap-3.5 p-4 rounded-xl bg-slate-50/90 border border-slate-200/80">
             <span class="w-7 h-7 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5 tnum">3</span>
-            <p class="text-sm text-slate-700 leading-relaxed">Build gate: execute strict TypeScript type-check, ESLint validation, and static production build (next build) in the local SSD harness before accepting edits.</p>
+            <p class="text-sm text-slate-700 leading-relaxed"><strong class="font-semibold text-slate-900">Build gate:</strong> execute strict TypeScript type-check, ESLint validation, and static production build (next build) in the local SSD harness before accepting edits.</p>
           </li>
           <li class="flex items-start gap-3.5 p-4 rounded-xl bg-slate-50/90 border border-slate-200/80">
             <span class="w-7 h-7 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5 tnum">4</span>
-            <p class="text-sm text-slate-700 leading-relaxed">Domain verification: independent verifier executes clinical Z-score/FHIR verification, 22-section platform &amp; schema guardrail suite, and SEO indexation checks (0 orphans, self-referencing canonicals, trailing-slash links, GA4 tag present).</p>
+            <p class="text-sm text-slate-700 leading-relaxed"><strong class="font-semibold text-slate-900">Domain verification:</strong> independent verifier executes clinical Z-score/FHIR verification, 22-section platform &amp; schema guardrail suite, and SEO indexation checks (0 orphans, self-referencing canonicals, trailing-slash links, GA4 tag present).</p>
           </li>
           <li class="flex items-start gap-3.5 p-4 rounded-xl bg-slate-50/90 border border-slate-200/80">
             <span class="w-7 h-7 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5 tnum">5</span>
-            <p class="text-sm text-slate-700 leading-relaxed">Live deployment verification: push only on passing gates, confirm GitHub Actions artifact upload/deploy completion, and verify HTTP 200 status, sitemap lastmod freshness, and canonical headers directly against live openphr.org URLs.</p>
+            <p class="text-sm text-slate-700 leading-relaxed"><strong class="font-semibold text-slate-900">Live deployment verification:</strong> push only on passing gates, confirm GitHub Actions artifact upload/deploy completion, and verify HTTP 200 status, sitemap lastmod freshness, and canonical headers directly against live openphr.org URLs.</p>
           </li>
       </ol>
     </section>
 
-    <!-- 3. Dated Impact Metrics -->
+    <!-- 3. Time-Series & Dated Impact Metrics -->
     <section id="dated-metrics" class="glass-card overflow-hidden border-t-4 border-t-emerald-600">
       <div class="px-6 py-5 border-b border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
         <div>
           <span class="text-[11px] font-semibold uppercase tracking-widest text-emerald-700">Section 03</span>
-          <h2 class="text-2xl font-serif font-semibold text-slate-900 mt-0.5">3. Dated Impact Metrics</h2>
+          <h2 class="text-2xl font-serif font-semibold text-slate-900 mt-0.5">3. Time-Series &amp; Dated Impact Metrics</h2>
+          <p class="text-xs text-slate-500 mt-1 tnum">563 commits (Jun–Nov 2026) • 135 → 148 indexed • ~886 → ~107 sitemap URLs</p>
         </div>
         <span class="text-xs font-medium text-slate-500 tnum">7 Verified Milestones</span>
+      </div>
+
+      <div id="timeseries-chart" class="p-6 border-b border-slate-200 space-y-6">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-sm font-semibold text-slate-800 uppercase tracking-wider">Monthly Commit Cadence &amp; Indexation Trajectory</h3>
+            <span class="text-xs font-medium text-slate-400 tnum">Commits / Indexation</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Google Indexation</p>
+            <p class="text-lg font-serif font-bold text-slate-900 mt-1 tnum">135 → 148 pages</p>
+            <p class="text-xs text-slate-500 mt-1 leading-snug">Verified live Nov 22–23, 2026</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Sitemap Compression</p>
+            <p class="text-lg font-serif font-bold text-slate-900 mt-1 tnum">~886 → ~107 URLs</p>
+            <p class="text-xs text-slate-500 mt-1 leading-snug">Flagship Parkinson&#x27;s &amp; Phoenix focus (Nov 26)</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Prompt Cache Reuse</p>
+            <p class="text-lg font-serif font-bold text-slate-900 mt-1 tnum">91.4% cache hit</p>
+            <p class="text-xs text-slate-500 mt-1 leading-snug">501.8M tokens across 45 public sessions</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Verified Delivery</p>
+            <p class="text-lg font-serif font-bold text-slate-900 mt-1 tnum">26 PRs • 7 sprints</p>
+            <p class="text-xs text-slate-500 mt-1 leading-snug">5 automated QA gates • 7/11 P0–P5 done</p>
+          </div>
+          </div>
+          <div class="space-y-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs">
+              <span class="font-semibold text-slate-800 tnum">Jun 2026</span>
+              <span class="font-mono font-semibold text-slate-900 tnum">1 commit</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 border border-slate-200/70 rounded-full overflow-hidden">
+              <div class="bg-blue-600 h-2.5 rounded-full" style="width: 4%"></div>
+            </div>
+            <p class="text-xs text-slate-500 leading-snug">Initial repository bootstrap</p>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs">
+              <span class="font-semibold text-slate-800 tnum">Sep 2026</span>
+              <span class="font-mono font-semibold text-slate-900 tnum">324 commits</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 border border-slate-200/70 rounded-full overflow-hidden">
+              <div class="bg-blue-600 h-2.5 rounded-full" style="width: 100.0%"></div>
+            </div>
+            <p class="text-xs text-slate-500 leading-snug">Core Next.js platform &amp; clinical CareHub buildout</p>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs">
+              <span class="font-semibold text-slate-800 tnum">Oct 2026</span>
+              <span class="font-mono font-semibold text-slate-900 tnum">207 commits</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 border border-slate-200/70 rounded-full overflow-hidden">
+              <div class="bg-blue-600 h-2.5 rounded-full" style="width: 63.9%"></div>
+            </div>
+            <p class="text-xs text-slate-500 leading-snug">Condition hubs, GA4 beacons &amp; Oct 31 Parkinson&#x27;s pivot</p>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs">
+              <span class="font-semibold text-slate-800 tnum">Nov 2026</span>
+              <span class="font-mono font-semibold text-slate-900 tnum">31 commits</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 border border-slate-200/70 rounded-full overflow-hidden">
+              <div class="bg-blue-600 h-2.5 rounded-full" style="width: 9.6%"></div>
+            </div>
+            <p class="text-xs text-slate-500 leading-snug">Phoenix MRF launch, 3 QA sprints &amp; Nov 26 GSC deploy/sitemap fix</p>
+          </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 bg-slate-50/40 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="text-sm font-semibold text-slate-800 uppercase tracking-wider">Dated Impact Metrics Log</h3>
+        <span class="text-xs text-slate-400">Chronological Verified Outcomes</span>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
@@ -158,7 +244,7 @@
       <a href="../muse-lotus/" class="glass-card px-5 py-3 text-xs font-semibold text-slate-700 hover:border-slate-300 hover:text-slate-900 transition-all">
         &larr; Muse (Lotus)
       </a>
-      <a href="../../#agents" class="text-xs font-semibold text-blue-600 hover:underline">Back to Executive AI Operations Overview</a>
+      <a href="../../../#live-agents" class="text-xs font-semibold text-blue-600 hover:underline">Back to Live Agents on Front Page</a>
       <a href="../ai-investing/" class="glass-card px-5 py-3 text-xs font-semibold text-slate-700 hover:border-slate-300 hover:text-slate-900 transition-all">
         AI Investing Build Agent &rarr;
       </a>

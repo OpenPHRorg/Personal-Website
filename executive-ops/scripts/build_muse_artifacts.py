@@ -49,14 +49,53 @@ def write_muse_js(data: dict) -> None:
     )
 
 
+def _format_sop_step(step: str) -> str:
+    if ":" in step:
+        head, tail = step.split(":", 1)
+        return f'<strong class="font-semibold text-slate-900">{esc(head)}:</strong>{esc(tail)}'
+    return esc(step)
+
+
 def render_agent_page(agent: dict, prev_agent: dict, next_agent: dict) -> str:
     sop_rows = "\n".join(
         f"""          <li class="flex items-start gap-3.5 p-4 rounded-xl bg-slate-50/90 border border-slate-200/80">
             <span class="w-7 h-7 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5 tnum">{idx}</span>
-            <p class="text-sm text-slate-700 leading-relaxed">{esc(step)}</p>
+            <p class="text-sm text-slate-700 leading-relaxed">{_format_sop_step(step)}</p>
           </li>"""
         for idx, step in enumerate(agent["sop"], 1)
     )
+
+    ts = agent["timeSeries"]
+    traj_cards = "\n".join(
+        f"""          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">{esc(tr["label"])}</p>
+            <p class="text-lg font-serif font-bold text-slate-900 mt-1 tnum">{esc(tr["value"])}</p>
+            <p class="text-xs text-slate-500 mt-1 leading-snug">{esc(tr["detail"])}</p>
+          </div>"""
+        for tr in ts["trajectories"]
+    )
+
+    bars = ts["bars"]
+    max_val = max([b["value"] for b in bars] + [1])
+    bar_rows = []
+    for b in bars:
+        val = b["value"]
+        pct = max(4, round((val / max_val) * 100, 1)) if val > 0 else 0
+        fill_cls = "bg-blue-600 h-2.5 rounded-full" if val > 0 else "bg-emerald-500 h-2.5 rounded-full"
+        disp_cls = "text-slate-900" if val > 0 else "text-emerald-700"
+        bar_rows.append(
+            f"""          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs">
+              <span class="font-semibold text-slate-800 tnum">{esc(b["period"])}</span>
+              <span class="font-mono font-semibold {disp_cls} tnum">{esc(b["display"])}</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 border border-slate-200/70 rounded-full overflow-hidden">
+              <div class="{fill_cls}" style="width: {pct}%"></div>
+            </div>
+            <p class="text-xs text-slate-500 leading-snug">{esc(b["note"])}</p>
+          </div>"""
+        )
+    bars_html = "\n".join(bar_rows)
 
     metric_rows = "\n".join(
         f"""            <tr class="hover:bg-slate-50/70 transition-colors">
@@ -65,6 +104,29 @@ def render_agent_page(agent: dict, prev_agent: dict, next_agent: dict) -> str:
             </tr>"""
         for row in agent["datedMetrics"]
     )
+
+    live_surface = agent.get("liveSurface") or ""
+    live_url = agent.get("liveUrl")
+    dot_html = """<span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span></span>"""
+    if live_url:
+        if str(live_url).startswith("http"):
+            live_badge_html = (
+                f'<a href="{esc(live_url)}" target="_blank" rel="noopener noreferrer" '
+                f'class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors">'
+                f'{dot_html}Live &bull; {esc(live_surface)} &rarr;</a>'
+            )
+        else:
+            rel_href = "../../../" + str(live_url).lstrip("/")
+            live_badge_html = (
+                f'<a href="{esc(rel_href)}" '
+                f'class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors">'
+                f'{dot_html}Live &bull; {esc(live_surface)} &rarr;</a>'
+            )
+    else:
+        live_badge_html = (
+            f'<span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">'
+            f'{dot_html}Live &bull; {esc(live_surface)}</span>'
+        )
 
     return f"""<!DOCTYPE html>
 <html lang="en" class="scroll-smooth scroll-pt-24">
@@ -118,8 +180,9 @@ def render_agent_page(agent: dict, prev_agent: dict, next_agent: dict) -> str:
         <span class="text-slate-300">/</span>
         <span class="text-xs font-semibold uppercase tracking-widest text-blue-700">Agent Study</span>
       </div>
-      <div class="flex items-center gap-3">
-        <a href="../../#agents" class="px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-full hover:border-slate-300 hover:text-slate-900 transition-all">&larr; All Agents</a>
+      <div class="flex items-center gap-2.5">
+        <a href="../../../#live-agents" class="px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-full hover:border-slate-300 hover:text-slate-900 transition-all">&larr; Live Agents</a>
+        <a href="../../#agents" class="hidden sm:inline-flex px-3.5 py-1.5 text-xs font-semibold text-slate-600 bg-slate-50 border border-slate-200 rounded-full hover:border-slate-300 hover:text-slate-900 transition-all">AI Ops Hub</a>
         <a href="../../deck/" class="hidden sm:inline-flex px-3.5 py-1.5 text-xs font-semibold text-white bg-slate-900 rounded-full hover:bg-slate-800 transition-all">8-Slide Deck</a>
       </div>
     </nav>
@@ -128,11 +191,17 @@ def render_agent_page(agent: dict, prev_agent: dict, next_agent: dict) -> str:
   <main class="container mx-auto px-6 md:px-10 pt-28 pb-20 max-w-5xl space-y-10">
     <section class="pb-8 border-b border-slate-200">
       <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        {live_badge_html}
         <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">{esc(agent["layerBadge"])}</span>
-        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 tnum">{esc(agent["headlineStats"])}</span>
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200 tnum">{esc(agent["headlineStats"])}</span>
       </div>
       <h1 class="text-3xl md:text-5xl font-serif font-bold text-slate-900 tracking-tight mb-3">{esc(agent["name"])}</h1>
-      <p class="text-base md:text-lg text-slate-600 max-w-3xl">{esc(agent["role"])} &mdash; {esc(agent["summary"])}</p>
+      <p class="text-base md:text-lg text-slate-600 max-w-3xl mb-5">{esc(agent["role"])} &mdash; {esc(agent["summary"])}</p>
+      <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+        <a href="#narrative" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">01. Narrative</a>
+        <a href="#sop" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">02. SOP</a>
+        <a href="#dated-metrics" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">03. Time-Series &amp; Dated Impact</a>
+      </div>
     </section>
 
     <!-- 1. Narrative -->
@@ -151,14 +220,35 @@ def render_agent_page(agent: dict, prev_agent: dict, next_agent: dict) -> str:
       </ol>
     </section>
 
-    <!-- 3. Dated Impact Metrics -->
+    <!-- 3. Time-Series & Dated Impact Metrics -->
     <section id="dated-metrics" class="glass-card overflow-hidden border-t-4 border-t-emerald-600">
       <div class="px-6 py-5 border-b border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
         <div>
           <span class="text-[11px] font-semibold uppercase tracking-widest text-emerald-700">Section 03</span>
-          <h2 class="text-2xl font-serif font-semibold text-slate-900 mt-0.5">3. Dated Impact Metrics</h2>
+          <h2 class="text-2xl font-serif font-semibold text-slate-900 mt-0.5">3. Time-Series &amp; Dated Impact Metrics</h2>
+          <p class="text-xs text-slate-500 mt-1 tnum">{esc(ts["summary"])}</p>
         </div>
         <span class="text-xs font-medium text-slate-500 tnum">{len(agent["datedMetrics"])} Verified Milestones</span>
+      </div>
+
+      <div id="timeseries-chart" class="p-6 border-b border-slate-200 space-y-6">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-sm font-semibold text-slate-800 uppercase tracking-wider">{esc(ts["title"])}</h3>
+            <span class="text-xs font-medium text-slate-400 tnum">{esc(ts["unit"])}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+{traj_cards}
+          </div>
+          <div class="space-y-4">
+{bars_html}
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 bg-slate-50/40 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="text-sm font-semibold text-slate-800 uppercase tracking-wider">Dated Impact Metrics Log</h3>
+        <span class="text-xs text-slate-400">Chronological Verified Outcomes</span>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
@@ -180,7 +270,7 @@ def render_agent_page(agent: dict, prev_agent: dict, next_agent: dict) -> str:
       <a href="../{esc(prev_agent["slug"])}/" class="glass-card px-5 py-3 text-xs font-semibold text-slate-700 hover:border-slate-300 hover:text-slate-900 transition-all">
         &larr; {esc(prev_agent["name"])}
       </a>
-      <a href="../../#agents" class="text-xs font-semibold text-blue-600 hover:underline">Back to Executive AI Operations Overview</a>
+      <a href="../../../#live-agents" class="text-xs font-semibold text-blue-600 hover:underline">Back to Live Agents on Front Page</a>
       <a href="../{esc(next_agent["slug"])}/" class="glass-card px-5 py-3 text-xs font-semibold text-slate-700 hover:border-slate-300 hover:text-slate-900 transition-all">
         {esc(next_agent["name"])} &rarr;
       </a>

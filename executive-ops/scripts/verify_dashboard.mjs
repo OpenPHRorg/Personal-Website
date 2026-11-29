@@ -201,12 +201,26 @@ assert.ok(Array.isArray(museData.slides) && museData.slides.length === 8, "muse_
 const agentPages = [];
 for (const ag of museData.agents) {
   assert.ok(typeof ag.slug === "string" && ag.slug.length > 0, "Agent missing slug");
+  assert.equal(ag.live, true, `Agent '${ag.slug}' must have live === true`);
+  assert.ok(typeof ag.liveSurface === "string" && ag.liveSurface.length > 0, `Agent '${ag.slug}' missing liveSurface`);
   assert.ok(typeof ag.narrative === "string" && ag.narrative.trim().length > 0, `Agent '${ag.slug}' missing non-empty narrative`);
   assert.ok(Array.isArray(ag.sop) && ag.sop.length >= 4, `Agent '${ag.slug}' sop.length must be >= 4`);
+  assert.ok(
+    ag.timeSeries &&
+      Array.isArray(ag.timeSeries.trajectories) &&
+      ag.timeSeries.trajectories.length >= 2 &&
+      Array.isArray(ag.timeSeries.bars) &&
+      ag.timeSeries.bars.length >= 2,
+    `Agent '${ag.slug}' missing timeSeries trajectories/bars`
+  );
   assert.ok(Array.isArray(ag.datedMetrics) && ag.datedMetrics.length >= 2, `Agent '${ag.slug}' datedMetrics.length must be >= 2`);
   const agentHtmlPath = path.join(EXEC_OPS_DIR, "agents", ag.slug, "index.html");
   assert.ok(fs.existsSync(agentHtmlPath), `Missing agent case-study page: ${agentHtmlPath}`);
-  agentPages.push({ slug: ag.slug, path: agentHtmlPath, text: fs.readFileSync(agentHtmlPath, "utf8") });
+  const agentHtml = fs.readFileSync(agentHtmlPath, "utf8");
+  for (const secId of ['id="narrative"', 'id="sop"', 'id="dated-metrics"', 'id="timeseries-chart"']) {
+    assert.ok(agentHtml.includes(secId), `Agent '${ag.slug}' page missing section ${secId}`);
+  }
+  agentPages.push({ slug: ag.slug, path: agentHtmlPath, text: agentHtml });
 }
 
 const pdfBuf = fs.readFileSync(pdfExportPath);
@@ -228,15 +242,23 @@ for (const removedId of ['id="products"', 'id="ai-agents"']) {
   assert.ok(!rootHtml.includes(removedId), `Root index.html still contains removed section ${removedId}`);
 }
 assert.ok(rootHtml.includes('id="experimental-work"'), "Root index.html missing #experimental-work section");
+assert.ok(rootHtml.includes('id="live-agents"'), "Root index.html missing #live-agents section");
+assert.ok(rootHtml.includes('id="home-live-agents-grid"'), "Root index.html missing #home-live-agents-grid");
+assert.ok(!rootHtml.includes("Vivid Vision Advisory"), "Root index.html must list LIVE agents only (must not include Vivid Vision Advisory)");
 for (const cardTitle of [
   "OpenPHR &amp; CareHub",
   "AI Investing",
   "VC Intelligence",
   "Civic Analytics",
-  "Vivid Vision Advisory",
   "AI Operating Model",
 ]) {
   assert.ok(rootHtml.includes(cardTitle), `Root index.html missing workstream card: ${cardTitle}`);
+}
+for (const ag of museData.agents) {
+  assert.ok(
+    rootHtml.includes(`executive-ops/agents/${ag.slug}/`),
+    `Root index.html missing click-through link for live agent: ${ag.slug}`
+  );
 }
 for (const museToken of [
   "Muse Agent Layer",

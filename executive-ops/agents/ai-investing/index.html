@@ -50,8 +50,9 @@
         <span class="text-slate-300">/</span>
         <span class="text-xs font-semibold uppercase tracking-widest text-blue-700">Agent Study</span>
       </div>
-      <div class="flex items-center gap-3">
-        <a href="../../#agents" class="px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-full hover:border-slate-300 hover:text-slate-900 transition-all">&larr; All Agents</a>
+      <div class="flex items-center gap-2.5">
+        <a href="../../../#live-agents" class="px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-full hover:border-slate-300 hover:text-slate-900 transition-all">&larr; Live Agents</a>
+        <a href="../../#agents" class="hidden sm:inline-flex px-3.5 py-1.5 text-xs font-semibold text-slate-600 bg-slate-50 border border-slate-200 rounded-full hover:border-slate-300 hover:text-slate-900 transition-all">AI Ops Hub</a>
         <a href="../../deck/" class="hidden sm:inline-flex px-3.5 py-1.5 text-xs font-semibold text-white bg-slate-900 rounded-full hover:bg-slate-800 transition-all">8-Slide Deck</a>
       </div>
     </nav>
@@ -60,11 +61,17 @@
   <main class="container mx-auto px-6 md:px-10 pt-28 pb-20 max-w-5xl space-y-10">
     <section class="pb-8 border-b border-slate-200">
       <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <a href="https://investing.calebli.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span></span>Live &bull; investing.calebli.com &rarr;</a>
         <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">Tiers 2–3 • Antigravity Build</span>
-        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 tnum">792 commits (+25 30d) • 6 PRs • 2 QA gates • 16.7M tokens (96.1% cache)</span>
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200 tnum">792 commits (+25 30d) • 6 PRs • 2 QA gates • 16.7M tokens (96.1% cache)</span>
       </div>
       <h1 class="text-3xl md:text-5xl font-serif font-bold text-slate-900 tracking-tight mb-3">AI Investing Build Agent</h1>
-      <p class="text-base md:text-lg text-slate-600 max-w-3xl">Public Equities Research &amp; Financial Audit Agent &mdash; Maintains automated public equity due diligence dashboards, earnings revisions, and Python financial statement integrity checks.</p>
+      <p class="text-base md:text-lg text-slate-600 max-w-3xl mb-5">Public Equities Research &amp; Financial Audit Agent &mdash; Maintains automated public equity due diligence dashboards, earnings revisions, and Python financial statement integrity checks.</p>
+      <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+        <a href="#narrative" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">01. Narrative</a>
+        <a href="#sop" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">02. SOP</a>
+        <a href="#dated-metrics" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">03. Time-Series &amp; Dated Impact</a>
+      </div>
     </section>
 
     <!-- 1. Narrative -->
@@ -81,31 +88,130 @@
       <ol class="space-y-3">
           <li class="flex items-start gap-3.5 p-4 rounded-xl bg-slate-50/90 border border-slate-200/80">
             <span class="w-7 h-7 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5 tnum">1</span>
-            <p class="text-sm text-slate-700 leading-relaxed">Preflight check: confirm git status cleanliness and inspect pending earnings-release backlog items before invoking analysis.</p>
+            <p class="text-sm text-slate-700 leading-relaxed"><strong class="font-semibold text-slate-900">Preflight check:</strong> confirm git status cleanliness and inspect pending earnings-release backlog items before invoking analysis.</p>
           </li>
           <li class="flex items-start gap-3.5 p-4 rounded-xl bg-slate-50/90 border border-slate-200/80">
             <span class="w-7 h-7 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5 tnum">2</span>
-            <p class="text-sm text-slate-700 leading-relaxed">Scoped updates: restrict model and dashboard changes to verified SEC filing figures, consensus revisions, and price snapshots.</p>
+            <p class="text-sm text-slate-700 leading-relaxed"><strong class="font-semibold text-slate-900">Scoped updates:</strong> restrict model and dashboard changes to verified SEC filing figures, consensus revisions, and price snapshots.</p>
           </li>
           <li class="flex items-start gap-3.5 p-4 rounded-xl bg-slate-50/90 border border-slate-200/80">
             <span class="w-7 h-7 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5 tnum">3</span>
-            <p class="text-sm text-slate-700 leading-relaxed">Dual QA gate: run client JS syntax checks (node --check) alongside the Python financial audit harness (ratio consistency, zero NaN/negative-denominator errors).</p>
+            <p class="text-sm text-slate-700 leading-relaxed"><strong class="font-semibold text-slate-900">Dual QA gate:</strong> run client JS syntax checks (node --check) alongside the Python financial audit harness (ratio consistency, zero NaN/negative-denominator errors).</p>
           </li>
           <li class="flex items-start gap-3.5 p-4 rounded-xl bg-slate-50/90 border border-slate-200/80">
             <span class="w-7 h-7 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5 tnum">4</span>
-            <p class="text-sm text-slate-700 leading-relaxed">Approval &amp; publish: hold live pushes until financial audit assertions pass 100%, protecting model integrity and avoiding stale market marks.</p>
+            <p class="text-sm text-slate-700 leading-relaxed"><strong class="font-semibold text-slate-900">Approval &amp; publish:</strong> hold live pushes until financial audit assertions pass 100%, protecting model integrity and avoiding stale market marks.</p>
           </li>
       </ol>
     </section>
 
-    <!-- 3. Dated Impact Metrics -->
+    <!-- 3. Time-Series & Dated Impact Metrics -->
     <section id="dated-metrics" class="glass-card overflow-hidden border-t-4 border-t-emerald-600">
       <div class="px-6 py-5 border-b border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
         <div>
           <span class="text-[11px] font-semibold uppercase tracking-widest text-emerald-700">Section 03</span>
-          <h2 class="text-2xl font-serif font-semibold text-slate-900 mt-0.5">3. Dated Impact Metrics</h2>
+          <h2 class="text-2xl font-serif font-semibold text-slate-900 mt-0.5">3. Time-Series &amp; Dated Impact Metrics</h2>
+          <p class="text-xs text-slate-500 mt-1 tnum">792 commits across 6 monthly cycles (Jun–Nov 2026) • 96.1% prompt cache hit</p>
         </div>
         <span class="text-xs font-medium text-slate-500 tnum">5 Verified Milestones</span>
+      </div>
+
+      <div id="timeseries-chart" class="p-6 border-b border-slate-200 space-y-6">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-sm font-semibold text-slate-800 uppercase tracking-wider">Monthly Engineering &amp; Model Revision Cadence</h3>
+            <span class="text-xs font-medium text-slate-400 tnum">Commits / Month</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Peak Build Cadence</p>
+            <p class="text-lg font-serif font-bold text-slate-900 mt-1 tnum">255 → 252 / mo</p>
+            <p class="text-xs text-slate-500 mt-1 leading-snug">Jul–Aug 2026 model &amp; benchmarking buildout</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">30-Day Rolling Updates</p>
+            <p class="text-lg font-serif font-bold text-slate-900 mt-1 tnum">+25 commits (30d)</p>
+            <p class="text-xs text-slate-500 mt-1 leading-snug">Q3 2026 earnings actuals &amp; price revisions</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Token Cache Efficiency</p>
+            <p class="text-lg font-serif font-bold text-slate-900 mt-1 tnum">96.1% cache hit</p>
+            <p class="text-xs text-slate-500 mt-1 leading-snug">16.7M tokens across 143 turns</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Audit Integrity</p>
+            <p class="text-lg font-serif font-bold text-slate-900 mt-1 tnum">2 QA gates</p>
+            <p class="text-xs text-slate-500 mt-1 leading-snug">JS syntax + Python 3-statement ratio checks</p>
+          </div>
+          </div>
+          <div class="space-y-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs">
+              <span class="font-semibold text-slate-800 tnum">Jun 2026</span>
+              <span class="font-mono font-semibold text-slate-900 tnum">75 commits</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 border border-slate-200/70 rounded-full overflow-hidden">
+              <div class="bg-blue-600 h-2.5 rounded-full" style="width: 29.4%"></div>
+            </div>
+            <p class="text-xs text-slate-500 leading-snug">Initial equity research pipeline &amp; valuation tables</p>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs">
+              <span class="font-semibold text-slate-800 tnum">Jul 2026</span>
+              <span class="font-mono font-semibold text-slate-900 tnum">255 commits</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 border border-slate-200/70 rounded-full overflow-hidden">
+              <div class="bg-blue-600 h-2.5 rounded-full" style="width: 100.0%"></div>
+            </div>
+            <p class="text-xs text-slate-500 leading-snug">Multi-company coverage &amp; automated financial models</p>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs">
+              <span class="font-semibold text-slate-800 tnum">Aug 2026</span>
+              <span class="font-mono font-semibold text-slate-900 tnum">252 commits</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 border border-slate-200/70 rounded-full overflow-hidden">
+              <div class="bg-blue-600 h-2.5 rounded-full" style="width: 98.8%"></div>
+            </div>
+            <p class="text-xs text-slate-500 leading-snug">Industry benchmarking &amp; 1H26 earnings actuals</p>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs">
+              <span class="font-semibold text-slate-800 tnum">Sep 2026</span>
+              <span class="font-mono font-semibold text-slate-900 tnum">113 commits</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 border border-slate-200/70 rounded-full overflow-hidden">
+              <div class="bg-blue-600 h-2.5 rounded-full" style="width: 44.3%"></div>
+            </div>
+            <p class="text-xs text-slate-500 leading-snug">5-tab interactive time-series analytics suite</p>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs">
+              <span class="font-semibold text-slate-800 tnum">Oct 2026</span>
+              <span class="font-mono font-semibold text-slate-900 tnum">78 commits</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 border border-slate-200/70 rounded-full overflow-hidden">
+              <div class="bg-blue-600 h-2.5 rounded-full" style="width: 30.6%"></div>
+            </div>
+            <p class="text-xs text-slate-500 leading-snug">4M diagnostic &amp; 5-phase lifecycle scorecards</p>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs">
+              <span class="font-semibold text-slate-800 tnum">Nov 2026</span>
+              <span class="font-mono font-semibold text-slate-900 tnum">19 commits</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 border border-slate-200/70 rounded-full overflow-hidden">
+              <div class="bg-blue-600 h-2.5 rounded-full" style="width: 7.5%"></div>
+            </div>
+            <p class="text-xs text-slate-500 leading-snug">Q3 2026 earnings actuals &amp; baseline revisions</p>
+          </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 bg-slate-50/40 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="text-sm font-semibold text-slate-800 uppercase tracking-wider">Dated Impact Metrics Log</h3>
+        <span class="text-xs text-slate-400">Chronological Verified Outcomes</span>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
@@ -146,7 +252,7 @@
       <a href="../openphr-carehub/" class="glass-card px-5 py-3 text-xs font-semibold text-slate-700 hover:border-slate-300 hover:text-slate-900 transition-all">
         &larr; OpenPHR &amp; CareHub Build Agent
       </a>
-      <a href="../../#agents" class="text-xs font-semibold text-blue-600 hover:underline">Back to Executive AI Operations Overview</a>
+      <a href="../../../#live-agents" class="text-xs font-semibold text-blue-600 hover:underline">Back to Live Agents on Front Page</a>
       <a href="../vc-intelligence/" class="glass-card px-5 py-3 text-xs font-semibold text-slate-700 hover:border-slate-300 hover:text-slate-900 transition-all">
         VC Intelligence Build Agent &rarr;
       </a>

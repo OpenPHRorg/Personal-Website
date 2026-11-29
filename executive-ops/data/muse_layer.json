@@ -96,6 +96,9 @@
       "name": "Muse (Lotus)",
       "role": "Personal Chief of Staff & Execution Layer",
       "layerBadge": "Tiers 0–3 • Muse Agent",
+      "live": true,
+      "liveSurface": "3 Mailboxes • Scheduled Watches • Live Web",
+      "liveUrl": null,
       "headlineStats": "3 mailboxes • ~36 goals • 0 unapproved sends • 14 dated milestones",
       "summary": "Operates the daily triage rhythm, growth check-ins, regulator/dispute filings, and live verification discipline around Caleb's portfolio.",
       "narrative": "Lotus is Caleb's personal Chief of Staff and execution layer inside the 4-tier AI Operating Model. Where Antigravity builds and deploys the workstream products, Lotus runs the operating rhythm around them: a daily inbox sweep across three mailboxes, scheduled watches (Marketplace, deadlines, analytics), a weekly growth check-in that ends with one assigned action, and approval-gated execution — research briefs, draft communications, regulator filings, evidence packages. The defining habit is verification before reporting: claims are checked against live pages, portal reads, and the Sent folder, and build claims are never reported as live facts. When something goes wrong, the error is owned plainly and fixed at the root — a mistaken tour booking (Nov 19, 2026) became a same-day cancellation plus a permanent form-submission commitment check. Nothing sends without Caleb's approval of the exact recipient, subject, and body; bundled drafts get split approvals, one ask at a time.",
@@ -109,6 +112,22 @@
         "Escalation: blocked sign-ins or stalls reported promptly with the single blocking question; failures owned plainly with root-cause fix.",
         "Privacy: credentials only via Secure Vault; no SSNs in chat; personal case details stay behind the firewall."
       ],
+      "timeSeries": {
+        "title": "Executive Operations Trajectory & Outcome Cadence",
+        "unit": "Verified Outcomes",
+        "summary": "Indexation 135 → 148 • Sitemap ~886 → ~107 URLs • +2,921 → 4,465 pts • 14 dated outcomes",
+        "trajectories": [
+          { "label": "Search Indexation", "value": "135 → 148", "detail": "Nov 22–23 Google Search Console verified" },
+          { "label": "Sitemap Hygiene", "value": "~886 → ~107 URLs", "detail": "Dilution trimmed; deploy unblocked Nov 26" },
+          { "label": "Engaged Sessions", "value": "11–15/wk → 20/wk", "detail": "Nov baseline toward end-of-Dec 2026 target" },
+          { "label": "Loyalty & Claims", "value": "+2,921 → 4,465 pts", "detail": "$5,800 + $639.64 closed; 16 robocalls logged" }
+        ],
+        "bars": [
+          { "period": "Oct 2026", "value": 4, "display": "4 outcomes", "note": "$5,800 regulator resolution, robocall log, FCC/FTC round, Oct 31 OpenPHR pivot" },
+          { "period": "Nov 1–15, 2026", "value": 2, "display": "2 outcomes", "note": "Late fee closed ($639.64) & Phoenix 6-hospital price pages verified live" },
+          { "period": "Nov 21–29, 2026", "value": 8, "display": "8 outcomes", "note": "Evidence package, elder-law consults, indexation 148, loyalty 4,465 pts, sitemap ~107 URLs" }
+        ]
+      },
       "datedMetrics": [
         { "date": "Oct 9, 2026", "metric": "$5,800 fraudulent transaction resolved in client's favor (federal regulator complaint)" },
         { "date": "Oct 21, 2026", "metric": "Robocall evidence log opened (16 calls by Nov 23; $8,000–$24,000 documented)" },
@@ -131,6 +150,9 @@
       "name": "OpenPHR & CareHub Build Agent",
       "role": "Healthcare AI Engineering & QA Agent",
       "layerBadge": "Tiers 2–3 • Antigravity Build",
+      "live": true,
+      "liveSurface": "openphr.org",
+      "liveUrl": "https://openphr.org",
       "headlineStats": "563 commits (+42 30d) • 26 PRs • 7 sprints • 5 QA gates • 501.8M tokens",
       "summary": "Ships clinical navigation tools, CMS hospital price transparency tables, and Search Console indexation fixes under five automated gates.",
       "narrative": "The OpenPHR & CareHub build agent owns software delivery for Caleb's flagship non-profit healthcare transparency platform (openphr.org). Operating inside the 4-tier Antigravity hierarchy, a scoped vertical lead plans at most two bounded engineering work orders per cycle, execution workers update the Next.js static codebase inside an isolated build harness, and independent fast-lite verifiers certify clinical math, schema parity, and SEO indexation before release. Across 45 public sessions and 501.8M tokens processed (91.4% prompt cache hit rate), the agent drove OpenPHR from multi-vertical expansion through its Oct 31 Parkinson's and dementia flagship pivot, Phoenix MRF launch, and Nov 26 deployment and Search Console remediation.",
@@ -141,6 +163,23 @@
         "Domain verification: independent verifier executes clinical Z-score/FHIR verification, 22-section platform & schema guardrail suite, and SEO indexation checks (0 orphans, self-referencing canonicals, trailing-slash links, GA4 tag present).",
         "Live deployment verification: push only on passing gates, confirm GitHub Actions artifact upload/deploy completion, and verify HTTP 200 status, sitemap lastmod freshness, and canonical headers directly against live openphr.org URLs."
       ],
+      "timeSeries": {
+        "title": "Monthly Commit Cadence & Indexation Trajectory",
+        "unit": "Commits / Indexation",
+        "summary": "563 commits (Jun–Nov 2026) • 135 → 148 indexed • ~886 → ~107 sitemap URLs",
+        "trajectories": [
+          { "label": "Google Indexation", "value": "135 → 148 pages", "detail": "Verified live Nov 22–23, 2026" },
+          { "label": "Sitemap Compression", "value": "~886 → ~107 URLs", "detail": "Flagship Parkinson's & Phoenix focus (Nov 26)" },
+          { "label": "Prompt Cache Reuse", "value": "91.4% cache hit", "detail": "501.8M tokens across 45 public sessions" },
+          { "label": "Verified Delivery", "value": "26 PRs • 7 sprints", "detail": "5 automated QA gates • 7/11 P0–P5 done" }
+        ],
+        "bars": [
+          { "period": "Jun 2026", "value": 1, "display": "1 commit", "note": "Initial repository bootstrap" },
+          { "period": "Sep 2026", "value": 324, "display": "324 commits", "note": "Core Next.js platform & clinical CareHub buildout" },
+          { "period": "Oct 2026", "value": 207, "display": "207 commits", "note": "Condition hubs, GA4 beacons & Oct 31 Parkinson's pivot" },
+          { "period": "Nov 2026", "value": 31, "display": "31 commits", "note": "Phoenix MRF launch, 3 QA sprints & Nov 26 GSC deploy/sitemap fix" }
+        ]
+      },
       "datedMetrics": [
         { "date": "Oct 18, 2026", "metric": "Conversion funnel fixes, GA4 telemetry beacons, and verified social cards shipped" },
         { "date": "Oct 24, 2026", "metric": "Content-depth expansion shipped across clinical condition guides and regional hubs" },
@@ -156,6 +195,9 @@
       "name": "AI Investing Build Agent",
       "role": "Public Equities Research & Financial Audit Agent",
       "layerBadge": "Tiers 2–3 • Antigravity Build",
+      "live": true,
+      "liveSurface": "investing.calebli.com",
+      "liveUrl": "https://investing.calebli.com",
       "headlineStats": "792 commits (+25 30d) • 6 PRs • 2 QA gates • 16.7M tokens (96.1% cache)",
       "summary": "Maintains automated public equity due diligence dashboards, earnings revisions, and Python financial statement integrity checks.",
       "narrative": "The AI Investing build agent maintains the quantitative equity research dashboards and valuation pipelines at investing.calebli.com. Built around repeatable earnings-cycle discipline, it pairs structured research synthesis with strict JavaScript syntax and Python financial-statement auditing so balance-sheet, cash-flow, and multiple tables stay internally consistent across 792 commits and 25 updates in the last 30 days. Its public LLM session ran at a 96.1% prompt cache hit rate (16.7M tokens across 143 turns), demonstrating high context reuse over structured model files.",
@@ -165,6 +207,25 @@
         "Dual QA gate: run client JS syntax checks (node --check) alongside the Python financial audit harness (ratio consistency, zero NaN/negative-denominator errors).",
         "Approval & publish: hold live pushes until financial audit assertions pass 100%, protecting model integrity and avoiding stale market marks."
       ],
+      "timeSeries": {
+        "title": "Monthly Engineering & Model Revision Cadence",
+        "unit": "Commits / Month",
+        "summary": "792 commits across 6 monthly cycles (Jun–Nov 2026) • 96.1% prompt cache hit",
+        "trajectories": [
+          { "label": "Peak Build Cadence", "value": "255 → 252 / mo", "detail": "Jul–Aug 2026 model & benchmarking buildout" },
+          { "label": "30-Day Rolling Updates", "value": "+25 commits (30d)", "detail": "Q3 2026 earnings actuals & price revisions" },
+          { "label": "Token Cache Efficiency", "value": "96.1% cache hit", "detail": "16.7M tokens across 143 turns" },
+          { "label": "Audit Integrity", "value": "2 QA gates", "detail": "JS syntax + Python 3-statement ratio checks" }
+        ],
+        "bars": [
+          { "period": "Jun 2026", "value": 75, "display": "75 commits", "note": "Initial equity research pipeline & valuation tables" },
+          { "period": "Jul 2026", "value": 255, "display": "255 commits", "note": "Multi-company coverage & automated financial models" },
+          { "period": "Aug 2026", "value": 252, "display": "252 commits", "note": "Industry benchmarking & 1H26 earnings actuals" },
+          { "period": "Sep 2026", "value": 113, "display": "113 commits", "note": "5-tab interactive time-series analytics suite" },
+          { "period": "Oct 2026", "value": 78, "display": "78 commits", "note": "4M diagnostic & 5-phase lifecycle scorecards" },
+          { "period": "Nov 2026", "value": 19, "display": "19 commits", "note": "Q3 2026 earnings actuals & baseline revisions" }
+        ]
+      },
       "datedMetrics": [
         { "date": "Aug 9, 2026", "metric": "Launched AI data-annotation industry benchmarking module integrated into automated research cycle" },
         { "date": "Aug 30, 2026", "metric": "Shipped 1H26 earnings actuals, 3-statement model updates, and SEC filing verification checks" },
@@ -178,6 +239,9 @@
       "name": "VC Intelligence Build Agent",
       "role": "Institutional Mutual Fund Valuation Agent",
       "layerBadge": "Tiers 2–3 • Antigravity Build",
+      "live": true,
+      "liveSurface": "vc.calebli.com",
+      "liveUrl": "https://vc.calebli.com",
       "headlineStats": "50 commits • 1 PR • 1 schema gate • 0 standalone token burn",
       "summary": "Tracks late-stage private company marks from quarterly SEC N-PORT institutional mutual fund filings using deterministic pipelines.",
       "narrative": "The VC Intelligence build agent governs vc.calebli.com, tracking late-stage venture marks implied by institutional mutual fund SEC N-PORT disclosures. Designed under anti-burn principles, its scheduled holdings sync and schema checks run deterministically with zero standalone LLM token burn when clean, reserving AI intervention strictly for schema evolution, QoQ dispersion analytics, or reconciliation of uncommitted data diffs.",
@@ -187,6 +251,22 @@
         "Schema verification: compile and execute schema validation scripts before updating static Sequoia and Greenlight valuation dashboards.",
         "Publish control: isolate automated syncs from ad-hoc UI refactors so institutional mark history stays reproducible."
       ],
+      "timeSeries": {
+        "title": "Build Burst & Deterministic Steady-State Series",
+        "unit": "Commits / Auto-Sync",
+        "summary": "50 commits (Jun–Jul 2026) • 2020–2026 SEC N-PORT mark window • 0 standalone token burn",
+        "trajectories": [
+          { "label": "Historical N-PORT Window", "value": "2020 → 2026", "detail": "Quarterly institutional mutual fund mark series" },
+          { "label": "Statistical Guardrail", "value": "Min 5 holdings", "detail": "Enforced threshold for Series A/B/C QoQ dispersion" },
+          { "label": "Steady-State Token Burn", "value": "0 tokens", "detail": "Deterministic scheduled syncs post-Jul 2026" },
+          { "label": "Schema Gate", "value": "1 automated gate", "detail": "MOIC, share-class & holdings schema validation" }
+        ],
+        "bars": [
+          { "period": "Jun 2026", "value": 29, "display": "29 commits", "note": "MOIC, security lending, share-class parser & unified search" },
+          { "period": "Jul 2026", "value": 21, "display": "21 commits", "note": "2020–2026 N-PORT backfill, CI ingestion & QoQ dispersion engine" },
+          { "period": "Aug–Nov 2026", "value": 0, "display": "0 LLM tokens / auto-sync", "note": "Deterministic quarterly holdings syncs under N-PORT schema gate" }
+        ]
+      },
       "datedMetrics": [
         { "date": "Jun 14, 2026", "metric": "Shipped MOIC, security lending, structured share-class parsing, and unified valuation search" },
         { "date": "Jul 17, 2026", "metric": "Added automated SEC N-PORT GitHub Actions ingestion workflow and Series A/B/C QoQ charts" },
@@ -200,6 +280,9 @@
       "name": "Civic Analytics Build Agent",
       "role": "Municipal Fiscal & Census Audit Agent",
       "layerBadge": "Tiers 2–3 • Antigravity Build",
+      "live": true,
+      "liveSurface": "calebli.com/bay-area-property-tax",
+      "liveUrl": "bay-area-property-tax/",
       "headlineStats": "10 commits (+2 30d) • 267 ZCTAs • 9 counties • 1 Census audit gate",
       "summary": "Audits Bay Area municipal property taxes and local business payroll across 267 ZIP codes from Census ACS and ZBP APIs.",
       "narrative": "The Civic Analytics build agent maintains calebli.com/bay-area-property-tax, correlating property tax collections against local business payroll and employment density across 267 residential ZIP Code Tabulation Areas in 9 Bay Area counties. Its core workflow executes deterministic Python data-ingestion pipelines against Census ACS (2014–2024) and County/ZIP Business Patterns (ZBP 2014–2023) endpoints while preserving strict root-page isolation and statistical suppression hygiene.",
@@ -209,6 +292,22 @@
         "HTTP & DOM parity: serve the built page over local HTTP to confirm relative JSON fetches return 200 and every interactive chart ID binds cleanly.",
         "Scope boundary: verify root Personal-Website index files remain completely untouched during sub-app updates."
       ],
+      "timeSeries": {
+        "title": "Fiscal Audit Series & Delivery Cadence",
+        "unit": "Commits / Census Series",
+        "summary": "267 ZCTAs (2014–2024 ACS / 2014–2023 ZBP) • 5-Yr Tax +49.3% vs Biz Payroll +26.4%",
+        "trajectories": [
+          { "label": "5-Yr Property Tax/Cap", "value": "+49.3% median", "detail": "267 Bay Area ZCTAs (Pop >= 2,500, ACS 2014–2024)" },
+          { "label": "5-Yr Biz Payroll/Cap", "value": "+26.4% median", "detail": "Paired Census ZBP 2014–2023 municipal audit" },
+          { "label": "Geographic Coverage", "value": "267 ZCTAs • 9 counties", "detail": "440.5 KB verified static JSON dataset" },
+          { "label": "Verification Harness", "value": "87 DOM & math checks", "detail": "Suppression ('D' -> null) & ZIP spot-checks" }
+        ],
+        "bars": [
+          { "period": "Dec 2019", "value": 3, "display": "3 commits", "note": "Initial civic fiscal data prototypes" },
+          { "period": "Jun 2026", "value": 5, "display": "5 commits", "note": "Personal-Website 2.0 sub-route architecture" },
+          { "period": "Nov 2026", "value": 2, "display": "2 commits", "note": "267-ZCTA Property Tax Tracker & Census ZBP Business Audit launch" }
+        ]
+      },
       "datedMetrics": [
         { "date": "Nov 24, 2026", "metric": "Shipped initial Bay Area Property Tax Per Capita Tracker covering 9 counties and 267 ZCTAs (Census ACS 2014–2024)" },
         { "date": "Nov 24, 2026", "metric": "Upgraded into Property Tax & Business Audit integrating Census ZBP (2014–2023), suppression hygiene, and 87 DOM/math verification checks (440.5 KB JSON)" }
@@ -219,6 +318,9 @@
       "name": "Digital Platform & AI Ops Build Agent",
       "role": "Governance Showcase, Crypto Vault & Telemetry Agent",
       "layerBadge": "Tiers 0–3 • Antigravity Hub",
+      "live": true,
+      "liveSurface": "calebli.com/executive-ops",
+      "liveUrl": "executive-ops/",
       "headlineStats": "76 commits (+6 30d) • 3 sprints • 3 QA gates • 83.2M tokens • 10/42 P0–P5",
       "summary": "Operates the central governance showcase on calebli.com, client-side ChaCha20-HMAC P0–P5 vault encryption, and leak verification.",
       "narrative": "The Digital Platform & AI Ops build agent coordinates cross-portfolio telemetry and maintains calebli.com and calebli.com/executive-ops/. In addition to orchestrating multi-domain standups and zero-token snapshots, it enforces cryptographic separation between public executive metrics and passcode-protected P0–P5 backlogs using PBKDF2-SHA256 + ChaCha20 + HMAC-SHA256, ensuring private domains and confidential advisory details never touch public HTML or JSON outputs.",
@@ -228,6 +330,23 @@
         "Single-source sync: generate derived dashboards, case studies, and exportable slide decks directly from canonical JSON specs so web views and downloads never drift.",
         "Zero-leak QA gate: independent verification script decrypts the vault in-memory, asserts DOM ID and inline JS validity, and scans every public asset against strict privacy/jargon regexes before deployment."
       ],
+      "timeSeries": {
+        "title": "Platform Build Cadence & Portfolio Telemetry",
+        "unit": "Commits / Month",
+        "summary": "78 platform commits • 601.7M portfolio tokens audited • 10/42 P0–P5 tasks done",
+        "trajectories": [
+          { "label": "Compute Routing Split", "value": "97.6% vs 2.4%", "detail": "High-speed Tier 0/2/3 vs Frontier Tier 1 triage" },
+          { "label": "Portfolio Token Audit", "value": "601.7M tokens", "detail": "90.7% prompt cache hit across 51 public sessions" },
+          { "label": "Roadmap Completion", "value": "10 / 42 P0–P5", "detail": "Encrypted in client-side PBKDF2-ChaCha20-HMAC vault" },
+          { "label": "Public Leak Count", "value": "0 leaks", "detail": "18+ inline scripts & 90+ DOM bindings verified per push" }
+        ],
+        "bars": [
+          { "period": "Apr 2025", "value": 2, "display": "2 commits", "note": "Initial calebli.com domain & static baseline" },
+          { "period": "Jun 2026", "value": 61, "display": "61 commits", "note": "Website 2.0 portfolio architecture & visual system" },
+          { "period": "Jul 2026", "value": 7, "display": "7 commits", "note": "Asset optimization & specification pages" },
+          { "period": "Nov 2026", "value": 8, "display": "8 commits", "note": "Node 24 CI, ChaCha20 vault, 601.7M telemetry & Muse layer + PDF/PPTX deck" }
+        ]
+      },
       "datedMetrics": [
         { "date": "Nov 21, 2026", "metric": "Upgraded GitHub Pages workflow to Node 24-compatible checkout, configure-pages, and upload/deploy-pages actions" },
         { "date": "Nov 25, 2026", "metric": "Launched two-tier Executive AI Operating Model showcase, P0–P5 heat matrix, and PBKDF2-ChaCha20-HMAC protected vault" },
