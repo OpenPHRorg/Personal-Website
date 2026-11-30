@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-11-30T04:57:45Z",
-  "digestDatePt": "Nov 29, 2026",
+  "generatedAtUtc": "2026-11-30T13:20:34Z",
+  "digestDatePt": "Nov 30, 2026",
   "scheduleNote": "Automated daily 13:15 UTC (05:15 PST) via GitHub Actions • $0 LLM preflight",
   "summaryKpis": {
     "domainsOk": 5,
@@ -11,7 +11,7 @@
     "equitiesTracked": 5,
     "thesisReviewCount": 1,
     "watchDriftCount": 1,
-    "latestEquityDate": "2026-11-27",
+    "latestEquityDate": "2026-11-30",
     "liveAgentsCount": 6,
     "totalCommits": 1491,
     "commits30d": 75,
@@ -51,7 +51,7 @@
       "url": "https://openphr.org",
       "statusHttp": 200,
       "ok": true,
-      "latencyMs": 297,
+      "latencyMs": 173,
       "detail": "Sitemap 106 URLs • latest lastmod 2026-11-26 • GA4 active"
     },
     {
@@ -60,8 +60,8 @@
       "url": "https://investing.calebli.com",
       "statusHttp": 200,
       "ok": true,
-      "latencyMs": 406,
-      "detail": "5 covered equities • live closes through 2026-11-27"
+      "latencyMs": 753,
+      "detail": "5 covered equities • live closes through 2026-11-30"
     },
     {
       "id": "venture-capital",
@@ -69,7 +69,7 @@
       "url": "https://vc.calebli.com",
       "statusHttp": 200,
       "ok": true,
-      "latencyMs": 281,
+      "latencyMs": 348,
       "detail": "Quarterly SEC N-PORT mark analytics live"
     },
     {
@@ -78,7 +78,7 @@
       "url": "https://calebli.com/bay-area-property-tax/",
       "statusHttp": 200,
       "ok": true,
-      "latencyMs": 282,
+      "latencyMs": 184,
       "detail": "267 Bay Area ZCTAs (9 counties) Census audit live"
     },
     {
@@ -87,7 +87,7 @@
       "url": "https://calebli.com/executive-ops/",
       "statusHttp": 200,
       "ok": true,
-      "latencyMs": 375,
+      "latencyMs": 449,
       "detail": "Root homepage + AI Ops hub HTTP 200 • 6 live agents published"
     }
   ],
@@ -121,16 +121,16 @@
       "snapshotPriceStr": "A$1.07",
       "targetPrice": 2.28,
       "targetPriceStr": "A$2.28",
-      "latestDate": "2026-11-27",
-      "latestClose": 1.29,
-      "latestCloseStr": "A$1.29",
-      "change1dPct": 4.9,
-      "change30dPct": -3.7,
-      "ytdPct": 50.0,
-      "driftFromSnapshotPct": 20.6,
-      "impliedUpsideLivePct": 76.7,
+      "latestDate": "2026-11-30",
+      "latestClose": 1.33,
+      "latestCloseStr": "A$1.33",
+      "change1dPct": 3.1,
+      "change30dPct": 26.7,
+      "ytdPct": 54.7,
+      "driftFromSnapshotPct": 24.3,
+      "impliedUpsideLivePct": 71.4,
       "digestSignal": "ALIGNED",
-      "signalNote": "Live close A$1.29 tracks within +20.6% of A$1.07 model mark (+76.7% implied to target)."
+      "signalNote": "Live close A$1.33 tracks within +24.3% of A$1.07 model mark (+71.4% implied to target)."
     },
     {
       "ticker": "PYPL",
@@ -195,6 +195,12 @@
   ],
   "recentCommits": [
     {
+      "sha": "8d880d4",
+      "date": "2026-11-30",
+      "message": "Add Chief of Staff live daily digest, equity drift monitor, and daily GitHub Actions workflow",
+      "repo": "calebli.com"
+    },
+    {
       "sha": "a1e3482",
       "date": "2026-11-29",
       "message": "List live-only agents on front page with click-through Narrative, SOP, and time-series impact metrics",
@@ -210,12 +216,6 @@
       "sha": "b6155b7",
       "date": "2026-11-28",
       "message": "Lead personal site with AI Ops framework, real token telemetry, and compact PR/KPI table",
-      "repo": "calebli.com"
-    },
-    {
-      "sha": "c4177d3",
-      "date": "2026-11-25",
-      "message": "Replace products and AI agents sections with top Experimental Agentic Work showcase",
       "repo": "calebli.com"
     }
   ]
