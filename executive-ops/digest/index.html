@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth scroll-pt-24">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chief of Staff Live Daily Digest | Caleb Li AI Ops</title>
+  <meta name="description" content="Automated daily Tier 0/1 executive digest monitoring live portfolio properties, OpenPHR sitemap health, and equity underwriting drift." />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230f172a'/><text x='50' y='65' font-family='serif' font-size='45' font-weight='bold' fill='white' text-anchor='middle'>CL<tspan fill='%232563eb'>.</tspan></text></svg>" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #ffffff;
+      color: #334155;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tnum {
+      font-variant-numeric: tabular-nums;
+    }
+    .glass-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+    }
+  </style>
+</head>
+<body class="antialiased relative overflow-x-hidden">
+  <header class="fixed w-full top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+    <nav class="container mx-auto px-6 py-4 flex justify-between items-center max-w-6xl">
+      <div class="flex items-center gap-2.5 text-sm">
+        <a href="../../" class="font-serif text-xl font-bold text-slate-900 tracking-wide">CL<span class="text-blue-600">.</span></a>
+        <span class="text-slate-300">/</span>
+        <a href="../" class="text-xs font-semibold uppercase tracking-widest text-slate-500 hover:text-slate-900">AI Ops</a>
+        <span class="text-slate-300">/</span>
+        <span class="text-xs font-semibold uppercase tracking-widest text-blue-700">Chief of Staff Daily Digest</span>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <a href="../../#cos-daily-digest" class="px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-full hover:border-slate-300 hover:text-slate-900 transition-all">&larr; Front Page</a>
+        <a href="../" class="hidden sm:inline-flex px-3.5 py-1.5 text-xs font-semibold text-slate-600 bg-slate-50 border border-slate-200 rounded-full hover:border-slate-300 hover:text-slate-900 transition-all">AI Ops Hub</a>
+        <a href="../deck/" class="hidden sm:inline-flex px-3.5 py-1.5 text-xs font-semibold text-white bg-slate-900 rounded-full hover:bg-slate-800 transition-all">8-Slide Deck</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container mx-auto px-6 md:px-10 pt-28 pb-20 max-w-6xl space-y-10">
+    <!-- Hero -->
+    <section class="pb-8 border-b border-slate-200">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span id="digest-updated-pill" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+          </span>
+          Updated Daily • Nov 29, 2026
+        </span>
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">Tier 0 &bull; $0 LLM Token Preflight</span>
+        <span id="digest-systems-pill" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 tnum">5/5 Live Systems HTTP 200</span>
+      </div>
+      <h1 class="text-3xl md:text-5xl font-serif font-bold text-slate-900 tracking-tight mb-3">Chief of Staff Live Daily Digest</h1>
+      <p class="text-base md:text-lg text-slate-600 max-w-3xl">
+        Automated daily verification sweep across all public properties, Search Console sitemap health, and equity model drift vs. live market closes (<span id="digest-utc-stamp" class="font-mono text-sm text-slate-500">2026-11-30T04:57:45Z</span>).
+      </p>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-7 tnum">
+        <div class="glass-card p-4">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Live Domains</p>
+          <p id="kpi-domains" class="text-2xl font-serif font-bold text-slate-900 mt-1">5/5 Healthy</p>
+          <p class="text-xs text-slate-500 mt-0.5">Direct HTTPS 200 probes</p>
+        </div>
+        <div class="glass-card p-4">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">OpenPHR Sitemap</p>
+          <p id="kpi-sitemap" class="text-2xl font-serif font-bold text-slate-900 mt-1">106 URLs</p>
+          <p id="kpi-sitemap-sub" class="text-xs text-slate-500 mt-0.5">Latest lastmod 2026-11-26</p>
+        </div>
+        <div class="glass-card p-4">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Equity Thesis Flags</p>
+          <p id="kpi-equity-flags" class="text-2xl font-serif font-bold text-rose-700 mt-1">1 Review Req.</p>
+          <p id="kpi-equity-sub" class="text-xs text-slate-500 mt-0.5">Out of 5 covered stocks</p>
+        </div>
+        <div class="glass-card p-4">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Cadence &amp; Tokens</p>
+          <p id="kpi-cadence" class="text-2xl font-serif font-bold text-slate-900 mt-1">Daily 05:15 PT</p>
+          <p class="text-xs text-slate-500 mt-0.5">GitHub Actions &bull; 6 live agents</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Priority Triage & Governance Alerts -->
+    <section id="digest-alerts" class="space-y-4">
+      <div class="flex items-center gap-4">
+        <h2 class="text-2xl font-serif font-semibold text-slate-900">1. Priority Triage &amp; Governance Alerts</h2>
+        <div class="h-px bg-gradient-to-r from-slate-200 to-transparent flex-grow"></div>
+      </div>
+      <div id="digest-alerts-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="glass-card p-5 border-l-4 border-l-rose-500">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-rose-50 text-rose-700 border-rose-200">HIGH</span>
+          <span class="text-xs font-medium text-slate-400">AI Investing (GRAB)</span>
+        </div>
+        <h3 class="text-sm font-semibold text-slate-900 mb-1.5">GRAB Underwriting Drift Alert — THESIS REVIEW REQUIRED</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">investing.calebli.com/app.js still displays OVERWEIGHT at a frozen USD$3.41 snapshot (Nov 6 post-Q3 pop), while factual_daily_prices.js closed 2026-11-27 at $2.95 (-13.5% vs mark; -41.9% YTD). Downward pressure stems from the $1.49B cash Atome Financial BNPL deal (credit/NPL risk &amp; analyst caution), $750M Malaysia AI JDs, blocked $600M foodpanda Taiwan deal ($60M breakup fee), thin GAAP margins, and ASEAN FX — re-underwrite stance &amp; stop-loss gate.</p>
+      </div>
+      <div class="glass-card p-5 border-l-4 border-l-amber-500">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-amber-50 text-amber-800 border-amber-200">MEDIUM</span>
+          <span class="text-xs font-medium text-slate-400">AI Investing (ADSK)</span>
+        </div>
+        <h3 class="text-sm font-semibold text-slate-900 mb-1.5">ADSK Snapshot Watch — -5.4% vs Model</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">Trading -5.4% below USD$261.72 model snapshot (+2.2% 30D); monitor relative to target USD$285.00.</p>
+      </div>
+      <div class="glass-card p-5 border-l-4 border-l-blue-500">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-blue-50 text-blue-700 border-blue-200">INFO</span>
+          <span class="text-xs font-medium text-slate-400">OpenPHR &amp; CareHub</span>
+        </div>
+        <h3 class="text-sm font-semibold text-slate-900 mb-1.5">Live Sitemap 106 URLs (lastmod 2026-11-26) &amp; Weekly Growth Target</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">openphr.org HTTP 200 with GA4=active. Track Search Console indexation lift from 135 -&gt; 148 pages and weekly engaged sessions from 11-15/wk toward 20/wk by end of Dec 2026.</p>
+      </div>
+      <div class="glass-card p-5 border-l-4 border-l-blue-500">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-blue-50 text-blue-700 border-blue-200">INFO</span>
+          <span class="text-xs font-medium text-slate-400">VC Intelligence</span>
+        </div>
+        <h3 class="text-sm font-semibold text-slate-900 mb-1.5">SEC N-PORT Pipeline &amp; Working-Tree Hygiene</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">vc.calebli.com HTTP 200; keep quarterly N-PORT ingestion deterministic and reconcile local working-tree diff before next mark refresh.</p>
+      </div>
+      </div>
+    </section>
+
+    <!-- 2. Equity Underwriting vs Live Market Drift -->
+    <section id="digest-equities" class="glass-card overflow-hidden border-t-4 border-t-rose-500">
+      <div class="px-6 py-5 border-b border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-rose-700">AI Investing Drift Monitor &bull; investing.calebli.com</span>
+          <h2 class="text-2xl font-serif font-semibold text-slate-900 mt-0.5">2. Public Equities: Live Market Close vs. Model Underwriting</h2>
+          <p class="text-xs text-slate-500 mt-1">Compares daily closing prices from factual_daily_prices.js against static stance marks in app.js to catch stale ratings early.</p>
+        </div>
+        <span class="text-xs font-medium text-slate-500 tnum">Prices as of 2026-11-27</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[780px]">
+          <thead>
+            <tr class="border-b border-slate-200 bg-white text-[11px] uppercase tracking-wider text-slate-500 font-semibold">
+              <th class="py-3 px-5">Ticker &amp; Company</th>
+              <th class="py-3 px-4">App Stance</th>
+              <th class="py-3 px-4">Snapshot &rarr; Live Close</th>
+              <th class="py-3 px-4">1D / 30D / YTD</th>
+              <th class="py-3 px-4">Model Target</th>
+              <th class="py-3 px-5">Chief of Staff Signal &amp; Drivers</th>
+            </tr>
+          </thead>
+          <tbody id="digest-equities-tbody" class="divide-y divide-slate-100 text-xs">
+            <tr class="hover:bg-slate-50/70 transition-colors align-top">
+              <td class="py-3.5 px-5">
+                <div class="font-bold text-slate-900">GRAB</div>
+                <div class="text-[11px] text-slate-500">Grab Holdings Ltd.</div>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap">
+                <span class="inline-flex px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-800 border border-slate-200">OVERWEIGHT</span>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap tnum">
+                <div class="font-semibold text-slate-900">USD$3.41 &rarr; $2.95</div>
+                <div class="text-[11px] text-rose-700 font-semibold">-13.5% drift (2026-11-27)</div>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap tnum">
+                <div>1D: <span class="font-medium">+8.5%</span></div>
+                <div>30D: <span class="font-medium">+7.3%</span></div>
+                <div class="text-rose-700 font-semibold">YTD: -41.9%</div>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap tnum">
+                <div class="font-semibold text-slate-900">USD$4.62</div>
+                <div class="text-[11px] text-slate-500">+56.6% live upside</div>
+              </td>
+              <td class="py-3.5 px-5 max-w-md">
+                <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold border mb-1.5 bg-rose-50 text-rose-700 border-rose-200">THESIS REVIEW REQUIRED</span>
+                <p class="text-[11px] text-slate-600 leading-relaxed">Closed $2.95 (-13.5% vs Nov 6 $3.41 post-Q3 mark; -41.9% YTD): Q3 Adj. EBITDA beat ($237M) overshadowed by $1.49B Atome BNPL cash deal &amp; thin GAAP margin overhang — review OVERWEIGHT stance &amp; stop-loss gate.</p>
+              </td>
+            </tr>
+            <tr class="hover:bg-slate-50/70 transition-colors align-top">
+              <td class="py-3.5 px-5">
+                <div class="font-bold text-slate-900">APX</div>
+                <div class="text-[11px] text-slate-500">Appen Limited</div>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap">
+                <span class="inline-flex px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-800 border border-slate-200">STRONG BUY / LONG</span>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap tnum">
+                <div class="font-semibold text-slate-900">A$1.07 &rarr; A$1.29</div>
+                <div class="text-[11px] text-emerald-700 font-medium">+20.6% drift (2026-11-27)</div>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap tnum">
+                <div>1D: <span class="font-medium">+4.9%</span></div>
+                <div>30D: <span class="font-medium">-3.7%</span></div>
+                <div class="text-emerald-700 font-semibold">YTD: +50.0%</div>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap tnum">
+                <div class="font-semibold text-slate-900">A$2.28</div>
+                <div class="text-[11px] text-slate-500">+76.7% live upside</div>
+              </td>
+              <td class="py-3.5 px-5 max-w-md">
+                <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold border mb-1.5 bg-emerald-50 text-emerald-700 border-emerald-200">ALIGNED</span>
+                <p class="text-[11px] text-slate-600 leading-relaxed">Live close A$1.29 tracks within +20.6% of A$1.07 model mark (+76.7% implied to target).</p>
+              </td>
+            </tr>
+            <tr class="hover:bg-slate-50/70 transition-colors align-top">
+              <td class="py-3.5 px-5">
+                <div class="font-bold text-slate-900">PYPL</div>
+                <div class="text-[11px] text-slate-500">PayPal Holdings Inc.</div>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap">
+                <span class="inline-flex px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-800 border border-slate-200">NEUTRAL</span>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap tnum">
+                <div class="font-semibold text-slate-900">USD$59.24 &rarr; $58.63</div>
+                <div class="text-[11px] text-amber-700 font-medium">-1.0% drift (2026-11-27)</div>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap tnum">
+                <div>1D: <span class="font-medium">+5.4%</span></div>
+                <div>30D: <span class="font-medium">+3.7%</span></div>
+                <div class="text-emerald-700 font-semibold">YTD: +1.5%</div>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap tnum">
+                <div class="font-semibold text-slate-900">USD$82.00</div>
+                <div class="text-[11px] text-slate-500">+39.9% live upside</div>
+              </td>
+              <td class="py-3.5 px-5 max-w-md">
+                <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold border mb-1.5 bg-emerald-50 text-emerald-700 border-emerald-200">ALIGNED</span>
+                <p class="text-[11px] text-slate-600 leading-relaxed">Live close $58.63 tracks within -1.0% of USD$59.24 model mark (+39.9% implied to target).</p>
+              </td>
+            </tr>
+            <tr class="hover:bg-slate-50/70 transition-colors align-top">
+              <td class="py-3.5 px-5">
+                <div class="font-bold text-slate-900">UBER</div>
+                <div class="text-[11px] text-slate-500">Uber Technologies Inc.</div>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap">
+                <span class="inline-flex px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-800 border border-slate-200">OVERWEIGHT</span>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap tnum">
+                <div class="font-semibold text-slate-900">USD$68.59 &rarr; $67.28</div>
+                <div class="text-[11px] text-amber-700 font-medium">-1.9% drift (2026-11-27)</div>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap tnum">
+                <div>1D: <span class="font-medium">+4.9%</span></div>
+                <div>30D: <span class="font-medium">+3.1%</span></div>
+                <div class="text-slate-600 font-semibold">YTD: -18.8%</div>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap tnum">
+                <div class="font-semibold text-slate-900">USD$105.00</div>
+                <div class="text-[11px] text-slate-500">+56.1% live upside</div>
+              </td>
+              <td class="py-3.5 px-5 max-w-md">
+                <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold border mb-1.5 bg-emerald-50 text-emerald-700 border-emerald-200">ALIGNED</span>
+                <p class="text-[11px] text-slate-600 leading-relaxed">Live close $67.28 tracks within -1.9% of USD$68.59 model mark (+56.1% implied to target).</p>
+              </td>
+            </tr>
+            <tr class="hover:bg-slate-50/70 transition-colors align-top">
+              <td class="py-3.5 px-5">
+                <div class="font-bold text-slate-900">ADSK</div>
+                <div class="text-[11px] text-slate-500">Autodesk, Inc.</div>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap">
+                <span class="inline-flex px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-800 border border-slate-200">BUY / OVERWEIGHT</span>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap tnum">
+                <div class="font-semibold text-slate-900">USD$261.72 &rarr; $247.60</div>
+                <div class="text-[11px] text-amber-700 font-medium">-5.4% drift (2026-11-27)</div>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap tnum">
+                <div>1D: <span class="font-medium">+2.2%</span></div>
+                <div>30D: <span class="font-medium">+2.2%</span></div>
+                <div class="text-slate-600 font-semibold">YTD: -13.6%</div>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap tnum">
+                <div class="font-semibold text-slate-900">USD$285.00</div>
+                <div class="text-[11px] text-slate-500">+15.1% live upside</div>
+              </td>
+              <td class="py-3.5 px-5 max-w-md">
+                <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold border mb-1.5 bg-amber-50 text-amber-800 border-amber-200">WATCH DRIFT</span>
+                <p class="text-[11px] text-slate-600 leading-relaxed">Trading -5.4% below USD$261.72 model snapshot (+2.2% 30D); monitor relative to target USD$285.00.</p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. Live Domain & Sitemap Health -->
+    <section id="digest-domains" class="glass-card overflow-hidden border-t-4 border-t-emerald-600">
+      <div class="px-6 py-5 border-b border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-emerald-700">Live Web Verification</span>
+          <h2 class="text-2xl font-serif font-semibold text-slate-900 mt-0.5">3. Live Domain, Latency &amp; Sitemap Health</h2>
+        </div>
+        <span class="text-xs font-medium text-slate-500">Checked directly against production URLs</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[680px]">
+          <thead>
+            <tr class="border-b border-slate-200 bg-white text-[11px] uppercase tracking-wider text-slate-500 font-semibold">
+              <th class="py-3 px-5">Public Property</th>
+              <th class="py-3 px-4">Status</th>
+              <th class="py-3 px-4">Latency</th>
+              <th class="py-3 px-5">Live Inspection Detail</th>
+            </tr>
+          </thead>
+          <tbody id="digest-domains-tbody" class="divide-y divide-slate-100 text-xs">
+            <tr class="hover:bg-slate-50/70 transition-colors">
+              <td class="py-3.5 px-5 font-medium text-slate-900">
+                <div>OpenPHR &amp; CareHub</div>
+                <a href="https://openphr.org" target="_blank" rel="noopener noreferrer" class="text-xs text-blue-600 hover:underline">openphr.org &rarr;</a>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap tnum">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                  HTTP 200
+                </span>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap font-mono text-xs text-slate-600 tnum">297 ms</td>
+              <td class="py-3.5 px-5 text-xs text-slate-600">Sitemap 106 URLs • latest lastmod 2026-11-26 • GA4 active</td>
+            </tr>
+            <tr class="hover:bg-slate-50/70 transition-colors">
+              <td class="py-3.5 px-5 font-medium text-slate-900">
+                <div>AI Investing Terminal</div>
+                <a href="https://investing.calebli.com" target="_blank" rel="noopener noreferrer" class="text-xs text-blue-600 hover:underline">investing.calebli.com &rarr;</a>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap tnum">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                  HTTP 200
+                </span>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap font-mono text-xs text-slate-600 tnum">406 ms</td>
+              <td class="py-3.5 px-5 text-xs text-slate-600">5 covered equities • live closes through 2026-11-27</td>
+            </tr>
+            <tr class="hover:bg-slate-50/70 transition-colors">
+              <td class="py-3.5 px-5 font-medium text-slate-900">
+                <div>VC Intelligence</div>
+                <a href="https://vc.calebli.com" target="_blank" rel="noopener noreferrer" class="text-xs text-blue-600 hover:underline">vc.calebli.com &rarr;</a>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap tnum">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                  HTTP 200
+                </span>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap font-mono text-xs text-slate-600 tnum">281 ms</td>
+              <td class="py-3.5 px-5 text-xs text-slate-600">Quarterly SEC N-PORT mark analytics live</td>
+            </tr>
+            <tr class="hover:bg-slate-50/70 transition-colors">
+              <td class="py-3.5 px-5 font-medium text-slate-900">
+                <div>Bay Area Property Tax &amp; Business Audit</div>
+                <a href="https://calebli.com/bay-area-property-tax/" target="_blank" rel="noopener noreferrer" class="text-xs text-blue-600 hover:underline">calebli.com/bay-area-property-tax/ &rarr;</a>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap tnum">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                  HTTP 200
+                </span>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap font-mono text-xs text-slate-600 tnum">282 ms</td>
+              <td class="py-3.5 px-5 text-xs text-slate-600">267 Bay Area ZCTAs (9 counties) Census audit live</td>
+            </tr>
+            <tr class="hover:bg-slate-50/70 transition-colors">
+              <td class="py-3.5 px-5 font-medium text-slate-900">
+                <div>Personal Website &amp; AI Ops Hub</div>
+                <a href="https://calebli.com/executive-ops/" target="_blank" rel="noopener noreferrer" class="text-xs text-blue-600 hover:underline">calebli.com/executive-ops/ &rarr;</a>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap tnum">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                  HTTP 200
+                </span>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap font-mono text-xs text-slate-600 tnum">375 ms</td>
+              <td class="py-3.5 px-5 text-xs text-slate-600">Root homepage + AI Ops hub HTTP 200 • 6 live agents published</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Portfolio Telemetry & Recent Public Commits -->
+    <section id="digest-pulse" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="glass-card p-6 lg:col-span-5 space-y-3">
+        <span class="text-[11px] font-semibold uppercase tracking-widest text-blue-600">Cross-Portfolio Telemetry</span>
+        <h2 class="text-xl font-serif font-semibold text-slate-900">4. AI Ops Footprint</h2>
+        <div class="grid grid-cols-2 gap-3 tnum">
+          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3">
+            <p class="text-[11px] text-slate-400 uppercase font-semibold">Total Commits</p>
+            <p id="pulse-commits" class="text-lg font-bold text-slate-900">1,491</p>
+            <p id="pulse-commits-30d" class="text-[11px] text-emerald-700">+75 (30d)</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3">
+            <p class="text-[11px] text-slate-400 uppercase font-semibold">Prompt Cache Hit</p>
+            <p id="pulse-cache-hit" class="text-lg font-bold text-slate-900">90.7%</p>
+            <p class="text-[11px] text-slate-500">601.7M tokens</p>
+          </div>
+        </div>
+        <p class="text-xs text-slate-500 leading-relaxed pt-2 border-t border-slate-100">
+          Scheduled daily via GitHub Actions (<code class="font-mono text-[11px] bg-slate-100 px-1.5 py-0.5 rounded">13:15 UTC</code> / <code class="font-mono text-[11px] bg-slate-100 px-1.5 py-0.5 rounded">05:15 PST</code>). Private domains and confidential advisory details are strictly excluded.
+        </p>
+      </div>
+
+      <div class="glass-card p-6 lg:col-span-7">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="text-lg font-serif font-semibold text-slate-900">Recent Platform Deployments (Public)</h3>
+          <span class="text-xs text-slate-400">OpenPHRorg/Personal-Website</span>
+        </div>
+        <ul id="digest-commits-list">
+          <li class="flex items-start justify-between gap-3 py-2.5 border-b border-slate-100 last:border-b-0 text-xs">
+            <div>
+              <span class="font-mono font-semibold text-blue-700 mr-2">a1e3482</span>
+              <span class="text-slate-700">List live-only agents on front page with click-through Narrative, SOP, and time-series impact metrics</span>
+            </div>
+            <span class="font-mono text-slate-400 whitespace-nowrap tnum">2026-11-29</span>
+          </li>
+          <li class="flex items-start justify-between gap-3 py-2.5 border-b border-slate-100 last:border-b-0 text-xs">
+            <div>
+              <span class="font-mono font-semibold text-blue-700 mr-2">4023e52</span>
+              <span class="text-slate-700">Add Muse Agent Layer, verified Impact KPIs, 6 agent case studies, and exportable PDF/PPTX deck</span>
+            </div>
+            <span class="font-mono text-slate-400 whitespace-nowrap tnum">2026-11-29</span>
+          </li>
+          <li class="flex items-start justify-between gap-3 py-2.5 border-b border-slate-100 last:border-b-0 text-xs">
+            <div>
+              <span class="font-mono font-semibold text-blue-700 mr-2">b6155b7</span>
+              <span class="text-slate-700">Lead personal site with AI Ops framework, real token telemetry, and compact PR/KPI table</span>
+            </div>
+            <span class="font-mono text-slate-400 whitespace-nowrap tnum">2026-11-28</span>
+          </li>
+          <li class="flex items-start justify-between gap-3 py-2.5 border-b border-slate-100 last:border-b-0 text-xs">
+            <div>
+              <span class="font-mono font-semibold text-blue-700 mr-2">c4177d3</span>
+              <span class="text-slate-700">Replace products and AI agents sections with top Experimental Agentic Work showcase</span>
+            </div>
+            <span class="font-mono text-slate-400 whitespace-nowrap tnum">2026-11-25</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 py-8 bg-slate-50/50">
+    <div class="container mx-auto px-6 max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <p>&copy; <span id="currentYear"></span> Caleb Li &bull; Chief of Staff Live Daily Digest</p>
+      <p class="text-slate-400">Zero-token automated preflight &bull; Privacy firewall enforced</p>
+    </div>
+  </footer>
+
+  <script src="../data/daily_digest.js"></script>
+  <script>
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    (function () {
+      function escJs(v) {
+        return String(v == null ? '' : v)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function applyDigest(d) {
+        if (!d || typeof d !== 'object') return;
+        const k = d.summaryKpis || {};
+        const set = (id, val) => {
+          const el = document.getElementById(id);
+          if (el && val != null) el.textContent = val;
+        };
+        if (d.digestDatePt) set('digest-updated-pill', 'Updated Daily \u2022 ' + d.digestDatePt);
+        if (d.generatedAtUtc) set('digest-utc-stamp', d.generatedAtUtc);
+        if (k.domainsOk != null && k.domainsTotal != null) {
+          set('digest-systems-pill', k.domainsOk + '/' + k.domainsTotal + ' Live Systems HTTP 200');
+          set('kpi-domains', k.domainsOk + '/' + k.domainsTotal + ' Healthy');
+        }
+        if (k.openphrSitemapUrls != null) set('kpi-sitemap', k.openphrSitemapUrls + ' URLs');
+        if (k.openphrLatestLastmod) set('kpi-sitemap-sub', 'Latest lastmod ' + k.openphrLatestLastmod);
+        if (k.thesisReviewCount != null) set('kpi-equity-flags', k.thesisReviewCount + ' Review Req.');
+        if (k.equitiesTracked != null) set('kpi-equity-sub', 'Out of ' + k.equitiesTracked + ' covered stocks');
+        if (k.totalCommits != null) set('pulse-commits', Number(k.totalCommits).toLocaleString('en-US'));
+        if (k.commits30d != null) set('pulse-commits-30d', '+' + k.commits30d + ' (30d)');
+        if (k.cacheHitPct != null) set('pulse-cache-hit', k.cacheHitPct + '%');
+      }
+
+      if (window.COS_DAILY_DIGEST) applyDigest(window.COS_DAILY_DIGEST);
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        fetch('../data/daily_digest.json', { cache: 'no-store' })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => { if (d) applyDigest(d); })
+          .catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>

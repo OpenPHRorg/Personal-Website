@@ -119,6 +119,10 @@ const vaultJsonPath = path.join(EXEC_OPS_DIR, "data", "protected_vault.json");
 const vaultJsPath = path.join(EXEC_OPS_DIR, "data", "protected_vault.js");
 const museJsonPath = path.join(EXEC_OPS_DIR, "data", "muse_layer.json");
 const museJsPath = path.join(EXEC_OPS_DIR, "data", "muse_layer.js");
+const digestJsonPath = path.join(EXEC_OPS_DIR, "data", "daily_digest.json");
+const digestJsPath = path.join(EXEC_OPS_DIR, "data", "daily_digest.js");
+const digestHtmlPath = path.join(EXEC_OPS_DIR, "digest", "index.html");
+const digestCronPath = path.join(SITE_ROOT, ".github", "workflows", "daily_cos_digest.yml");
 const dashHtmlPath = path.join(EXEC_OPS_DIR, "index.html");
 const deckHtmlPath = path.join(EXEC_OPS_DIR, "deck", "index.html");
 const pdfExportPath = path.join(EXEC_OPS_DIR, "exports", "muse-agent-layer-sep-nov-2026.pdf");
@@ -132,6 +136,10 @@ for (const p of [
   vaultJsPath,
   museJsonPath,
   museJsPath,
+  digestJsonPath,
+  digestJsPath,
+  digestHtmlPath,
+  digestCronPath,
   dashHtmlPath,
   deckHtmlPath,
   pdfExportPath,
@@ -231,6 +239,22 @@ const pptxBuf = fs.readFileSync(pptxExportPath);
 assert.ok(pptxBuf.subarray(0, 2).toString("ascii") === "PK", "PPTX export must start with PK");
 assert.ok(pptxBuf.length > 15000, `PPTX export size must be > 15000 bytes, got ${pptxBuf.length}`);
 
+// 3c. Validate Chief of Staff Live Daily Digest data, workflow, & page
+const digestJsonRaw = fs.readFileSync(digestJsonPath, "utf8");
+const digestJsRaw = fs.readFileSync(digestJsPath, "utf8");
+const digestData = JSON.parse(digestJsonRaw);
+const digestPrefix = "window.COS_DAILY_DIGEST = ";
+assert.ok(digestJsRaw.startsWith(digestPrefix), "daily_digest.js missing window.COS_DAILY_DIGEST prefix");
+assert.deepEqual(JSON.parse(digestJsRaw.slice(digestPrefix.length).replace(/;\s*$/, "")), digestData);
+assert.ok(typeof digestData.digestDatePt === "string" && digestData.digestDatePt.length > 0, "daily_digest.json missing digestDatePt");
+assert.ok(Array.isArray(digestData.domainChecks) && digestData.domainChecks.length === 5, "daily_digest.json domainChecks.length must === 5");
+assert.ok(Array.isArray(digestData.equityWatch) && digestData.equityWatch.length === 5, "daily_digest.json equityWatch.length must === 5");
+assert.ok(
+  digestData.equityWatch.some((e) => e.ticker === "GRAB" && e.digestSignal === "THESIS REVIEW REQUIRED"),
+  "daily_digest.json must flag GRAB as THESIS REVIEW REQUIRED"
+);
+assert.ok(Array.isArray(digestData.actionAlerts) && digestData.actionAlerts.length >= 1, "daily_digest.json actionAlerts.length must be >= 1");
+
 // 4. Validate root index.html integration cleanly preserves existing sections
 const rootHtml = fs.readFileSync(rootHtmlPath, "utf8");
 const navMatches = rootHtml.match(/href="executive-ops\/"/g) || [];
@@ -242,6 +266,8 @@ for (const removedId of ['id="products"', 'id="ai-agents"']) {
   assert.ok(!rootHtml.includes(removedId), `Root index.html still contains removed section ${removedId}`);
 }
 assert.ok(rootHtml.includes('id="experimental-work"'), "Root index.html missing #experimental-work section");
+assert.ok(rootHtml.includes('id="cos-daily-digest"'), "Root index.html missing #cos-daily-digest section");
+assert.ok(rootHtml.includes("executive-ops/digest/"), "Root index.html missing link to executive-ops/digest/");
 assert.ok(rootHtml.includes('id="live-agents"'), "Root index.html missing #live-agents section");
 assert.ok(rootHtml.includes('id="home-live-agents-grid"'), "Root index.html missing #home-live-agents-grid");
 assert.ok(!rootHtml.includes("Vivid Vision Advisory"), "Root index.html must list LIVE agents only (must not include Vivid Vision Advisory)");
@@ -272,8 +298,10 @@ for (const museToken of [
 // 5. Validate HTML DOM IDs, inline JS syntax, and zero dev/task leaks on public HTML
 const dashHtml = fs.readFileSync(dashHtmlPath, "utf8");
 const deckHtml = fs.readFileSync(deckHtmlPath, "utf8");
+const digestHtml = fs.readFileSync(digestHtmlPath, "utf8");
 for (const reqId of [
   'id="model"',
+  'id="exec-cos-digest-banner"',
   'id="strategy"',
   'id="workstreams"',
   'id="muse-layer"',
@@ -289,6 +317,9 @@ for (const reqId of [
   "exports/muse-agent-layer-sep-nov-2026.pptx",
 ]) {
   assert.ok(dashHtml.includes(reqId), `executive-ops/index.html missing required element ${reqId}`);
+}
+for (const reqDigestId of ['id="digest-alerts"', 'id="digest-domains"', 'id="digest-equities"', 'id="digest-pulse"']) {
+  assert.ok(digestHtml.includes(reqDigestId), `executive-ops/digest/index.html missing required element ${reqDigestId}`);
 }
 
 function validateHtmlDomAndScripts(htmlText, label, minScripts) {
@@ -315,6 +346,7 @@ function validateHtmlDomAndScripts(htmlText, label, minScripts) {
 const dashChecks = validateHtmlDomAndScripts(dashHtml, "executive-ops/index.html", 2);
 const rootChecks = validateHtmlDomAndScripts(rootHtml, "Personal-Website/index.html", 2);
 const deckChecks = validateHtmlDomAndScripts(deckHtml, "executive-ops/deck/index.html", 2);
+const digestChecks = validateHtmlDomAndScripts(digestHtml, "executive-ops/digest/index.html", 2);
 const agentChecks = agentPages.map((ap) =>
   validateHtmlDomAndScripts(ap.text, `executive-ops/agents/${ap.slug}/index.html`, 2)
 );
@@ -322,11 +354,13 @@ const inlineScriptsChecked =
   dashChecks.scriptsChecked +
   rootChecks.scriptsChecked +
   deckChecks.scriptsChecked +
+  digestChecks.scriptsChecked +
   agentChecks.reduce((acc, c) => acc + c.scriptsChecked, 0);
 const referencedIds = [
   ...dashChecks.referencedIds,
   ...rootChecks.referencedIds,
   ...deckChecks.referencedIds,
+  ...digestChecks.referencedIds,
   ...agentChecks.flatMap((c) => c.referencedIds),
 ];
 
@@ -364,6 +398,9 @@ const allFiles = [
   { name: "executive-ops/data/public_overview.js", text: pubJsRaw, publicOnly: true },
   { name: "executive-ops/data/muse_layer.json", text: museJsonRaw, publicOnly: true },
   { name: "executive-ops/data/muse_layer.js", text: museJsRaw, publicOnly: true },
+  { name: "executive-ops/data/daily_digest.json", text: digestJsonRaw, publicOnly: true },
+  { name: "executive-ops/data/daily_digest.js", text: digestJsRaw, publicOnly: true },
+  { name: "executive-ops/digest/index.html", text: digestHtml, publicOnly: true },
   { name: "executive-ops/deck/index.html", text: deckHtml, publicOnly: true },
   ...agentPages.map((ap) => ({
     name: `executive-ops/agents/${ap.slug}/index.html`,

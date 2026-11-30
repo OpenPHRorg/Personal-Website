@@ -103,6 +103,7 @@
       </div>
       <div class="hidden md:flex items-center space-x-5">
         <a href="#model" class="nav-link text-sm font-medium whitespace-nowrap">Operating Model</a>
+        <a href="digest/" class="nav-link text-sm font-medium whitespace-nowrap text-emerald-700">Daily Digest</a>
         <a href="#strategy" class="nav-link text-sm font-medium whitespace-nowrap">Strategy</a>
         <a href="#workstreams" class="nav-link text-sm font-medium whitespace-nowrap">Workstreams</a>
         <a href="#muse-layer" class="nav-link text-sm font-medium whitespace-nowrap">Muse Layer</a>
@@ -122,6 +123,7 @@
     </nav>
     <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-slate-200 absolute w-full shadow-lg">
       <a href="#model" class="block text-slate-600 hover:bg-slate-50 hover:text-slate-900 px-6 py-3.5 text-sm font-medium border-b border-slate-100">Operating Model</a>
+      <a href="digest/" class="block text-emerald-700 hover:bg-slate-50 hover:text-emerald-900 px-6 py-3.5 text-sm font-semibold border-b border-slate-100">Chief of Staff Daily Digest</a>
       <a href="#strategy" class="block text-slate-600 hover:bg-slate-50 hover:text-slate-900 px-6 py-3.5 text-sm font-medium border-b border-slate-100">Strategy</a>
       <a href="#workstreams" class="block text-slate-600 hover:bg-slate-50 hover:text-slate-900 px-6 py-3.5 text-sm font-medium border-b border-slate-100">Workstreams</a>
       <a href="#muse-layer" class="block text-slate-600 hover:bg-slate-50 hover:text-slate-900 px-6 py-3.5 text-sm font-medium border-b border-slate-100">Muse Layer</a>
@@ -285,6 +287,23 @@
           <h3 class="font-semibold text-slate-900 mb-1.5">Zero-Recurrence Audits</h3>
           <p class="text-slate-600">Whenever an operational snag occurs, an automated verification check is engineered permanently into the workflow.</p>
         </div>
+      </div>
+
+      <!-- Chief of Staff Live Daily Digest Callout -->
+      <div id="exec-cos-digest-banner" class="glass-card p-5 mt-6 border-l-4 border-l-emerald-600 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+            </span>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-emerald-700">Automated Tier 0/1 Daily Digest</span>
+          </div>
+          <p id="exec-digest-summary" class="text-sm text-slate-700 font-medium tnum">Daily 05:15 PT live health probe, OpenPHR sitemap monitor, and public equity thesis-drift check active.</p>
+        </div>
+        <a href="digest/" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-full shadow-sm transition-all whitespace-nowrap">
+          Open Chief of Staff Daily Digest &rarr;
+        </a>
       </div>
     </section>
 
@@ -751,6 +770,7 @@
   <script src="data/public_overview.js"></script>
   <script src="data/protected_vault.js"></script>
   <script src="data/muse_layer.js"></script>
+  <script src="data/daily_digest.js"></script>
   <script>
     (function (global) {
       const K = new Uint32Array([
@@ -920,6 +940,9 @@
         data: window.MUSE_AGENT_DATA || null,
         slideIdx: 0
       };
+      const digestState = {
+        data: window.COS_DAILY_DIGEST || null
+      };
       const vaultState = {
         envelope: window.EXEC_OPS_VAULT || null,
         data: null,
@@ -928,6 +951,20 @@
         status: "all",
         search: ""
       };
+
+      function renderExecDigestBanner(digest) {
+        const el = document.getElementById("exec-digest-summary");
+        if (!el || !digest || !digest.summaryKpis) return;
+        const k = digest.summaryKpis;
+        const grab = Array.isArray(digest.equityWatch) ? digest.equityWatch.find(function (e) { return e.ticker === "GRAB"; }) : null;
+        const grabTxt = grab
+          ? " | GRAB " + grab.latestCloseStr + " (" + (grab.driftFromSnapshotPct >= 0 ? "+" : "") + Number(grab.driftFromSnapshotPct).toFixed(1) + "% vs snapshot \u2014 " + grab.digestSignal + ")"
+          : "";
+        el.textContent =
+          "Daily Digest (" + digest.digestDatePt + "): " +
+          k.domainsOk + "/" + k.domainsTotal + " live domains HTTP 200 | OpenPHR sitemap " +
+          k.openphrSitemapUrls + " URLs (" + k.openphrLatestLastmod + ")" + grabTxt;
+      }
 
       function escapeHtml(val) {
         return String(val == null ? "" : val)
@@ -1670,6 +1707,10 @@
         renderMuseSections(museState.data);
       }
 
+      if (digestState.data) {
+        renderExecDigestBanner(digestState.data);
+      }
+
       if (window.location.protocol === "http:" || window.location.protocol === "https:") {
         fetch("./data/public_overview.json", { cache: "no-store" })
           .then(function (resp) { return resp.ok ? resp.json() : null; })
@@ -1696,6 +1737,16 @@
             if (freshMuse && Array.isArray(freshMuse.slides)) {
               museState.data = freshMuse;
               renderMuseSections(freshMuse);
+            }
+          })
+          .catch(function () {});
+
+        fetch("./data/daily_digest.json", { cache: "no-store" })
+          .then(function (resp) { return resp.ok ? resp.json() : null; })
+          .then(function (freshDigest) {
+            if (freshDigest && freshDigest.digestDatePt) {
+              digestState.data = freshDigest;
+              renderExecDigestBanner(freshDigest);
             }
           })
           .catch(function () {});

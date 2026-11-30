@@ -378,6 +378,53 @@
                 </div>
             </div>
 
+            <!-- Block 1.5: Chief of Staff — Live Daily Digest -->
+            <div id="cos-daily-digest" class="glass-card p-6 mb-6 border-l-4 border-l-emerald-600">
+                <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+                    <div>
+                        <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">Tier 0 &amp; Tier 1 &bull; Automated Daily Briefing</span>
+                        <h3 class="text-lg font-serif font-semibold text-slate-900 mt-0.5">Chief of Staff &mdash; Live Daily Digest</h3>
+                    </div>
+                    <span id="home-digest-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap tnum">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+                        </span>
+                        <span id="home-digest-badge-text">Updated Daily &bull; Nov 29, 2026</span>
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4 tnum">
+                    <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3">
+                        <p id="home-digest-domains" class="text-sm font-bold text-slate-900">5/5 Live HTTP 200</p>
+                        <p id="home-digest-domains-sub" class="text-[11px] text-slate-500 mt-0.5">OpenPHR, Investing, VC, Civic, AI Ops</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3">
+                        <p id="home-digest-openphr" class="text-sm font-bold text-slate-900">106 Sitemap URLs</p>
+                        <p id="home-digest-openphr-sub" class="text-[11px] text-slate-500 mt-0.5">Latest lastmod 2026-11-26 &bull; GA4 active</p>
+                    </div>
+                    <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-3">
+                        <p id="home-digest-equities" class="text-sm font-bold text-rose-800">1 Thesis Review (GRAB)</p>
+                        <p id="home-digest-equities-sub" class="text-[11px] text-rose-700 mt-0.5">$2.95 close &bull; -13.5% vs Nov 6 mark</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3">
+                        <p id="home-digest-rhythm" class="text-sm font-bold text-slate-900">6 Live Agents &bull; $0 Preflight</p>
+                        <p id="home-digest-rhythm-sub" class="text-[11px] text-slate-500 mt-0.5">Daily 05:15 PT automated run</p>
+                    </div>
+                </div>
+
+                <ul id="home-digest-alerts" class="space-y-1.5 text-xs text-slate-600 mb-4">
+                    <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-rose-500 mt-1.5 shrink-0"></span><span><strong class="text-slate-800">GRAB Underwriting Drift:</strong> Live close $2.95 (-13.5% vs USD$3.41 snapshot; -41.9% YTD) triggers THESIS REVIEW REQUIRED.</span></li>
+                    <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0"></span><span><strong class="text-slate-800">ADSK Snapshot Watch:</strong> Live close $247.60 (-5.4% vs USD$261.72 model mark); monitoring vs $285.00 target.</span></li>
+                    <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5 shrink-0"></span><span><strong class="text-slate-800">OpenPHR Indexation:</strong> 106 live sitemap URLs (lastmod 2026-11-26), GA4 active; tracking 135 &rarr; 148 indexed toward 20 engaged sessions/wk.</span></li>
+                </ul>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3.5 border-t border-slate-100">
+                    <span class="text-xs text-slate-500">Zero-token automated daily sweep across endpoints, sitemaps &amp; live equity drift.</span>
+                    <a href="executive-ops/digest/" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-full shadow-sm transition-all whitespace-nowrap">Open Full Daily Digest &rarr;</a>
+                </div>
+            </div>
+
             <!-- Block 2: 2-Column Token Usage & Compute/Engineering Telemetry Panel -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
                 <!-- Left Card: Token Usage & Prompt Cache Economics -->
@@ -663,6 +710,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-3 pt-3.5 border-t border-slate-100">
                     <span class="text-xs text-slate-500">Live public agents only &bull; Verified outcomes, Sep&ndash;Nov 2026 &bull; Privacy firewall enforced.</span>
                     <div class="flex flex-wrap items-center gap-3">
+                        <a href="executive-ops/digest/" class="text-xs font-semibold text-emerald-700 hover:text-emerald-900 transition-colors whitespace-nowrap">Live Daily Digest &rarr;</a>
                         <a href="executive-ops/#muse-layer" class="text-xs font-semibold text-slate-700 hover:text-blue-600 transition-colors whitespace-nowrap">Muse Impact KPIs &rarr;</a>
                         <a href="executive-ops/#agents" class="text-xs font-semibold text-slate-700 hover:text-blue-600 transition-colors whitespace-nowrap">All Agent Studies &rarr;</a>
                         <a href="executive-ops/deck/" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-full shadow-sm transition-all whitespace-nowrap">8-Slide Deck (PDF &amp; PPTX) &rarr;</a>
@@ -937,6 +985,7 @@
 
     <script src="executive-ops/data/public_overview.js"></script>
     <script src="executive-ops/data/muse_layer.js"></script>
+    <script src="executive-ops/data/daily_digest.js"></script>
     <script>
         // Set current year
         document.getElementById('currentYear').textContent = new Date().getFullYear();
@@ -1151,11 +1200,57 @@
             }
         }
 
+        function renderHomeDailyDigest(digest) {
+            if (!digest || typeof digest !== 'object') return;
+            const k = digest.summaryKpis || {};
+            const alerts = Array.isArray(digest.actionAlerts) ? digest.actionAlerts : [];
+            const grab = Array.isArray(digest.equityWatch) ? digest.equityWatch.find((e) => e.ticker === 'GRAB') : null;
+
+            const setText = (id, text) => {
+                const el = document.getElementById(id);
+                if (el && text !== undefined && text !== null) el.textContent = text;
+            };
+
+            if (digest.digestDatePt) {
+                setText('home-digest-badge-text', 'Updated Daily \u2022 ' + digest.digestDatePt);
+            }
+            if (k.domainsOk != null && k.domainsTotal != null) {
+                setText('home-digest-domains', k.domainsOk + '/' + k.domainsTotal + ' Live HTTP 200');
+            }
+            if (k.openphrSitemapUrls != null) {
+                setText('home-digest-openphr', k.openphrSitemapUrls + ' Sitemap URLs');
+            }
+            if (k.openphrLatestLastmod != null) {
+                setText('home-digest-openphr-sub', 'Latest lastmod ' + k.openphrLatestLastmod + ' \u2022 GA4 ' + (k.openphrGa4Active ? 'active' : 'check'));
+            }
+            if (k.thesisReviewCount != null) {
+                setText('home-digest-equities', k.thesisReviewCount + ' Thesis Review' + (grab ? ' (' + grab.ticker + ')' : ''));
+            }
+            if (grab) {
+                const dSign = Number(grab.driftFromSnapshotPct) >= 0 ? '+' : '';
+                setText('home-digest-equities-sub', grab.latestCloseStr + ' close \u2022 ' + dSign + Number(grab.driftFromSnapshotPct).toFixed(1) + '% vs Nov 6 mark');
+            }
+            if (k.liveAgentsCount != null) {
+                setText('home-digest-rhythm', k.liveAgentsCount + ' Live Agents \u2022 $0 Preflight');
+            }
+
+            const alertsUl = document.getElementById('home-digest-alerts');
+            if (alertsUl && alerts.length > 0) {
+                alertsUl.innerHTML = alerts.slice(0, 3).map((a) => {
+                    const dotCls = a.severity === 'HIGH' ? 'bg-rose-500' : (a.severity === 'MEDIUM' ? 'bg-amber-500' : 'bg-blue-500');
+                    return '<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full ' + dotCls + ' mt-1.5 shrink-0"></span><span><strong class="text-slate-800">' + escapeHtml(a.title) + ':</strong> ' + escapeHtml(a.detail) + '</span></li>';
+                }).join('');
+            }
+        }
+
         if (window.EXEC_OPS_PUBLIC) {
             renderHomeTelemetry(window.EXEC_OPS_PUBLIC);
         }
         if (window.MUSE_AGENT_DATA) {
             renderHomeLiveAgents(window.MUSE_AGENT_DATA);
+        }
+        if (window.COS_DAILY_DIGEST) {
+            renderHomeDailyDigest(window.COS_DAILY_DIGEST);
         }
 
         if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
@@ -1170,6 +1265,13 @@
                 .then((res) => (res.ok ? res.json() : null))
                 .then((data) => {
                     if (data) renderHomeLiveAgents(data);
+                })
+                .catch(() => {});
+
+            fetch('./executive-ops/data/daily_digest.json', { cache: 'no-store' })
+                .then((res) => (res.ok ? res.json() : null))
+                .then((data) => {
+                    if (data) renderHomeDailyDigest(data);
                 })
                 .catch(() => {});
         }
