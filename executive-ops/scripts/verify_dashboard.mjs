@@ -250,8 +250,8 @@ assert.ok(typeof digestData.digestDatePt === "string" && digestData.digestDatePt
 assert.ok(Array.isArray(digestData.domainChecks) && digestData.domainChecks.length === 5, "daily_digest.json domainChecks.length must === 5");
 assert.ok(Array.isArray(digestData.equityWatch) && digestData.equityWatch.length === 5, "daily_digest.json equityWatch.length must === 5");
 assert.ok(
-  digestData.equityWatch.some((e) => e.ticker === "GRAB" && e.digestSignal === "THESIS REVIEW REQUIRED"),
-  "daily_digest.json must flag GRAB as THESIS REVIEW REQUIRED"
+  digestData.equityWatch.every((e) => ["ALIGNED", "WATCH DRIFT", "UNDER REVIEW", "THESIS REVIEW REQUIRED"].includes(e.digestSignal)),
+  "daily_digest.json contains invalid equityWatch digestSignal"
 );
 assert.ok(Array.isArray(digestData.actionAlerts) && digestData.actionAlerts.length >= 1, "daily_digest.json actionAlerts.length must be >= 1");
 

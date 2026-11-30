@@ -403,19 +403,19 @@
                         <p id="home-digest-openphr" class="text-sm font-bold text-slate-900">106 Sitemap URLs</p>
                         <p id="home-digest-openphr-sub" class="text-[11px] text-slate-500 mt-0.5">Latest lastmod 2026-11-26 &bull; GA4 active</p>
                     </div>
-                    <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-3">
-                        <p id="home-digest-equities" class="text-sm font-bold text-rose-800">1 Thesis Review (GRAB)</p>
-                        <p id="home-digest-equities-sub" class="text-[11px] text-rose-700 mt-0.5">$2.95 close &bull; -13.5% vs Nov 6 mark</p>
+                    <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3">
+                        <p id="home-digest-equities" class="text-sm font-bold text-amber-900">1 Under Review (GRAB)</p>
+                        <p id="home-digest-equities-sub" class="text-[11px] text-amber-800 mt-0.5">$2.88 close &bull; HOLD / UNDER REVIEW</p>
                     </div>
                     <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3">
                         <p id="home-digest-rhythm" class="text-sm font-bold text-slate-900">6 Live Agents &bull; $0 Preflight</p>
-                        <p id="home-digest-rhythm-sub" class="text-[11px] text-slate-500 mt-0.5">Daily 05:15 PT automated run</p>
+                        <p id="home-digest-rhythm-sub" class="text-[11px] text-slate-500 mt-0.5">Daily 05:15 PT &bull; Stocks Weekly Sat</p>
                     </div>
                 </div>
 
                 <ul id="home-digest-alerts" class="space-y-1.5 text-xs text-slate-600 mb-4">
-                    <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-rose-500 mt-1.5 shrink-0"></span><span><strong class="text-slate-800">GRAB Underwriting Drift:</strong> Live close $2.95 (-13.5% vs USD$3.41 snapshot; -41.9% YTD) triggers THESIS REVIEW REQUIRED.</span></li>
-                    <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0"></span><span><strong class="text-slate-800">ADSK Snapshot Watch:</strong> Live close $247.60 (-5.4% vs USD$261.72 model mark); monitoring vs $285.00 target.</span></li>
+                    <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0"></span><span><strong class="text-slate-800">GRAB Governed at HOLD / UNDER REVIEW (USD$3.80 PT):</strong> Close $2.88 reflects $2.85 stop-loss &amp; $1.49B Atome BNPL overhang; weekly Sat sync active.</span></li>
+                    <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5 shrink-0"></span><span><strong class="text-slate-800">ADSK Q3 FY27 Actuals Synced:</strong> $2.16B rev (+17% YoY) &amp; $3.20 EPS beat verified; BUY / OVERWEIGHT ($285.00 PT).</span></li>
                     <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5 shrink-0"></span><span><strong class="text-slate-800">OpenPHR Indexation:</strong> 106 live sitemap URLs (lastmod 2026-11-26), GA4 active; tracking 135 &rarr; 148 indexed toward 20 engaged sessions/wk.</span></li>
                 </ul>
 
@@ -1224,11 +1224,22 @@
                 setText('home-digest-openphr-sub', 'Latest lastmod ' + k.openphrLatestLastmod + ' \u2022 GA4 ' + (k.openphrGa4Active ? 'active' : 'check'));
             }
             if (k.thesisReviewCount != null) {
-                setText('home-digest-equities', k.thesisReviewCount + ' Thesis Review' + (grab ? ' (' + grab.ticker + ')' : ''));
+                const underRev = Number(k.underReviewCount || 0);
+                if (Number(k.thesisReviewCount) > 0) {
+                    setText('home-digest-equities', k.thesisReviewCount + ' Thesis Review' + (grab ? ' (' + grab.ticker + ')' : ''));
+                } else if (underRev > 0) {
+                    setText('home-digest-equities', underRev + ' Under Review' + (grab ? ' (' + grab.ticker + ')' : ''));
+                } else {
+                    setText('home-digest-equities', (k.equitiesTracked || 5) + '/' + (k.equitiesTracked || 5) + ' Equities Aligned');
+                }
             }
             if (grab) {
-                const dSign = Number(grab.driftFromSnapshotPct) >= 0 ? '+' : '';
-                setText('home-digest-equities-sub', grab.latestCloseStr + ' close \u2022 ' + dSign + Number(grab.driftFromSnapshotPct).toFixed(1) + '% vs Nov 6 mark');
+                if (grab.digestSignal === 'UNDER REVIEW') {
+                    setText('home-digest-equities-sub', grab.latestCloseStr + ' close \u2022 ' + grab.stance);
+                } else {
+                    const dSign = Number(grab.driftFromSnapshotPct) >= 0 ? '+' : '';
+                    setText('home-digest-equities-sub', grab.latestCloseStr + ' close \u2022 ' + dSign + Number(grab.driftFromSnapshotPct).toFixed(1) + '% vs snapshot');
+                }
             }
             if (k.liveAgentsCount != null) {
                 setText('home-digest-rhythm', k.liveAgentsCount + ' Live Agents \u2022 $0 Preflight');

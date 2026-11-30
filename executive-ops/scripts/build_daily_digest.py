@@ -238,7 +238,9 @@ def build_equity_watch(prices_data: dict, decks: dict[str, dict]) -> list[dict]:
         stance_up = deck["stance"].upper()
         is_bullish = ("BUY" in stance_up) or ("OVERWEIGHT" in stance_up)
 
-        if is_bullish and (drift_pct <= -10.0 or chg_ytd <= -25.0):
+        if "UNDER REVIEW" in stance_up or stance_up.startswith("HOLD"):
+            signal = "UNDER REVIEW"
+        elif is_bullish and (drift_pct <= -10.0 or chg_ytd <= -25.0):
             signal = "THESIS REVIEW REQUIRED"
         elif drift_pct <= -5.0:
             signal = "WATCH DRIFT"
@@ -246,11 +248,18 @@ def build_equity_watch(prices_data: dict, decks: dict[str, dict]) -> list[dict]:
             signal = "ALIGNED"
 
         cur = deck["currency"]
-        if ticker == "GRAB" and signal == "THESIS REVIEW REQUIRED":
+        if ticker == "GRAB" and signal == "UNDER REVIEW":
             note = (
-                f"Closed {cur}{latest_close:.2f} ({drift_pct:+.1f}% vs Nov 6 {cur}{snap_price:.2f} post-Q3 mark; "
+                f"Governed at {deck['stance']} ({deck['targetPriceStr']} PT): $2.85 stop-loss & Atome $1.49B BNPL "
+                f"overhang reflected at {cur}{latest_close:.2f}; monitoring for NPL <2% & Q4 GAAP FCF conversion."
+            )
+        elif signal == "UNDER REVIEW":
+            note = f"Governed at {deck['stance']} ({deck['targetPriceStr']} PT); monitoring recovery triggers before re-rating."
+        elif ticker == "GRAB" and signal == "THESIS REVIEW REQUIRED":
+            note = (
+                f"Closed {cur}{latest_close:.2f} ({drift_pct:+.1f}% vs {cur}{snap_price:.2f} mark; "
                 f"{chg_ytd:+.1f}% YTD): Q3 Adj. EBITDA beat ($237M) overshadowed by $1.49B Atome BNPL cash deal "
-                "& thin GAAP margin overhang — review OVERWEIGHT stance & stop-loss gate."
+                "— review stance & stop-loss gate."
             )
         elif signal == "THESIS REVIEW REQUIRED":
             note = (
@@ -471,7 +480,7 @@ def render_digest_html(digest: dict) -> str:
         </div>
         <div class="glass-card p-4">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Equity Thesis Flags</p>
-          <p id="kpi-equity-flags" class="text-2xl font-serif font-bold {'text-rose-700' if k['thesisReviewCount'] > 0 else 'text-slate-900'} mt-1">{k["thesisReviewCount"]} Review Req.</p>
+          <p id="kpi-equity-flags" class="text-2xl font-serif font-bold {'text-rose-700' if k['thesisReviewCount'] > 0 else ('text-amber-700' if k.get('underReviewCount', 0) > 0 else 'text-slate-900')} mt-1">{f"{k['thesisReviewCount']} Review Req." if k['thesisReviewCount'] > 0 else (f"{k.get('underReviewCount', 0)} Under Review" if k.get('underReviewCount', 0) > 0 else "0 Flags")}</p>
           <p id="kpi-equity-sub" class="text-xs text-slate-500 mt-0.5">Out of {k["equitiesTracked"]} covered stocks</p>
         </div>
         <div class="glass-card p-4">
@@ -618,7 +627,13 @@ def render_digest_html(digest: dict) -> str:
         }}
         if (k.openphrSitemapUrls != null) set('kpi-sitemap', k.openphrSitemapUrls + ' URLs');
         if (k.openphrLatestLastmod) set('kpi-sitemap-sub', 'Latest lastmod ' + k.openphrLatestLastmod);
-        if (k.thesisReviewCount != null) set('kpi-equity-flags', k.thesisReviewCount + ' Review Req.');
+        if (k.thesisReviewCount != null) {{
+          const ur = Number(k.underReviewCount || 0);
+          const lbl = Number(k.thesisReviewCount) > 0
+            ? k.thesisReviewCount + ' Review Req.'
+            : (ur > 0 ? ur + ' Under Review' : '0 Flags');
+          set('kpi-equity-flags', lbl);
+        }}
         if (k.equitiesTracked != null) set('kpi-equity-sub', 'Out of ' + k.equitiesTracked + ' covered stocks');
         if (k.totalCommits != null) set('pulse-commits', Number(k.totalCommits).toLocaleString('en-US'));
         if (k.commits30d != null) set('pulse-commits-30d', '+' + k.commits30d + ' (30d)');
@@ -666,7 +681,7 @@ def render_equity_row(eq: dict) -> str:
     sig = eq["digestSignal"]
     if sig == "THESIS REVIEW REQUIRED":
         sig_cls = "bg-rose-50 text-rose-700 border-rose-200"
-    elif sig == "WATCH DRIFT":
+    elif sig in {"WATCH DRIFT", "UNDER REVIEW"}:
         sig_cls = "bg-amber-50 text-amber-800 border-amber-200"
     else:
         sig_cls = "bg-emerald-50 text-emerald-700 border-emerald-200"
@@ -739,8 +754,18 @@ def main() -> None:
     st_inv, _, ms_inv, err_inv = http_get("https://investing.calebli.com/")
     st_px, prices_js, _, err_px = http_get("https://investing.calebli.com/data/factual_daily_prices.js")
     st_app, app_js, _, err_app = http_get("https://investing.calebli.com/app.js")
+    st_aud, audit_raw, _, _ = http_get("https://investing.calebli.com/data/weekly_underwriting_audit.json")
     if st_px != 200 or st_app != 200:
         raise RuntimeError(f"Failed fetching investing data: prices={st_px} ({err_px}), app={st_app} ({err_app})")
+
+    weekly_sync_note = "Weekly Sat sync active"
+    if st_aud == 200 and audit_raw:
+        try:
+            audit_json = json.loads(audit_raw)
+            if audit_json.get("latestMarketDate"):
+                weekly_sync_note = f"Weekly Sat sync active (audit {audit_json['latestMarketDate']})"
+        except Exception:
+            pass
 
     prices_data = parse_js_object(prices_js)
     decks = extract_app_js_decks(app_js)
@@ -755,7 +780,7 @@ def main() -> None:
             "statusHttp": st_inv,
             "ok": st_inv == 200,
             "latencyMs": ms_inv,
-            "detail": f"{len(equity_watch)} covered equities • live closes through {latest_equity_date}",
+            "detail": f"{len(equity_watch)} covered equities • live closes through {latest_equity_date} • {weekly_sync_note}",
         }
     )
 
@@ -818,6 +843,7 @@ def main() -> None:
             )
 
     review_equities = [e for e in equity_watch if e["digestSignal"] == "THESIS REVIEW REQUIRED"]
+    under_review_equities = [e for e in equity_watch if e["digestSignal"] == "UNDER REVIEW"]
     watch_equities = [e for e in equity_watch if e["digestSignal"] == "WATCH DRIFT"]
 
     for eq in review_equities:
@@ -827,12 +853,7 @@ def main() -> None:
                     "severity": "HIGH",
                     "area": "AI Investing (GRAB)",
                     "title": "GRAB Underwriting Drift Alert — THESIS REVIEW REQUIRED",
-                    "detail": (
-                        f"investing.calebli.com/app.js still displays OVERWEIGHT at a frozen {eq['snapshotPriceStr']} snapshot (Nov 6 post-Q3 pop), "
-                        f"while factual_daily_prices.js closed {eq['latestDate']} at {eq['latestCloseStr']} ({eq['driftFromSnapshotPct']:+.1f}% vs mark; {eq['ytdPct']:+.1f}% YTD). "
-                        "Downward pressure stems from the $1.49B cash Atome Financial BNPL deal (credit/NPL risk & analyst caution), $750M Malaysia AI JDs, "
-                        "blocked $600M foodpanda Taiwan deal ($60M breakup fee), thin GAAP margins, and ASEAN FX — re-underwrite stance & stop-loss gate."
-                    ),
+                    "detail": eq["signalNote"],
                 }
             )
         else:
@@ -844,6 +865,16 @@ def main() -> None:
                     "detail": eq["signalNote"],
                 }
             )
+
+    for eq in under_review_equities:
+        action_alerts.append(
+            {
+                "severity": "MEDIUM",
+                "area": f"AI Investing ({eq['ticker']})",
+                "title": f"{eq['ticker']} Governed at {eq['stance']} ({eq['targetPriceStr']} PT)",
+                "detail": eq["signalNote"],
+            }
+        )
 
     for eq in watch_equities:
         action_alerts.append(
@@ -895,6 +926,7 @@ def main() -> None:
             "openphrGa4Active": ga4_ok,
             "equitiesTracked": len(equity_watch),
             "thesisReviewCount": len(review_equities),
+            "underReviewCount": len(under_review_equities),
             "watchDriftCount": len(watch_equities),
             "latestEquityDate": latest_equity_date,
             "liveAgentsCount": sum(1 for a in muse.get("agents", []) if a.get("live") is True),
