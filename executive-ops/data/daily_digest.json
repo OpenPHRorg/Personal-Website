@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2026-11-30T16:56:34Z",
-  "digestDatePt": "Nov 30, 2026",
+  "generatedAtUtc": "2026-12-01T13:26:07Z",
+  "digestDatePt": "Dec 1, 2026",
   "scheduleNote": "Automated daily 13:15 UTC (05:15 PST) via GitHub Actions • $0 LLM preflight",
   "summaryKpis": {
     "domainsOk": 5,
@@ -11,8 +11,8 @@
     "equitiesTracked": 5,
     "thesisReviewCount": 0,
     "underReviewCount": 1,
-    "watchDriftCount": 0,
-    "latestEquityDate": "2026-11-30",
+    "watchDriftCount": 1,
+    "latestEquityDate": "2026-12-01",
     "liveAgentsCount": 6,
     "totalCommits": 1491,
     "commits30d": 75,
@@ -25,6 +25,12 @@
       "area": "AI Investing (GRAB)",
       "title": "GRAB Governed at HOLD / UNDER REVIEW (USD$3.80 PT)",
       "detail": "Governed at HOLD / UNDER REVIEW (USD$3.80 PT): $2.85 stop-loss & Atome $1.49B BNPL overhang reflected at $2.88; monitoring for NPL <2% & Q4 GAAP FCF conversion."
+    },
+    {
+      "severity": "MEDIUM",
+      "area": "AI Investing (APX)",
+      "title": "APX Snapshot Watch — -5.3% vs Model",
+      "detail": "Trading -5.3% below A$1.33 model snapshot (+8.6% 30D); monitor relative to target A$2.28."
     },
     {
       "severity": "INFO",
@@ -46,7 +52,7 @@
       "url": "https://openphr.org",
       "statusHttp": 200,
       "ok": true,
-      "latencyMs": 188,
+      "latencyMs": 314,
       "detail": "Sitemap 106 URLs • latest lastmod 2026-11-26 • GA4 active"
     },
     {
@@ -55,8 +61,8 @@
       "url": "https://investing.calebli.com",
       "statusHttp": 200,
       "ok": true,
-      "latencyMs": 172,
-      "detail": "5 covered equities • live closes through 2026-11-30 • Weekly Sat sync active (audit 2026-11-30)"
+      "latencyMs": 240,
+      "detail": "5 covered equities • live closes through 2026-12-01 • Weekly Sat sync active (audit 2026-11-30)"
     },
     {
       "id": "venture-capital",
@@ -64,7 +70,7 @@
       "url": "https://vc.calebli.com",
       "statusHttp": 200,
       "ok": true,
-      "latencyMs": 78,
+      "latencyMs": 256,
       "detail": "Quarterly SEC N-PORT mark analytics live"
     },
     {
@@ -73,7 +79,7 @@
       "url": "https://calebli.com/bay-area-property-tax/",
       "statusHttp": 200,
       "ok": true,
-      "latencyMs": 156,
+      "latencyMs": 178,
       "detail": "267 Bay Area ZCTAs (9 counties) Census audit live"
     },
     {
@@ -82,7 +88,7 @@
       "url": "https://calebli.com/executive-ops/",
       "statusHttp": 200,
       "ok": true,
-      "latencyMs": 172,
+      "latencyMs": 266,
       "detail": "Root homepage + AI Ops hub HTTP 200 • 6 live agents published"
     }
   ],
@@ -116,16 +122,16 @@
       "snapshotPriceStr": "A$1.33",
       "targetPrice": 2.28,
       "targetPriceStr": "A$2.28",
-      "latestDate": "2026-11-30",
-      "latestClose": 1.33,
-      "latestCloseStr": "A$1.33",
-      "change1dPct": 3.1,
-      "change30dPct": 26.7,
-      "ytdPct": 54.7,
-      "driftFromSnapshotPct": 0.0,
-      "impliedUpsideLivePct": 71.4,
-      "digestSignal": "ALIGNED",
-      "signalNote": "Live close A$1.33 tracks within +0.0% of A$1.33 model mark (+71.4% implied to target)."
+      "latestDate": "2026-12-01",
+      "latestClose": 1.26,
+      "latestCloseStr": "A$1.26",
+      "change1dPct": -5.3,
+      "change30dPct": 8.6,
+      "ytdPct": 46.5,
+      "driftFromSnapshotPct": -5.3,
+      "impliedUpsideLivePct": 81.0,
+      "digestSignal": "WATCH DRIFT",
+      "signalNote": "Trading -5.3% below A$1.33 model snapshot (+8.6% 30D); monitor relative to target A$2.28."
     },
     {
       "ticker": "PYPL",
@@ -190,6 +196,12 @@
   ],
   "recentCommits": [
     {
+      "sha": "d5f6b3a",
+      "date": "2026-11-30",
+      "message": "Sync Chief of Staff Daily Digest with updated stock stances (GRAB HOLD / UNDER REVIEW) and weekly audit",
+      "repo": "calebli.com"
+    },
+    {
       "sha": "d9cd957",
       "date": "2026-11-30",
       "message": "chore: refresh Chief of Staff live daily digest [2026-11-30]",
@@ -205,12 +217,6 @@
       "sha": "a1e3482",
       "date": "2026-11-29",
       "message": "List live-only agents on front page with click-through Narrative, SOP, and time-series impact metrics",
-      "repo": "calebli.com"
-    },
-    {
-      "sha": "4023e52",
-      "date": "2026-11-29",
-      "message": "Add Muse Agent Layer, verified Impact KPIs, 6 agent case studies, and exportable PDF/PPTX deck",
       "repo": "calebli.com"
     }
   ]
