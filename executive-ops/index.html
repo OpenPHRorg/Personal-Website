@@ -289,20 +289,18 @@
         </div>
       </div>
 
-      <!-- Chief of Staff Live Daily Digest Callout -->
-      <div id="exec-cos-digest-banner" class="glass-card p-5 mt-6 border-l-4 border-l-emerald-600 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <!-- Chief of Staff Live Daily Digest Callout (Protected) -->
+      <div id="exec-cos-digest-banner" class="glass-card p-5 mt-6 border-l-4 border-l-blue-600 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div class="flex items-center gap-2 mb-1">
-            <span class="relative flex h-2 w-2">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
-            </span>
-            <span class="text-[11px] font-semibold uppercase tracking-widest text-emerald-700">Automated Tier 0/1 Daily Digest</span>
+            <svg class="w-3.5 h-3.5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0110 0v4"></path></svg>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-blue-700">Passcode-Protected Tier 0/1 Daily Digest</span>
           </div>
-          <p id="exec-digest-summary" class="text-sm text-slate-700 font-medium tnum">Daily 05:15 PT live health probe, OpenPHR sitemap monitor, and public equity thesis-drift check active.</p>
+          <p id="exec-digest-summary" class="text-sm text-slate-700 font-medium tnum">Passcode-protected 05:15 PT daily briefing &mdash; unlock with your AI Ops passcode to inspect live domain probes, OpenPHR sitemap status, and 5-stock underwriting drift.</p>
         </div>
         <a href="digest/" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-full shadow-sm transition-all whitespace-nowrap">
-          Open Chief of Staff Daily Digest &rarr;
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0110 0v4"></path></svg>
+          Unlock Daily Digest &rarr;
         </a>
       </div>
     </section>
@@ -770,7 +768,7 @@
   <script src="data/public_overview.js"></script>
   <script src="data/protected_vault.js"></script>
   <script src="data/muse_layer.js"></script>
-  <script src="data/daily_digest.js"></script>
+  <script src="data/protected_digest.js"></script>
   <script>
     (function (global) {
       const K = new Uint32Array([
@@ -941,7 +939,7 @@
         slideIdx: 0
       };
       const digestState = {
-        data: window.COS_DAILY_DIGEST || null
+        data: window.COS_PROTECTED_DIGEST || null
       };
       const vaultState = {
         envelope: window.EXEC_OPS_VAULT || null,
@@ -952,18 +950,13 @@
         search: ""
       };
 
-      function renderExecDigestBanner(digest) {
+      function renderExecDigestBanner(envelope) {
         const el = document.getElementById("exec-digest-summary");
-        if (!el || !digest || !digest.summaryKpis) return;
-        const k = digest.summaryKpis;
-        const grab = Array.isArray(digest.equityWatch) ? digest.equityWatch.find(function (e) { return e.ticker === "GRAB"; }) : null;
-        const grabTxt = grab
-          ? " | GRAB " + grab.latestCloseStr + " (" + (grab.driftFromSnapshotPct >= 0 ? "+" : "") + Number(grab.driftFromSnapshotPct).toFixed(1) + "% vs snapshot \u2014 " + grab.digestSignal + ")"
-          : "";
+        if (!el || !envelope || !envelope.publicMeta) return;
+        const meta = envelope.publicMeta;
+        const dt = meta.digestDatePt || "Daily";
         el.textContent =
-          "Daily Digest (" + digest.digestDatePt + "): " +
-          k.domainsOk + "/" + k.domainsTotal + " live domains HTTP 200 | OpenPHR sitemap " +
-          k.openphrSitemapUrls + " URLs (" + k.openphrLatestLastmod + ")" + grabTxt;
+          "Passcode-protected 05:15 PT daily briefing (Updated " + dt + ") \u2014 unlock with your AI Ops passcode to inspect live domain probes, OpenPHR sitemap status, and 5-stock underwriting drift.";
       }
 
       function escapeHtml(val) {
@@ -1741,10 +1734,10 @@
           })
           .catch(function () {});
 
-        fetch("./data/daily_digest.json", { cache: "no-store" })
+        fetch("./data/protected_digest.json", { cache: "no-store" })
           .then(function (resp) { return resp.ok ? resp.json() : null; })
           .then(function (freshDigest) {
-            if (freshDigest && freshDigest.digestDatePt) {
+            if (freshDigest && freshDigest.publicMeta) {
               digestState.data = freshDigest;
               renderExecDigestBanner(freshDigest);
             }

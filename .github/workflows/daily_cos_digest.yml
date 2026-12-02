@@ -44,11 +44,11 @@ jobs:
 
       - name: Commit and push updated digest if changed
         run: |
-          if [ -n "$(git status --porcelain executive-ops/data/daily_digest.json executive-ops/data/daily_digest.js executive-ops/digest/index.html)" ]; then
+          if [ -n "$(git status --porcelain executive-ops/data/protected_digest.json executive-ops/data/protected_digest.js executive-ops/digest/index.html)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add executive-ops/data/daily_digest.json executive-ops/data/daily_digest.js executive-ops/digest/index.html
-            git commit -m "chore: refresh Chief of Staff live daily digest [$(date -u '+%Y-%m-%d')]"
+            git add executive-ops/data/protected_digest.json executive-ops/data/protected_digest.js executive-ops/digest/index.html
+            git commit -m "chore: refresh encrypted Chief of Staff live daily digest [$(date -u '+%Y-%m-%d')]"
             git pull --rebase origin main
             git push origin main
           else

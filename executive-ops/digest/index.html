@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chief of Staff Live Daily Digest | Caleb Li AI Ops</title>
-  <meta name="description" content="Automated daily Tier 0/1 executive digest monitoring live portfolio properties, OpenPHR sitemap health, and equity underwriting drift." />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Chief of Staff Live Daily Digest (Protected) | Caleb Li AI Ops</title>
+  <meta name="description" content="Passcode-protected daily Tier 0/1 executive digest covering live portfolio health, sitemap status, and equity underwriting monitoring." />
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230f172a'/><text x='50' y='65' font-family='serif' font-size='45' font-weight='bold' fill='white' text-anchor='middle'>CL<tspan fill='%232563eb'>.</tspan></text></svg>" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -38,6 +39,14 @@
       border: 1px solid #e2e8f0;
       border-radius: 1rem;
     }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .shake {
+      animation: shake 0.32s ease;
+    }
   </style>
 </head>
 <body class="antialiased relative overflow-x-hidden">
@@ -67,450 +76,658 @@
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
           </span>
-          Updated Daily • Dec 2, 2026
+          <span id="digest-updated-text">Updated Daily • Dec 2, 2026</span>
         </span>
-        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">Tier 0 &bull; $0 LLM Token Preflight</span>
-        <span id="digest-systems-pill" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 tnum">5/5 Live Systems HTTP 200</span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0110 0v4"></path></svg>
+          Passcode Protected &bull; PBKDF2 + X25519
+        </span>
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">Daily 05:15 PT &bull; $0 LLM Preflight</span>
       </div>
       <h1 class="text-3xl md:text-5xl font-serif font-bold text-slate-900 tracking-tight mb-3">Chief of Staff Live Daily Digest</h1>
       <p class="text-base md:text-lg text-slate-600 max-w-3xl">
-        Automated daily verification sweep across all public properties, Search Console sitemap health, and equity model drift vs. live market closes (<span id="digest-utc-stamp" class="font-mono text-sm text-slate-500">2026-12-02T13:25:44Z</span>).
+        Automated daily verification sweep across live properties, sitemap health, and equity underwriting vs. market closes. Encrypted client-side at rest (<span id="digest-utc-stamp" class="font-mono text-sm text-slate-500">2026-12-02T15:29:59Z</span>).
       </p>
+    </section>
 
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-7 tnum">
+    <!-- Locked Gate -->
+    <section id="digest-locked-card" class="glass-card max-w-md mx-auto p-8 text-center shadow-sm">
+      <div class="w-12 h-12 mx-auto mb-4 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <h2 class="text-xl font-serif font-semibold text-slate-900 mb-2">Protected Executive Daily Digest</h2>
+      <p class="text-sm text-slate-500 mb-6">
+        Enter your AI Ops passcode to decrypt live domain checks, triage alerts, equity underwriting drift, and recent commits in your browser.
+      </p>
+      <form id="unlock-form" autocomplete="off" class="space-y-3">
+        <div class="relative">
+          <input id="pw-input" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter passcode" required class="w-full px-4 py-2.5 pr-14 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100" />
+          <button type="button" id="pw-toggle" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-500 hover:text-slate-800 px-1.5 py-1">Show</button>
+        </div>
+        <button type="submit" id="unlock-btn" class="w-full py-2.5 px-4 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold rounded-xl transition-colors disabled:opacity-60">
+          Unlock Live Daily Digest
+        </button>
+      </form>
+      <p id="lock-err" class="text-xs text-rose-600 mt-3 min-h-[18px]"></p>
+      <p class="text-[11px] text-slate-400 mt-3">Uses your existing AI Ops passcode (X25519 + PBKDF2-SHA256 + ChaCha20-HMAC)</p>
+    </section>
+
+    <!-- Unlocked Digest Content -->
+    <div id="digest-unlocked-panel" class="hidden space-y-10">
+      <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-700 text-white">
+            Unlocked &mdash; Live Chief of Staff Briefing
+          </span>
+          <span id="digest-unlocked-stamp" class="text-xs text-emerald-900 font-medium tnum">&mdash;</span>
+        </div>
+        <button id="lock-digest-btn" type="button" class="px-3.5 py-1.5 text-xs font-semibold text-rose-700 bg-white border border-rose-200 hover:bg-rose-50 rounded-full transition-colors">
+          Lock Digest
+        </button>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 tnum">
         <div class="glass-card p-4">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Live Domains</p>
-          <p id="kpi-domains" class="text-2xl font-serif font-bold text-slate-900 mt-1">5/5 Healthy</p>
+          <p id="kpi-domains" class="text-2xl font-serif font-bold text-slate-900 mt-1">&mdash;</p>
           <p class="text-xs text-slate-500 mt-0.5">Direct HTTPS 200 probes</p>
         </div>
         <div class="glass-card p-4">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">OpenPHR Sitemap</p>
-          <p id="kpi-sitemap" class="text-2xl font-serif font-bold text-slate-900 mt-1">106 URLs</p>
-          <p id="kpi-sitemap-sub" class="text-xs text-slate-500 mt-0.5">Latest lastmod 2026-12-02</p>
+          <p id="kpi-sitemap" class="text-2xl font-serif font-bold text-slate-900 mt-1">&mdash;</p>
+          <p id="kpi-sitemap-sub" class="text-xs text-slate-500 mt-0.5">&mdash;</p>
         </div>
         <div class="glass-card p-4">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Equity Thesis Flags</p>
-          <p id="kpi-equity-flags" class="text-2xl font-serif font-bold text-amber-700 mt-1">1 Under Review</p>
-          <p id="kpi-equity-sub" class="text-xs text-slate-500 mt-0.5">Out of 5 covered stocks</p>
+          <p id="kpi-equity-flags" class="text-2xl font-serif font-bold text-slate-900 mt-1">&mdash;</p>
+          <p id="kpi-equity-sub" class="text-xs text-slate-500 mt-0.5">&mdash;</p>
         </div>
         <div class="glass-card p-4">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Cadence &amp; Tokens</p>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Cadence &amp; Agents</p>
           <p id="kpi-cadence" class="text-2xl font-serif font-bold text-slate-900 mt-1">Daily 05:15 PT</p>
-          <p class="text-xs text-slate-500 mt-0.5">GitHub Actions &bull; 6 live agents</p>
+          <p id="kpi-cadence-sub" class="text-xs text-slate-500 mt-0.5">&mdash;</p>
         </div>
       </div>
-    </section>
 
-    <!-- 1. Priority Triage & Governance Alerts -->
-    <section id="digest-alerts" class="space-y-4">
-      <div class="flex items-center gap-4">
-        <h2 class="text-2xl font-serif font-semibold text-slate-900">1. Priority Triage &amp; Governance Alerts</h2>
-        <div class="h-px bg-gradient-to-r from-slate-200 to-transparent flex-grow"></div>
-      </div>
-      <div id="digest-alerts-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <div class="glass-card p-5 border-l-4 border-l-amber-500">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-amber-50 text-amber-800 border-amber-200">MEDIUM</span>
-          <span class="text-xs font-medium text-slate-400">AI Investing (GRAB)</span>
+      <!-- 1. Priority Triage & Governance Alerts -->
+      <section id="digest-alerts" class="space-y-4">
+        <div class="flex items-center gap-4">
+          <h2 class="text-2xl font-serif font-semibold text-slate-900">1. Priority Triage &amp; Governance Alerts</h2>
+          <div class="h-px bg-gradient-to-r from-slate-200 to-transparent flex-grow"></div>
         </div>
-        <h3 class="text-sm font-semibold text-slate-900 mb-1.5">GRAB Governed at HOLD / UNDER REVIEW (USD$3.80 PT)</h3>
-        <p class="text-xs text-slate-600 leading-relaxed">Governed at HOLD / UNDER REVIEW (USD$3.80 PT): $2.85 stop-loss &amp; Atome $1.49B BNPL overhang reflected at $2.83; monitoring for NPL &lt;2% &amp; Q4 GAAP FCF conversion.</p>
-      </div>
-      <div class="glass-card p-5 border-l-4 border-l-amber-500">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-amber-50 text-amber-800 border-amber-200">MEDIUM</span>
-          <span class="text-xs font-medium text-slate-400">AI Investing (APX)</span>
-        </div>
-        <h3 class="text-sm font-semibold text-slate-900 mb-1.5">APX Snapshot Watch — -7.5% vs Model</h3>
-        <p class="text-xs text-slate-600 leading-relaxed">Trading -7.5% below A$1.33 model snapshot (+9.8% 30D); monitor relative to target A$2.28.</p>
-      </div>
-      <div class="glass-card p-5 border-l-4 border-l-blue-500">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-blue-50 text-blue-700 border-blue-200">INFO</span>
-          <span class="text-xs font-medium text-slate-400">OpenPHR &amp; CareHub</span>
-        </div>
-        <h3 class="text-sm font-semibold text-slate-900 mb-1.5">Live Sitemap 106 URLs (lastmod 2026-12-02) &amp; Weekly Growth Target</h3>
-        <p class="text-xs text-slate-600 leading-relaxed">openphr.org HTTP 200 with GA4=active. Track Search Console indexation lift from 135 -&gt; 148 pages and weekly engaged sessions from 11-15/wk toward 20/wk by end of Dec 2026.</p>
-      </div>
-      <div class="glass-card p-5 border-l-4 border-l-blue-500">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-blue-50 text-blue-700 border-blue-200">INFO</span>
-          <span class="text-xs font-medium text-slate-400">VC Intelligence</span>
-        </div>
-        <h3 class="text-sm font-semibold text-slate-900 mb-1.5">SEC N-PORT Pipeline &amp; Working-Tree Hygiene</h3>
-        <p class="text-xs text-slate-600 leading-relaxed">vc.calebli.com HTTP 200; keep quarterly N-PORT ingestion deterministic and reconcile local working-tree diff before next mark refresh.</p>
-      </div>
-      </div>
-    </section>
+        <div id="digest-alerts-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
 
-    <!-- 2. Equity Underwriting vs Live Market Drift -->
-    <section id="digest-equities" class="glass-card overflow-hidden border-t-4 border-t-rose-500">
-      <div class="px-6 py-5 border-b border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <span class="text-[11px] font-semibold uppercase tracking-widest text-rose-700">AI Investing Drift Monitor &bull; investing.calebli.com</span>
-          <h2 class="text-2xl font-serif font-semibold text-slate-900 mt-0.5">2. Public Equities: Live Market Close vs. Model Underwriting</h2>
-          <p class="text-xs text-slate-500 mt-1">Compares daily closing prices from factual_daily_prices.js against static stance marks in app.js to catch stale ratings early.</p>
-        </div>
-        <span class="text-xs font-medium text-slate-500 tnum">Prices as of 2026-12-02</span>
-      </div>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse min-w-[780px]">
-          <thead>
-            <tr class="border-b border-slate-200 bg-white text-[11px] uppercase tracking-wider text-slate-500 font-semibold">
-              <th class="py-3 px-5">Ticker &amp; Company</th>
-              <th class="py-3 px-4">App Stance</th>
-              <th class="py-3 px-4">Snapshot &rarr; Live Close</th>
-              <th class="py-3 px-4">1D / 30D / YTD</th>
-              <th class="py-3 px-4">Model Target</th>
-              <th class="py-3 px-5">Chief of Staff Signal &amp; Drivers</th>
-            </tr>
-          </thead>
-          <tbody id="digest-equities-tbody" class="divide-y divide-slate-100 text-xs">
-            <tr class="hover:bg-slate-50/70 transition-colors align-top">
-              <td class="py-3.5 px-5">
-                <div class="font-bold text-slate-900">GRAB</div>
-                <div class="text-[11px] text-slate-500">Grab Holdings Ltd.</div>
-              </td>
-              <td class="py-3.5 px-4 whitespace-nowrap">
-                <span class="inline-flex px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-800 border border-slate-200">HOLD / UNDER REVIEW</span>
-              </td>
-              <td class="py-3.5 px-4 whitespace-nowrap tnum">
-                <div class="font-semibold text-slate-900">USD$2.88 &rarr; $2.83</div>
-                <div class="text-[11px] text-amber-700 font-medium">-1.7% drift (2026-12-01)</div>
-              </td>
-              <td class="py-3.5 px-4 whitespace-nowrap tnum">
-                <div>1D: <span class="font-medium">-1.7%</span></div>
-                <div>30D: <span class="font-medium">+4.4%</span></div>
-                <div class="text-rose-700 font-semibold">YTD: -44.3%</div>
-              </td>
-              <td class="py-3.5 px-4 whitespace-nowrap tnum">
-                <div class="font-semibold text-slate-900">USD$3.80</div>
-                <div class="text-[11px] text-slate-500">+34.3% live upside</div>
-              </td>
-              <td class="py-3.5 px-5 max-w-md">
-                <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold border mb-1.5 bg-amber-50 text-amber-800 border-amber-200">UNDER REVIEW</span>
-                <p class="text-[11px] text-slate-600 leading-relaxed">Governed at HOLD / UNDER REVIEW (USD$3.80 PT): $2.85 stop-loss &amp; Atome $1.49B BNPL overhang reflected at $2.83; monitoring for NPL &lt;2% &amp; Q4 GAAP FCF conversion.</p>
-              </td>
-            </tr>
-            <tr class="hover:bg-slate-50/70 transition-colors align-top">
-              <td class="py-3.5 px-5">
-                <div class="font-bold text-slate-900">APX</div>
-                <div class="text-[11px] text-slate-500">Appen Limited</div>
-              </td>
-              <td class="py-3.5 px-4 whitespace-nowrap">
-                <span class="inline-flex px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-800 border border-slate-200">STRONG BUY / LONG</span>
-              </td>
-              <td class="py-3.5 px-4 whitespace-nowrap tnum">
-                <div class="font-semibold text-slate-900">A$1.33 &rarr; A$1.23</div>
-                <div class="text-[11px] text-amber-700 font-medium">-7.5% drift (2026-12-02)</div>
-              </td>
-              <td class="py-3.5 px-4 whitespace-nowrap tnum">
-                <div>1D: <span class="font-medium">-2.4%</span></div>
-                <div>30D: <span class="font-medium">+9.8%</span></div>
-                <div class="text-emerald-700 font-semibold">YTD: +43.0%</div>
-              </td>
-              <td class="py-3.5 px-4 whitespace-nowrap tnum">
-                <div class="font-semibold text-slate-900">A$2.28</div>
-                <div class="text-[11px] text-slate-500">+85.4% live upside</div>
-              </td>
-              <td class="py-3.5 px-5 max-w-md">
-                <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold border mb-1.5 bg-amber-50 text-amber-800 border-amber-200">WATCH DRIFT</span>
-                <p class="text-[11px] text-slate-600 leading-relaxed">Trading -7.5% below A$1.33 model snapshot (+9.8% 30D); monitor relative to target A$2.28.</p>
-              </td>
-            </tr>
-            <tr class="hover:bg-slate-50/70 transition-colors align-top">
-              <td class="py-3.5 px-5">
-                <div class="font-bold text-slate-900">PYPL</div>
-                <div class="text-[11px] text-slate-500">PayPal Holdings Inc.</div>
-              </td>
-              <td class="py-3.5 px-4 whitespace-nowrap">
-                <span class="inline-flex px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-800 border border-slate-200">NEUTRAL / VALUE HOLD</span>
-              </td>
-              <td class="py-3.5 px-4 whitespace-nowrap tnum">
-                <div class="font-semibold text-slate-900">USD$58.72 &rarr; $59.19</div>
-                <div class="text-[11px] text-emerald-700 font-medium">+0.8% drift (2026-12-01)</div>
-              </td>
-              <td class="py-3.5 px-4 whitespace-nowrap tnum">
-                <div>1D: <span class="font-medium">+0.8%</span></div>
-                <div>30D: <span class="font-medium">+3.8%</span></div>
-                <div class="text-emerald-700 font-semibold">YTD: +2.5%</div>
-              </td>
-              <td class="py-3.5 px-4 whitespace-nowrap tnum">
-                <div class="font-semibold text-slate-900">USD$82.00</div>
-                <div class="text-[11px] text-slate-500">+38.5% live upside</div>
-              </td>
-              <td class="py-3.5 px-5 max-w-md">
-                <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold border mb-1.5 bg-emerald-50 text-emerald-700 border-emerald-200">ALIGNED</span>
-                <p class="text-[11px] text-slate-600 leading-relaxed">Live close $59.19 tracks within +0.8% of USD$58.72 model mark (+38.5% implied to target).</p>
-              </td>
-            </tr>
-            <tr class="hover:bg-slate-50/70 transition-colors align-top">
-              <td class="py-3.5 px-5">
-                <div class="font-bold text-slate-900">UBER</div>
-                <div class="text-[11px] text-slate-500">Uber Technologies Inc.</div>
-              </td>
-              <td class="py-3.5 px-4 whitespace-nowrap">
-                <span class="inline-flex px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-800 border border-slate-200">OVERWEIGHT</span>
-              </td>
-              <td class="py-3.5 px-4 whitespace-nowrap tnum">
-                <div class="font-semibold text-slate-900">USD$65.90 &rarr; $64.79</div>
-                <div class="text-[11px] text-amber-700 font-medium">-1.7% drift (2026-12-01)</div>
-              </td>
-              <td class="py-3.5 px-4 whitespace-nowrap tnum">
-                <div>1D: <span class="font-medium">-1.7%</span></div>
-                <div>30D: <span class="font-medium">-0.7%</span></div>
-                <div class="text-rose-700 font-semibold">YTD: -21.8%</div>
-              </td>
-              <td class="py-3.5 px-4 whitespace-nowrap tnum">
-                <div class="font-semibold text-slate-900">USD$105.00</div>
-                <div class="text-[11px] text-slate-500">+62.1% live upside</div>
-              </td>
-              <td class="py-3.5 px-5 max-w-md">
-                <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold border mb-1.5 bg-emerald-50 text-emerald-700 border-emerald-200">ALIGNED</span>
-                <p class="text-[11px] text-slate-600 leading-relaxed">Live close $64.79 tracks within -1.7% of USD$65.90 model mark (+62.1% implied to target).</p>
-              </td>
-            </tr>
-            <tr class="hover:bg-slate-50/70 transition-colors align-top">
-              <td class="py-3.5 px-5">
-                <div class="font-bold text-slate-900">ADSK</div>
-                <div class="text-[11px] text-slate-500">Autodesk, Inc.</div>
-              </td>
-              <td class="py-3.5 px-4 whitespace-nowrap">
-                <span class="inline-flex px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-800 border border-slate-200">BUY / OVERWEIGHT</span>
-              </td>
-              <td class="py-3.5 px-4 whitespace-nowrap tnum">
-                <div class="font-semibold text-slate-900">USD$247.71 &rarr; $239.23</div>
-                <div class="text-[11px] text-amber-700 font-medium">-3.4% drift (2026-12-01)</div>
-              </td>
-              <td class="py-3.5 px-4 whitespace-nowrap tnum">
-                <div>1D: <span class="font-medium">-3.4%</span></div>
-                <div>30D: <span class="font-medium">-4.2%</span></div>
-                <div class="text-slate-600 font-semibold">YTD: -16.6%</div>
-              </td>
-              <td class="py-3.5 px-4 whitespace-nowrap tnum">
-                <div class="font-semibold text-slate-900">USD$285.00</div>
-                <div class="text-[11px] text-slate-500">+19.1% live upside</div>
-              </td>
-              <td class="py-3.5 px-5 max-w-md">
-                <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold border mb-1.5 bg-emerald-50 text-emerald-700 border-emerald-200">ALIGNED</span>
-                <p class="text-[11px] text-slate-600 leading-relaxed">Live close $239.23 tracks within -3.4% of USD$247.71 model mark (+19.1% implied to target).</p>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- 3. Live Domain & Sitemap Health -->
-    <section id="digest-domains" class="glass-card overflow-hidden border-t-4 border-t-emerald-600">
-      <div class="px-6 py-5 border-b border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <span class="text-[11px] font-semibold uppercase tracking-widest text-emerald-700">Live Web Verification</span>
-          <h2 class="text-2xl font-serif font-semibold text-slate-900 mt-0.5">3. Live Domain, Latency &amp; Sitemap Health</h2>
-        </div>
-        <span class="text-xs font-medium text-slate-500">Checked directly against production URLs</span>
-      </div>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse min-w-[680px]">
-          <thead>
-            <tr class="border-b border-slate-200 bg-white text-[11px] uppercase tracking-wider text-slate-500 font-semibold">
-              <th class="py-3 px-5">Public Property</th>
-              <th class="py-3 px-4">Status</th>
-              <th class="py-3 px-4">Latency</th>
-              <th class="py-3 px-5">Live Inspection Detail</th>
-            </tr>
-          </thead>
-          <tbody id="digest-domains-tbody" class="divide-y divide-slate-100 text-xs">
-            <tr class="hover:bg-slate-50/70 transition-colors">
-              <td class="py-3.5 px-5 font-medium text-slate-900">
-                <div>OpenPHR &amp; CareHub</div>
-                <a href="https://openphr.org" target="_blank" rel="noopener noreferrer" class="text-xs text-blue-600 hover:underline">openphr.org &rarr;</a>
-              </td>
-              <td class="py-3.5 px-4 whitespace-nowrap tnum">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                  HTTP 200
-                </span>
-              </td>
-              <td class="py-3.5 px-4 whitespace-nowrap font-mono text-xs text-slate-600 tnum">152 ms</td>
-              <td class="py-3.5 px-5 text-xs text-slate-600">Sitemap 106 URLs • latest lastmod 2026-12-02 • GA4 active</td>
-            </tr>
-            <tr class="hover:bg-slate-50/70 transition-colors">
-              <td class="py-3.5 px-5 font-medium text-slate-900">
-                <div>AI Investing Terminal</div>
-                <a href="https://investing.calebli.com" target="_blank" rel="noopener noreferrer" class="text-xs text-blue-600 hover:underline">investing.calebli.com &rarr;</a>
-              </td>
-              <td class="py-3.5 px-4 whitespace-nowrap tnum">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                  HTTP 200
-                </span>
-              </td>
-              <td class="py-3.5 px-4 whitespace-nowrap font-mono text-xs text-slate-600 tnum">209 ms</td>
-              <td class="py-3.5 px-5 text-xs text-slate-600">5 covered equities • live closes through 2026-12-02 • Weekly Sat sync active (audit 2026-11-30)</td>
-            </tr>
-            <tr class="hover:bg-slate-50/70 transition-colors">
-              <td class="py-3.5 px-5 font-medium text-slate-900">
-                <div>VC Intelligence</div>
-                <a href="https://vc.calebli.com" target="_blank" rel="noopener noreferrer" class="text-xs text-blue-600 hover:underline">vc.calebli.com &rarr;</a>
-              </td>
-              <td class="py-3.5 px-4 whitespace-nowrap tnum">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                  HTTP 200
-                </span>
-              </td>
-              <td class="py-3.5 px-4 whitespace-nowrap font-mono text-xs text-slate-600 tnum">103 ms</td>
-              <td class="py-3.5 px-5 text-xs text-slate-600">Quarterly SEC N-PORT mark analytics live</td>
-            </tr>
-            <tr class="hover:bg-slate-50/70 transition-colors">
-              <td class="py-3.5 px-5 font-medium text-slate-900">
-                <div>Bay Area Property Tax &amp; Business Audit</div>
-                <a href="https://calebli.com/bay-area-property-tax/" target="_blank" rel="noopener noreferrer" class="text-xs text-blue-600 hover:underline">calebli.com/bay-area-property-tax/ &rarr;</a>
-              </td>
-              <td class="py-3.5 px-4 whitespace-nowrap tnum">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                  HTTP 200
-                </span>
-              </td>
-              <td class="py-3.5 px-4 whitespace-nowrap font-mono text-xs text-slate-600 tnum">566 ms</td>
-              <td class="py-3.5 px-5 text-xs text-slate-600">267 Bay Area ZCTAs (9 counties) Census audit live</td>
-            </tr>
-            <tr class="hover:bg-slate-50/70 transition-colors">
-              <td class="py-3.5 px-5 font-medium text-slate-900">
-                <div>Personal Website &amp; AI Ops Hub</div>
-                <a href="https://calebli.com/executive-ops/" target="_blank" rel="noopener noreferrer" class="text-xs text-blue-600 hover:underline">calebli.com/executive-ops/ &rarr;</a>
-              </td>
-              <td class="py-3.5 px-4 whitespace-nowrap tnum">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                  HTTP 200
-                </span>
-              </td>
-              <td class="py-3.5 px-4 whitespace-nowrap font-mono text-xs text-slate-600 tnum">119 ms</td>
-              <td class="py-3.5 px-5 text-xs text-slate-600">Root homepage + AI Ops hub HTTP 200 • 6 live agents published</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- 4. Portfolio Telemetry & Recent Public Commits -->
-    <section id="digest-pulse" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <div class="glass-card p-6 lg:col-span-5 space-y-3">
-        <span class="text-[11px] font-semibold uppercase tracking-widest text-blue-600">Cross-Portfolio Telemetry</span>
-        <h2 class="text-xl font-serif font-semibold text-slate-900">4. AI Ops Footprint</h2>
-        <div class="grid grid-cols-2 gap-3 tnum">
-          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3">
-            <p class="text-[11px] text-slate-400 uppercase font-semibold">Total Commits</p>
-            <p id="pulse-commits" class="text-lg font-bold text-slate-900">1,491</p>
-            <p id="pulse-commits-30d" class="text-[11px] text-emerald-700">+75 (30d)</p>
+      <!-- 2. Equity Underwriting vs Live Market Drift -->
+      <section id="digest-equities" class="glass-card overflow-hidden border-t-4 border-t-rose-500">
+        <div class="px-6 py-5 border-b border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-rose-700">AI Investing Drift Monitor &bull; investing.calebli.com</span>
+            <h2 class="text-2xl font-serif font-semibold text-slate-900 mt-0.5">2. Public Equities: Live Market Close vs. Model Underwriting</h2>
+            <p class="text-xs text-slate-500 mt-1">Compares daily closing prices from factual_daily_prices.js against underwriting marks in app.js.</p>
           </div>
-          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3">
-            <p class="text-[11px] text-slate-400 uppercase font-semibold">Prompt Cache Hit</p>
-            <p id="pulse-cache-hit" class="text-lg font-bold text-slate-900">90.7%</p>
-            <p class="text-[11px] text-slate-500">601.7M tokens</p>
-          </div>
+          <span id="digest-equities-date" class="text-xs font-medium text-slate-500 tnum">&mdash;</span>
         </div>
-        <p class="text-xs text-slate-500 leading-relaxed pt-2 border-t border-slate-100">
-          Scheduled daily via GitHub Actions (<code class="font-mono text-[11px] bg-slate-100 px-1.5 py-0.5 rounded">13:15 UTC</code> / <code class="font-mono text-[11px] bg-slate-100 px-1.5 py-0.5 rounded">05:15 PST</code>). Private domains and confidential advisory details are strictly excluded.
-        </p>
-      </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[780px]">
+            <thead>
+              <tr class="border-b border-slate-200 bg-white text-[11px] uppercase tracking-wider text-slate-500 font-semibold">
+                <th class="py-3 px-5">Ticker &amp; Company</th>
+                <th class="py-3 px-4">App Stance</th>
+                <th class="py-3 px-4">Snapshot &rarr; Live Close</th>
+                <th class="py-3 px-4">1D / 30D / YTD</th>
+                <th class="py-3 px-4">Model Target</th>
+                <th class="py-3 px-5">Chief of Staff Signal &amp; Drivers</th>
+              </tr>
+            </thead>
+            <tbody id="digest-equities-tbody" class="divide-y divide-slate-100 text-xs"></tbody>
+          </table>
+        </div>
+      </section>
 
-      <div class="glass-card p-6 lg:col-span-7">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h3 class="text-lg font-serif font-semibold text-slate-900">Recent Platform Deployments (Public)</h3>
-          <span class="text-xs text-slate-400">OpenPHRorg/Personal-Website</span>
+      <!-- 3. Live Domain & Sitemap Health -->
+      <section id="digest-domains" class="glass-card overflow-hidden border-t-4 border-t-emerald-600">
+        <div class="px-6 py-5 border-b border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-emerald-700">Live Web Verification</span>
+            <h2 class="text-2xl font-serif font-semibold text-slate-900 mt-0.5">3. Live Domain, Latency &amp; Sitemap Health</h2>
+          </div>
+          <span class="text-xs font-medium text-slate-500">Checked directly against production URLs</span>
         </div>
-        <ul id="digest-commits-list">
-          <li class="flex items-start justify-between gap-3 py-2.5 border-b border-slate-100 last:border-b-0 text-xs">
-            <div>
-              <span class="font-mono font-semibold text-blue-700 mr-2">f500fda</span>
-              <span class="text-slate-700">chore: refresh Chief of Staff live daily digest [2026-12-01]</span>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[680px]">
+            <thead>
+              <tr class="border-b border-slate-200 bg-white text-[11px] uppercase tracking-wider text-slate-500 font-semibold">
+                <th class="py-3 px-5">Public Property</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4">Latency</th>
+                <th class="py-3 px-5">Live Inspection Detail</th>
+              </tr>
+            </thead>
+            <tbody id="digest-domains-tbody" class="divide-y divide-slate-100 text-xs"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. Portfolio Telemetry & Recent Public Commits -->
+      <section id="digest-pulse" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="glass-card p-6 lg:col-span-5 space-y-3">
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-blue-600">Cross-Portfolio Telemetry</span>
+          <h2 class="text-xl font-serif font-semibold text-slate-900">4. AI Ops Footprint</h2>
+          <div class="grid grid-cols-2 gap-3 tnum">
+            <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3">
+              <p class="text-[11px] text-slate-400 uppercase font-semibold">Total Commits</p>
+              <p id="pulse-commits" class="text-lg font-bold text-slate-900">&mdash;</p>
+              <p id="pulse-commits-30d" class="text-[11px] text-emerald-700">&mdash;</p>
             </div>
-            <span class="font-mono text-slate-400 whitespace-nowrap tnum">2026-12-01</span>
-          </li>
-          <li class="flex items-start justify-between gap-3 py-2.5 border-b border-slate-100 last:border-b-0 text-xs">
-            <div>
-              <span class="font-mono font-semibold text-blue-700 mr-2">d5f6b3a</span>
-              <span class="text-slate-700">Sync Chief of Staff Daily Digest with updated stock stances (GRAB HOLD / UNDER REVIEW) and weekly audit</span>
+            <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3">
+              <p class="text-[11px] text-slate-400 uppercase font-semibold">Prompt Cache Hit</p>
+              <p id="pulse-cache-hit" class="text-lg font-bold text-slate-900">&mdash;</p>
+              <p id="pulse-tokens" class="text-[11px] text-slate-500">&mdash;</p>
             </div>
-            <span class="font-mono text-slate-400 whitespace-nowrap tnum">2026-11-30</span>
-          </li>
-          <li class="flex items-start justify-between gap-3 py-2.5 border-b border-slate-100 last:border-b-0 text-xs">
-            <div>
-              <span class="font-mono font-semibold text-blue-700 mr-2">d9cd957</span>
-              <span class="text-slate-700">chore: refresh Chief of Staff live daily digest [2026-11-30]</span>
-            </div>
-            <span class="font-mono text-slate-400 whitespace-nowrap tnum">2026-11-30</span>
-          </li>
-          <li class="flex items-start justify-between gap-3 py-2.5 border-b border-slate-100 last:border-b-0 text-xs">
-            <div>
-              <span class="font-mono font-semibold text-blue-700 mr-2">8d880d4</span>
-              <span class="text-slate-700">Add Chief of Staff live daily digest, equity drift monitor, and daily GitHub Actions workflow</span>
-            </div>
-            <span class="font-mono text-slate-400 whitespace-nowrap tnum">2026-11-30</span>
-          </li>
-        </ul>
-      </div>
-    </section>
+          </div>
+          <p class="text-xs text-slate-500 leading-relaxed pt-2 border-t border-slate-100">
+            Scheduled daily via GitHub Actions (<code class="font-mono text-[11px] bg-slate-100 px-1.5 py-0.5 rounded">13:15 UTC</code> / <code class="font-mono text-[11px] bg-slate-100 px-1.5 py-0.5 rounded">05:15 PST</code>) without stored repository secrets.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 lg:col-span-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-lg font-serif font-semibold text-slate-900">Recent Platform Deployments (Public)</h3>
+            <span class="text-xs text-slate-400">OpenPHRorg/Personal-Website</span>
+          </div>
+          <ul id="digest-commits-list"></ul>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="border-t border-slate-200 py-8 bg-slate-50/50">
     <div class="container mx-auto px-6 max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
       <p>&copy; <span id="currentYear"></span> Caleb Li &bull; Chief of Staff Live Daily Digest</p>
-      <p class="text-slate-400">Zero-token automated preflight &bull; Privacy firewall enforced</p>
+      <p class="text-slate-400">Zero-token automated preflight &bull; Passcode-protected vault</p>
     </div>
   </footer>
 
-  <script src="../data/daily_digest.js"></script>
+  <script src="../data/protected_digest.js"></script>
   <script>
-    document.getElementById('currentYear').textContent = new Date().getFullYear();
+    (function (global) {
+      const K = new Uint32Array([
+        0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+        0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+        0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+        0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+        0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+        0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+        0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+        0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+      ]);
 
-    (function () {
-      function escJs(v) {
-        return String(v == null ? '' : v)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
+      function sha256(msg) {
+        const len = msg.length;
+        const bitLenHi = Math.floor((len * 8) / 0x100000000);
+        const bitLenLo = (len * 8) >>> 0;
+        const padLen = ((len + 9 + 63) & ~63);
+        const buf = new Uint8Array(padLen);
+        buf.set(msg);
+        buf[len] = 0x80;
+        const dv = new DataView(buf.buffer);
+        dv.setUint32(padLen - 8, bitLenHi, false);
+        dv.setUint32(padLen - 4, bitLenLo, false);
+
+        let h0=0x6a09e667, h1=0xbb67ae85, h2=0x3c6ef372, h3=0xa54ff53a;
+        let h4=0x510e527f, h5=0x9b05688c, h6=0x1f83d9ab, h7=0x5be0cd19;
+        const w = new Uint32Array(64);
+
+        for (let i = 0; i < padLen; i += 64) {
+          for (let t = 0; t < 16; t++) w[t] = dv.getUint32(i + t * 4, false);
+          for (let t = 16; t < 64; t++) {
+            const s0 = ((w[t-15] >>> 7) | (w[t-15] << 25)) ^ ((w[t-15] >>> 18) | (w[t-15] << 14)) ^ (w[t-15] >>> 3);
+            const s1 = ((w[t-2] >>> 17) | (w[t-2] << 15)) ^ ((w[t-2] >>> 19) | (w[t-2] << 13)) ^ (w[t-2] >>> 10);
+            w[t] = (w[t-16] + s0 + w[t-7] + s1) >>> 0;
+          }
+          let a=h0, b=h1, c=h2, d=h3, e=h4, f=h5, g=h6, h=h7;
+          for (let t = 0; t < 64; t++) {
+            const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+            const ch = (e & f) ^ (~e & g);
+            const temp1 = (h + S1 + ch + K[t] + w[t]) >>> 0;
+            const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+            const maj = (a & b) ^ (a & c) ^ (b & c);
+            const temp2 = (S0 + maj) >>> 0;
+            h=g; g=f; f=e; e=(d + temp1) >>> 0;
+            d=c; c=b; b=a; a=(temp1 + temp2) >>> 0;
+          }
+          h0=(h0+a)>>>0; h1=(h1+b)>>>0; h2=(h2+c)>>>0; h3=(h3+d)>>>0;
+          h4=(h4+e)>>>0; h5=(h5+f)>>>0; h6=(h6+g)>>>0; h7=(h7+h)>>>0;
+        }
+        const out = new Uint8Array(32);
+        const odv = new DataView(out.buffer);
+        odv.setUint32(0,h0,false); odv.setUint32(4,h1,false); odv.setUint32(8,h2,false); odv.setUint32(12,h3,false);
+        odv.setUint32(16,h4,false); odv.setUint32(20,h5,false); odv.setUint32(24,h6,false); odv.setUint32(28,h7,false);
+        return out;
       }
 
-      function applyDigest(d) {
-        if (!d || typeof d !== 'object') return;
+      function hmacSha256(key, data) {
+        const k = key.length > 64 ? sha256(key) : key;
+        const ipad = new Uint8Array(64 + data.length);
+        const opad = new Uint8Array(64 + 32);
+        for (let i = 0; i < 64; i++) {
+          const b = i < k.length ? k[i] : 0;
+          ipad[i] = b ^ 0x36;
+          opad[i] = b ^ 0x5c;
+        }
+        ipad.set(data, 64);
+        opad.set(sha256(ipad), 64);
+        return sha256(opad);
+      }
+
+      function pbkdf2Sha256(passwordBytes, salt, iterations, dkLen) {
+        const blocks = Math.ceil(dkLen / 32);
+        const out = new Uint8Array(blocks * 32);
+        const blockInput = new Uint8Array(salt.length + 4);
+        blockInput.set(salt);
+        const dv = new DataView(blockInput.buffer);
+        for (let b = 1; b <= blocks; b++) {
+          dv.setUint32(salt.length, b, false);
+          let u = hmacSha256(passwordBytes, blockInput);
+          const t = new Uint8Array(u);
+          for (let i = 1; i < iterations; i++) {
+            u = hmacSha256(passwordBytes, u);
+            for (let j = 0; j < 32; j++) t[j] ^= u[j];
+          }
+          out.set(t, (b - 1) * 32);
+        }
+        return out.subarray(0, dkLen);
+      }
+
+      function rotl(v, n) { return ((v << n) | (v >>> (32 - n))) >>> 0; }
+      function qr(s, a, b, c, d) {
+        s[a] = (s[a] + s[b]) >>> 0; s[d] = rotl(s[d] ^ s[a], 16);
+        s[c] = (s[c] + s[d]) >>> 0; s[b] = rotl(s[b] ^ s[c], 12);
+        s[a] = (s[a] + s[b]) >>> 0; s[d] = rotl(s[d] ^ s[a], 8);
+        s[c] = (s[c] + s[d]) >>> 0; s[b] = rotl(s[b] ^ s[c], 7);
+      }
+
+      function chacha20Block(key, counter, nonce) {
+        const kdv = new DataView(key.buffer, key.byteOffset, 32);
+        const ndv = new DataView(nonce.buffer, nonce.byteOffset, 12);
+        const init = new Uint32Array([
+          0x61707865, 0x3320646e, 0x79622d32, 0x6b206574,
+          kdv.getUint32(0,true), kdv.getUint32(4,true), kdv.getUint32(8,true), kdv.getUint32(12,true),
+          kdv.getUint32(16,true), kdv.getUint32(20,true), kdv.getUint32(24,true), kdv.getUint32(28,true),
+          counter >>> 0,
+          ndv.getUint32(0,true), ndv.getUint32(4,true), ndv.getUint32(8,true)
+        ]);
+        const st = new Uint32Array(init);
+        for (let i = 0; i < 10; i++) {
+          qr(st,0,4,8,12); qr(st,1,5,9,13); qr(st,2,6,10,14); qr(st,3,7,11,15);
+          qr(st,0,5,10,15); qr(st,1,6,11,12); qr(st,2,7,8,13); qr(st,3,4,9,14);
+        }
+        const out = new Uint8Array(64);
+        const odv = new DataView(out.buffer);
+        for (let i = 0; i < 16; i++) odv.setUint32(i * 4, (st[i] + init[i]) >>> 0, true);
+        return out;
+      }
+
+      function chacha20Xor(key, nonce, data) {
+        const out = new Uint8Array(data.length);
+        for (let i = 0, ctr = 1; i < data.length; i += 64, ctr++) {
+          const ks = chacha20Block(key, ctr, nonce);
+          const n = Math.min(64, data.length - i);
+          for (let j = 0; j < n; j++) out[i + j] = data[i + j] ^ ks[j];
+        }
+        return out;
+      }
+
+      const P = (1n << 255n) - 19n;
+      const A24 = 121665n;
+      function mod(a) { const r = a % P; return r < 0n ? r + P : r; }
+      function modPow(base, exp) {
+        let res = 1n, b = mod(base), e = exp;
+        while (e > 0n) {
+          if (e & 1n) res = (res * b) % P;
+          b = (b * b) % P;
+          e >>= 1n;
+        }
+        return res;
+      }
+      function bytesToLeBigInt(b) {
+        let x = 0n;
+        for (let i = b.length - 1; i >= 0; i--) x = (x << 8n) | BigInt(b[i]);
+        return x;
+      }
+      function leBigIntToBytes32(x) {
+        const out = new Uint8Array(32);
+        let v = x;
+        for (let i = 0; i < 32; i++) { out[i] = Number(v & 0xffn); v >>= 8n; }
+        return out;
+      }
+      function x25519(kBytes, uBytes) {
+        const kb = new Uint8Array(kBytes);
+        kb[0] &= 248; kb[31] &= 127; kb[31] |= 64;
+        const k = bytesToLeBigInt(kb);
+        const u = bytesToLeBigInt(uBytes) & ((1n << 255n) - 1n);
+        let x1 = u, x2 = 1n, z2 = 0n, x3 = u, z3 = 1n, swap = 0n;
+        for (let t = 254n; t >= 0n; t--) {
+          const kt = (k >> t) & 1n;
+          swap ^= kt;
+          if (swap) {
+            const tx = x2; x2 = x3; x3 = tx;
+            const tz = z2; z2 = z3; z3 = tz;
+          }
+          swap = kt;
+          const A = mod(x2 + z2), AA = mod(A * A);
+          const B = mod(x2 - z2), BB = mod(B * B);
+          const E = mod(AA - BB);
+          const C = mod(x3 + z3), D = mod(x3 - z3);
+          const DA = mod(D * A), CB = mod(C * B);
+          x3 = mod((DA + CB) * (DA + CB));
+          z3 = mod(x1 * mod((DA - CB) * (DA - CB)));
+          x2 = mod(AA * BB);
+          z2 = mod(E * mod(AA + A24 * E));
+        }
+        if (swap) {
+          const tx = x2; x2 = x3; x3 = tx;
+          const tz = z2; z2 = z3; z3 = tz;
+        }
+        return leBigIntToBytes32(mod(x2 * modPow(z2, P - 2n)));
+      }
+
+      function ctEqual(a, b) {
+        if (a.length !== b.length) return false;
+        let diff = 0;
+        for (let i = 0; i < a.length; i++) diff |= (a[i] ^ b[i]);
+        return diff === 0;
+      }
+
+      global.__digestCrypto = { sha256, hmacSha256, pbkdf2Sha256, chacha20Xor, x25519, ctEqual };
+    })(typeof window !== "undefined" ? window : globalThis);
+
+    (function () {
+      document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+      const state = {
+        envelope: window.COS_PROTECTED_DIGEST || null,
+        data: null
+      };
+
+      function b64ToBytes(str) {
+        const bin = atob(str);
+        const arr = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        return arr;
+      }
+
+      function concatBytes() {
+        let total = 0;
+        for (let i = 0; i < arguments.length; i++) total += arguments[i].length;
+        const out = new Uint8Array(total);
+        let off = 0;
+        for (let i = 0; i < arguments.length; i++) {
+          out.set(arguments[i], off);
+          off += arguments[i].length;
+        }
+        return out;
+      }
+
+      function escJs(v) {
+        return String(v == null ? "" : v)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      async function deriveKey(pwBytes, salt, iter) {
+        if (typeof crypto !== "undefined" && crypto.subtle) {
+          try {
+            const baseKey = await crypto.subtle.importKey("raw", pwBytes, "PBKDF2", false, ["deriveBits"]);
+            const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: salt, iterations: iter, hash: "SHA-256" }, baseKey, 512);
+            return new Uint8Array(bits);
+          } catch (_) {}
+        }
+        return window.__digestCrypto.pbkdf2Sha256(pwBytes, salt, iter, 64);
+      }
+
+      async function decryptProtectedDigest(envelope, password) {
+        if (!envelope || !envelope.ct || !envelope.keyWrap) return null;
+        const c = window.__digestCrypto;
+        const kw = envelope.keyWrap;
+        const salt = b64ToBytes(kw.salt);
+        const kwNonce = b64ToBytes(kw.nonce);
+        const kwMac = b64ToBytes(kw.mac);
+        const kwCt = b64ToBytes(kw.ct);
+
+        const pwBytes = new TextEncoder().encode(password);
+        const dk = await deriveKey(pwBytes, salt, Number(kw.iter || 210000));
+        const kwEncKey = dk.subarray(0, 32);
+        const kwMacKey = dk.subarray(32, 64);
+
+        const expectedKwMac = c.hmacSha256(kwMacKey, concatBytes(salt, kwNonce, kwCt));
+        if (!c.ctEqual(kwMac, expectedKwMac)) return null;
+
+        const unwrappedJson = JSON.parse(new TextDecoder().decode(c.chacha20Xor(kwEncKey, kwNonce, kwCt)));
+        const skBytes = b64ToBytes(unwrappedJson.sk);
+        const pkBytes = b64ToBytes(envelope.publicKey);
+        const epkBytes = b64ToBytes(envelope.ephemeralPublicKey);
+        const dNonce = b64ToBytes(envelope.nonce);
+        const dMac = b64ToBytes(envelope.mac);
+        const dCt = b64ToBytes(envelope.ct);
+
+        const shared = c.x25519(skBytes, epkBytes);
+        let nonZero = 0;
+        for (let i = 0; i < shared.length; i++) nonZero |= shared[i];
+        if (nonZero === 0) return null;
+
+        const encText = new TextEncoder();
+        const encInfo = concatBytes(encText.encode("cos-digest-enc-v1"), new Uint8Array([1]));
+        const macInfo = concatBytes(encText.encode("cos-digest-mac-v1"), new Uint8Array([2]));
+        const prk = c.hmacSha256(concatBytes(epkBytes, pkBytes), shared);
+        const encKey = c.hmacSha256(prk, encInfo);
+        const macKey = c.hmacSha256(prk, macInfo);
+
+        const expectedMac = c.hmacSha256(macKey, concatBytes(epkBytes, dNonce, dCt));
+        if (!c.ctEqual(dMac, expectedMac)) return null;
+
+        const pt = c.chacha20Xor(encKey, dNonce, dCt);
+        return JSON.parse(new TextDecoder().decode(pt));
+      }
+
+      function applyPublicMeta(meta) {
+        if (!meta || typeof meta !== "object") return;
+        const updEl = document.getElementById("digest-updated-text");
+        if (updEl && meta.digestDatePt) updEl.textContent = "Updated Daily • " + meta.digestDatePt;
+        const utcEl = document.getElementById("digest-utc-stamp");
+        if (utcEl && meta.generatedAtUtc) utcEl.textContent = meta.generatedAtUtc;
+      }
+
+      function renderUnlockedDigest(d) {
         const k = d.summaryKpis || {};
         const set = (id, val) => {
           const el = document.getElementById(id);
           if (el && val != null) el.textContent = val;
         };
-        if (d.digestDatePt) set('digest-updated-pill', 'Updated Daily \u2022 ' + d.digestDatePt);
-        if (d.generatedAtUtc) set('digest-utc-stamp', d.generatedAtUtc);
-        if (k.domainsOk != null && k.domainsTotal != null) {
-          set('digest-systems-pill', k.domainsOk + '/' + k.domainsTotal + ' Live Systems HTTP 200');
-          set('kpi-domains', k.domainsOk + '/' + k.domainsTotal + ' Healthy');
+
+        set("digest-unlocked-stamp", "Snapshot " + (d.digestDatePt || "") + " • " + (d.generatedAtUtc || ""));
+        set("kpi-domains", (k.domainsOk || 0) + "/" + (k.domainsTotal || 5) + " Healthy");
+        set("kpi-sitemap", (k.openphrSitemapUrls || 0) + " URLs");
+        set("kpi-sitemap-sub", "Latest lastmod " + (k.openphrLatestLastmod || "unknown"));
+
+        const tr = Number(k.thesisReviewCount || 0);
+        const ur = Number(k.underReviewCount || 0);
+        const flagsEl = document.getElementById("kpi-equity-flags");
+        if (flagsEl) {
+          flagsEl.className = "text-2xl font-serif font-bold mt-1 " + (tr > 0 ? "text-rose-700" : (ur > 0 ? "text-amber-700" : "text-slate-900"));
+          flagsEl.textContent = tr > 0 ? (tr + " Review Req.") : (ur > 0 ? (ur + " Under Review") : "0 Flags");
         }
-        if (k.openphrSitemapUrls != null) set('kpi-sitemap', k.openphrSitemapUrls + ' URLs');
-        if (k.openphrLatestLastmod) set('kpi-sitemap-sub', 'Latest lastmod ' + k.openphrLatestLastmod);
-        if (k.thesisReviewCount != null) {
-          const ur = Number(k.underReviewCount || 0);
-          const lbl = Number(k.thesisReviewCount) > 0
-            ? k.thesisReviewCount + ' Review Req.'
-            : (ur > 0 ? ur + ' Under Review' : '0 Flags');
-          set('kpi-equity-flags', lbl);
+        set("kpi-equity-sub", "Out of " + (k.equitiesTracked || 5) + " covered stocks");
+        set("kpi-cadence-sub", "GitHub Actions • " + (k.liveAgentsCount || 6) + " live agents");
+        set("digest-equities-date", "Prices as of " + (k.latestEquityDate || ""));
+        set("pulse-commits", Number(k.totalCommits || 0).toLocaleString("en-US"));
+        set("pulse-commits-30d", "+" + Number(k.commits30d || 0) + " (30d)");
+        set("pulse-cache-hit", (k.cacheHitPct || 0) + "%");
+        set("pulse-tokens", (k.totalTokensFormatted || "0") + " tokens");
+
+        const alertsEl = document.getElementById("digest-alerts-list");
+        if (alertsEl) {
+          alertsEl.innerHTML = (d.actionAlerts || []).map(function (a) {
+            const sev = String(a.severity || "INFO");
+            const border = sev === "HIGH" ? "border-l-4 border-l-rose-500" : (sev === "MEDIUM" ? "border-l-4 border-l-amber-500" : "border-l-4 border-l-blue-500");
+            const pill = sev === "HIGH" ? "bg-rose-50 text-rose-700 border-rose-200" : (sev === "MEDIUM" ? "bg-amber-50 text-amber-800 border-amber-200" : "bg-blue-50 text-blue-700 border-blue-200");
+            return '<div class="glass-card p-5 ' + border + '">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2 mb-2">' +
+              '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ' + pill + '">' + escJs(sev) + '</span>' +
+              '<span class="text-xs font-medium text-slate-400">' + escJs(a.area) + '</span>' +
+              '</div>' +
+              '<h3 class="text-sm font-semibold text-slate-900 mb-1.5">' + escJs(a.title) + '</h3>' +
+              '<p class="text-xs text-slate-600 leading-relaxed">' + escJs(a.detail) + '</p>' +
+              '</div>';
+          }).join("");
         }
-        if (k.equitiesTracked != null) set('kpi-equity-sub', 'Out of ' + k.equitiesTracked + ' covered stocks');
-        if (k.totalCommits != null) set('pulse-commits', Number(k.totalCommits).toLocaleString('en-US'));
-        if (k.commits30d != null) set('pulse-commits-30d', '+' + k.commits30d + ' (30d)');
-        if (k.cacheHitPct != null) set('pulse-cache-hit', k.cacheHitPct + '%');
+
+        const eqBody = document.getElementById("digest-equities-tbody");
+        if (eqBody) {
+          eqBody.innerHTML = (d.equityWatch || []).map(function (eq) {
+            const sig = String(eq.digestSignal || "ALIGNED");
+            const sigCls = sig === "THESIS REVIEW REQUIRED"
+              ? "bg-rose-50 text-rose-700 border-rose-200"
+              : ((sig === "WATCH DRIFT" || sig === "UNDER REVIEW")
+                ? "bg-amber-50 text-amber-800 border-amber-200"
+                : "bg-emerald-50 text-emerald-700 border-emerald-200");
+            const drift = Number(eq.driftFromSnapshotPct || 0);
+            const ytd = Number(eq.ytdPct || 0);
+            const driftCls = drift <= -10 ? "text-rose-700 font-semibold" : (drift < 0 ? "text-amber-700 font-medium" : "text-emerald-700 font-medium");
+            const ytdCls = ytd <= -20 ? "text-rose-700" : (ytd >= 0 ? "text-emerald-700" : "text-slate-600");
+            const fmtSigned = (v) => (Number(v) >= 0 ? "+" : "") + Number(v).toFixed(1) + "%";
+
+            return '<tr class="hover:bg-slate-50/70 transition-colors align-top">' +
+              '<td class="py-3.5 px-5"><div class="font-bold text-slate-900">' + escJs(eq.ticker) + '</div><div class="text-[11px] text-slate-500">' + escJs(eq.name) + '</div></td>' +
+              '<td class="py-3.5 px-4 whitespace-nowrap"><span class="inline-flex px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-800 border border-slate-200">' + escJs(eq.stance) + '</span></td>' +
+              '<td class="py-3.5 px-4 whitespace-nowrap tnum"><div class="font-semibold text-slate-900">' + escJs(eq.snapshotPriceStr) + ' &rarr; ' + escJs(eq.latestCloseStr) + '</div><div class="text-[11px] ' + driftCls + '">' + fmtSigned(drift) + ' drift (' + escJs(eq.latestDate) + ')</div></td>' +
+              '<td class="py-3.5 px-4 whitespace-nowrap tnum"><div>1D: <span class="font-medium">' + fmtSigned(eq.change1dPct) + '</span></div><div>30D: <span class="font-medium">' + fmtSigned(eq.change30dPct) + '</span></div><div class="' + ytdCls + ' font-semibold">YTD: ' + fmtSigned(ytd) + '</div></td>' +
+              '<td class="py-3.5 px-4 whitespace-nowrap tnum"><div class="font-semibold text-slate-900">' + escJs(eq.targetPriceStr) + '</div><div class="text-[11px] text-slate-500">' + fmtSigned(eq.impliedUpsideLivePct) + ' live upside</div></td>' +
+              '<td class="py-3.5 px-5 max-w-md"><span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold border mb-1.5 ' + sigCls + '">' + escJs(sig) + '</span><p class="text-[11px] text-slate-600 leading-relaxed">' + escJs(eq.signalNote) + '</p></td>' +
+              '</tr>';
+          }).join("");
+        }
+
+        const domBody = document.getElementById("digest-domains-tbody");
+        if (domBody) {
+          domBody.innerHTML = (d.domainChecks || []).map(function (dom) {
+            const ok = Boolean(dom.ok);
+            const pillCls = ok ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-rose-50 text-rose-700 border-rose-200";
+            const dotCls = ok ? "bg-emerald-600" : "bg-rose-600";
+            const urlDisplay = String(dom.url || "").replace(/^https?:\/\//, "");
+            return '<tr class="hover:bg-slate-50/70 transition-colors">' +
+              '<td class="py-3.5 px-5 font-medium text-slate-900"><div>' + escJs(dom.name) + '</div><a href="' + escJs(dom.url) + '" target="_blank" rel="noopener noreferrer" class="text-xs text-blue-600 hover:underline">' + escJs(urlDisplay) + ' &rarr;</a></td>' +
+              '<td class="py-3.5 px-4 whitespace-nowrap tnum"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border ' + pillCls + '"><span class="w-1.5 h-1.5 rounded-full ' + dotCls + '"></span>HTTP ' + escJs(dom.statusHttp) + '</span></td>' +
+              '<td class="py-3.5 px-4 whitespace-nowrap font-mono text-xs text-slate-600 tnum">' + escJs(dom.latencyMs) + ' ms</td>' +
+              '<td class="py-3.5 px-5 text-xs text-slate-600">' + escJs(dom.detail) + '</td>' +
+              '</tr>';
+          }).join("");
+        }
+
+        const commitsEl = document.getElementById("digest-commits-list");
+        if (commitsEl) {
+          commitsEl.innerHTML = (d.recentCommits || []).map(function (cm) {
+            return '<li class="flex items-start justify-between gap-3 py-2.5 border-b border-slate-100 last:border-b-0 text-xs">' +
+              '<div><span class="font-mono font-semibold text-blue-700 mr-2">' + escJs(cm.sha) + '</span><span class="text-slate-700">' + escJs(cm.message) + '</span></div>' +
+              '<span class="font-mono text-slate-400 whitespace-nowrap tnum">' + escJs(cm.date) + '</span>' +
+              '</li>';
+          }).join("");
+        }
       }
 
-      if (window.COS_DAILY_DIGEST) applyDigest(window.COS_DAILY_DIGEST);
-      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
-        fetch('../data/daily_digest.json', { cache: 'no-store' })
+      function mountDigest(payload) {
+        state.data = payload;
+        document.getElementById("digest-locked-card").classList.add("hidden");
+        document.getElementById("digest-unlocked-panel").classList.remove("hidden");
+        renderUnlockedDigest(payload);
+      }
+
+      function lockDigest() {
+        state.data = null;
+        document.getElementById("digest-alerts-list").innerHTML = "";
+        document.getElementById("digest-equities-tbody").innerHTML = "";
+        document.getElementById("digest-domains-tbody").innerHTML = "";
+        document.getElementById("digest-commits-list").innerHTML = "";
+        document.getElementById("kpi-domains").textContent = "—";
+        document.getElementById("kpi-sitemap").textContent = "—";
+        document.getElementById("kpi-sitemap-sub").textContent = "—";
+        document.getElementById("kpi-equity-flags").textContent = "—";
+        document.getElementById("kpi-equity-sub").textContent = "—";
+        document.getElementById("kpi-cadence-sub").textContent = "—";
+        document.getElementById("digest-equities-date").textContent = "—";
+        document.getElementById("pulse-commits").textContent = "—";
+        document.getElementById("pulse-commits-30d").textContent = "—";
+        document.getElementById("pulse-cache-hit").textContent = "—";
+        document.getElementById("pulse-tokens").textContent = "—";
+        document.getElementById("digest-unlocked-stamp").textContent = "—";
+        document.getElementById("pw-input").value = "";
+        document.getElementById("lock-err").textContent = "";
+        document.getElementById("digest-unlocked-panel").classList.add("hidden");
+        document.getElementById("digest-locked-card").classList.remove("hidden");
+      }
+
+      const pwInput = document.getElementById("pw-input");
+      const pwToggle = document.getElementById("pw-toggle");
+      const lockErr = document.getElementById("lock-err");
+      const unlockBtn = document.getElementById("unlock-btn");
+      const lockCard = document.getElementById("digest-locked-card");
+
+      pwToggle.addEventListener("click", function () {
+        const show = pwInput.type === "password";
+        pwInput.type = show ? "text" : "password";
+        pwToggle.textContent = show ? "Hide" : "Show";
+      });
+
+      document.getElementById("unlock-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const pw = pwInput.value;
+        lockErr.textContent = "";
+        unlockBtn.disabled = true;
+        unlockBtn.textContent = "Decrypting...";
+        setTimeout(async function () {
+          try {
+            const payload = await decryptProtectedDigest(state.envelope, pw);
+            if (payload && Array.isArray(payload.domainChecks)) {
+              mountDigest(payload);
+            } else {
+              lockErr.textContent = "Incorrect passcode. Please try again.";
+              lockCard.classList.remove("shake");
+              void lockCard.offsetWidth;
+              lockCard.classList.add("shake");
+              pwInput.select();
+            }
+          } catch (_) {
+            lockErr.textContent = "Unable to decrypt protected digest.";
+          } finally {
+            unlockBtn.disabled = false;
+            unlockBtn.textContent = "Unlock Live Daily Digest";
+          }
+        }, 25);
+      });
+
+      document.getElementById("lock-digest-btn").addEventListener("click", lockDigest);
+
+      if (state.envelope && state.envelope.publicMeta) {
+        applyPublicMeta(state.envelope.publicMeta);
+      }
+
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        fetch("../data/protected_digest.json", { cache: "no-store" })
           .then((r) => (r.ok ? r.json() : null))
-          .then((d) => { if (d) applyDigest(d); })
+          .then((env) => {
+            if (env && env.ct) {
+              state.envelope = env;
+              if (env.publicMeta) applyPublicMeta(env.publicMeta);
+            }
+          })
           .catch(() => {});
       }
     })();

@@ -378,50 +378,40 @@
                 </div>
             </div>
 
-            <!-- Block 1.5: Chief of Staff — Live Daily Digest -->
-            <div id="cos-daily-digest" class="glass-card p-6 mb-6 border-l-4 border-l-emerald-600">
-                <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+            <!-- Block 1.5: Chief of Staff — Live Daily Digest (Protected) -->
+            <div id="cos-daily-digest" class="glass-card p-6 mb-6 border-l-4 border-l-blue-600">
+                <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
                     <div>
                         <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">Tier 0 &amp; Tier 1 &bull; Automated Daily Briefing</span>
                         <h3 class="text-lg font-serif font-semibold text-slate-900 mt-0.5">Chief of Staff &mdash; Live Daily Digest</h3>
                     </div>
-                    <span id="home-digest-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap tnum">
-                        <span class="relative flex h-2 w-2">
-                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
-                        </span>
-                        <span id="home-digest-badge-text">Updated Daily &bull; Nov 29, 2026</span>
+                    <span id="home-digest-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 whitespace-nowrap tnum">
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0110 0v4"></path></svg>
+                        <span id="home-digest-badge-text">Updated Daily &bull; Passcode Protected</span>
                     </span>
                 </div>
 
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4 tnum">
-                    <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3">
-                        <p id="home-digest-domains" class="text-sm font-bold text-slate-900">5/5 Live HTTP 200</p>
-                        <p id="home-digest-domains-sub" class="text-[11px] text-slate-500 mt-0.5">OpenPHR, Investing, VC, Civic, AI Ops</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+                    <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5">
+                        <p class="text-xs font-semibold text-slate-900">Live Domain &amp; Sitemap Sweep</p>
+                        <p class="text-[11px] text-slate-500 mt-1">Daily HTTPS probes, Search Console indexation monitoring, and live latency telemetry.</p>
                     </div>
-                    <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3">
-                        <p id="home-digest-openphr" class="text-sm font-bold text-slate-900">106 Sitemap URLs</p>
-                        <p id="home-digest-openphr-sub" class="text-[11px] text-slate-500 mt-0.5">Latest lastmod 2026-11-26 &bull; GA4 active</p>
+                    <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5">
+                        <p class="text-xs font-semibold text-slate-900">5-Stock Underwriting &amp; Sat Audit</p>
+                        <p class="text-[11px] text-slate-500 mt-1">Tracks daily closing drift against model stances alongside weekly automated underwriting checks.</p>
                     </div>
-                    <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3">
-                        <p id="home-digest-equities" class="text-sm font-bold text-amber-900">1 Under Review (GRAB)</p>
-                        <p id="home-digest-equities-sub" class="text-[11px] text-amber-800 mt-0.5">$2.88 close &bull; HOLD / UNDER REVIEW</p>
-                    </div>
-                    <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3">
-                        <p id="home-digest-rhythm" class="text-sm font-bold text-slate-900">6 Live Agents &bull; $0 Preflight</p>
-                        <p id="home-digest-rhythm-sub" class="text-[11px] text-slate-500 mt-0.5">Daily 05:15 PT &bull; Stocks Weekly Sat</p>
+                    <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5">
+                        <p class="text-xs font-semibold text-slate-900">Tier 0/1 Priority Triage Alerts</p>
+                        <p class="text-[11px] text-slate-500 mt-1">Encrypted at rest (X25519 + ChaCha20-HMAC) and unlocked client-side with the AI Ops passcode.</p>
                     </div>
                 </div>
 
-                <ul id="home-digest-alerts" class="space-y-1.5 text-xs text-slate-600 mb-4">
-                    <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0"></span><span><strong class="text-slate-800">GRAB Governed at HOLD / UNDER REVIEW (USD$3.80 PT):</strong> Close $2.88 reflects $2.85 stop-loss &amp; $1.49B Atome BNPL overhang; weekly Sat sync active.</span></li>
-                    <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5 shrink-0"></span><span><strong class="text-slate-800">ADSK Q3 FY27 Actuals Synced:</strong> $2.16B rev (+17% YoY) &amp; $3.20 EPS beat verified; BUY / OVERWEIGHT ($285.00 PT).</span></li>
-                    <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5 shrink-0"></span><span><strong class="text-slate-800">OpenPHR Indexation:</strong> 106 live sitemap URLs (lastmod 2026-11-26), GA4 active; tracking 135 &rarr; 148 indexed toward 20 engaged sessions/wk.</span></li>
-                </ul>
-
                 <div class="flex flex-wrap items-center justify-between gap-3 pt-3.5 border-t border-slate-100">
-                    <span class="text-xs text-slate-500">Zero-token automated daily sweep across endpoints, sitemaps &amp; live equity drift.</span>
-                    <a href="executive-ops/digest/" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-full shadow-sm transition-all whitespace-nowrap">Open Full Daily Digest &rarr;</a>
+                    <span id="home-digest-schedule-note" class="text-xs text-slate-500 tnum">Automated daily sweep at 05:15 PT &bull; Live telemetry is encrypted behind the AI Ops passcode.</span>
+                    <a href="executive-ops/digest/" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-full shadow-sm transition-all whitespace-nowrap">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0110 0v4"></path></svg>
+                        Unlock Live Daily Digest &rarr;
+                    </a>
                 </div>
             </div>
 
@@ -985,7 +975,7 @@
 
     <script src="executive-ops/data/public_overview.js"></script>
     <script src="executive-ops/data/muse_layer.js"></script>
-    <script src="executive-ops/data/daily_digest.js"></script>
+    <script src="executive-ops/data/protected_digest.js"></script>
     <script>
         // Set current year
         document.getElementById('currentYear').textContent = new Date().getFullYear();
@@ -1200,57 +1190,16 @@
             }
         }
 
-        function renderHomeDailyDigest(digest) {
-            if (!digest || typeof digest !== 'object') return;
-            const k = digest.summaryKpis || {};
-            const alerts = Array.isArray(digest.actionAlerts) ? digest.actionAlerts : [];
-            const grab = Array.isArray(digest.equityWatch) ? digest.equityWatch.find((e) => e.ticker === 'GRAB') : null;
-
-            const setText = (id, text) => {
-                const el = document.getElementById(id);
-                if (el && text !== undefined && text !== null) el.textContent = text;
-            };
-
-            if (digest.digestDatePt) {
-                setText('home-digest-badge-text', 'Updated Daily \u2022 ' + digest.digestDatePt);
+        function renderHomeDailyDigest(envelope) {
+            if (!envelope || typeof envelope !== 'object') return;
+            const meta = envelope.publicMeta || {};
+            const el = document.getElementById('home-digest-badge-text');
+            if (el && meta.digestDatePt) {
+                el.textContent = 'Updated Daily \u2022 ' + meta.digestDatePt + ' \u2022 Protected';
             }
-            if (k.domainsOk != null && k.domainsTotal != null) {
-                setText('home-digest-domains', k.domainsOk + '/' + k.domainsTotal + ' Live HTTP 200');
-            }
-            if (k.openphrSitemapUrls != null) {
-                setText('home-digest-openphr', k.openphrSitemapUrls + ' Sitemap URLs');
-            }
-            if (k.openphrLatestLastmod != null) {
-                setText('home-digest-openphr-sub', 'Latest lastmod ' + k.openphrLatestLastmod + ' \u2022 GA4 ' + (k.openphrGa4Active ? 'active' : 'check'));
-            }
-            if (k.thesisReviewCount != null) {
-                const underRev = Number(k.underReviewCount || 0);
-                if (Number(k.thesisReviewCount) > 0) {
-                    setText('home-digest-equities', k.thesisReviewCount + ' Thesis Review' + (grab ? ' (' + grab.ticker + ')' : ''));
-                } else if (underRev > 0) {
-                    setText('home-digest-equities', underRev + ' Under Review' + (grab ? ' (' + grab.ticker + ')' : ''));
-                } else {
-                    setText('home-digest-equities', (k.equitiesTracked || 5) + '/' + (k.equitiesTracked || 5) + ' Equities Aligned');
-                }
-            }
-            if (grab) {
-                if (grab.digestSignal === 'UNDER REVIEW') {
-                    setText('home-digest-equities-sub', grab.latestCloseStr + ' close \u2022 ' + grab.stance);
-                } else {
-                    const dSign = Number(grab.driftFromSnapshotPct) >= 0 ? '+' : '';
-                    setText('home-digest-equities-sub', grab.latestCloseStr + ' close \u2022 ' + dSign + Number(grab.driftFromSnapshotPct).toFixed(1) + '% vs snapshot');
-                }
-            }
-            if (k.liveAgentsCount != null) {
-                setText('home-digest-rhythm', k.liveAgentsCount + ' Live Agents \u2022 $0 Preflight');
-            }
-
-            const alertsUl = document.getElementById('home-digest-alerts');
-            if (alertsUl && alerts.length > 0) {
-                alertsUl.innerHTML = alerts.slice(0, 3).map((a) => {
-                    const dotCls = a.severity === 'HIGH' ? 'bg-rose-500' : (a.severity === 'MEDIUM' ? 'bg-amber-500' : 'bg-blue-500');
-                    return '<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full ' + dotCls + ' mt-1.5 shrink-0"></span><span><strong class="text-slate-800">' + escapeHtml(a.title) + ':</strong> ' + escapeHtml(a.detail) + '</span></li>';
-                }).join('');
+            const noteEl = document.getElementById('home-digest-schedule-note');
+            if (noteEl && meta.scheduleNote) {
+                noteEl.textContent = meta.scheduleNote + ' \u2022 Enter the AI Ops passcode to inspect live KPIs and equity drift.';
             }
         }
 
@@ -1260,8 +1209,8 @@
         if (window.MUSE_AGENT_DATA) {
             renderHomeLiveAgents(window.MUSE_AGENT_DATA);
         }
-        if (window.COS_DAILY_DIGEST) {
-            renderHomeDailyDigest(window.COS_DAILY_DIGEST);
+        if (window.COS_PROTECTED_DIGEST) {
+            renderHomeDailyDigest(window.COS_PROTECTED_DIGEST);
         }
 
         if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
@@ -1279,7 +1228,7 @@
                 })
                 .catch(() => {});
 
-            fetch('./executive-ops/data/daily_digest.json', { cache: 'no-store' })
+            fetch('./executive-ops/data/protected_digest.json', { cache: 'no-store' })
                 .then((res) => (res.ok ? res.json() : null))
                 .then((data) => {
                     if (data) renderHomeDailyDigest(data);

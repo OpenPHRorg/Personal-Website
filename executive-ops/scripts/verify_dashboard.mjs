@@ -90,6 +90,79 @@ function chacha20Xor(key, nonce, data) {
   return out;
 }
 
+const X25519_P = (1n << 255n) - 19n;
+const X25519_A24 = 121665n;
+
+function modP(a) {
+  const r = a % X25519_P;
+  return r < 0n ? r + X25519_P : r;
+}
+
+function modPowP(base, exp) {
+  let res = 1n;
+  let b = modP(base);
+  let e = exp;
+  while (e > 0n) {
+    if (e & 1n) res = (res * b) % X25519_P;
+    b = (b * b) % X25519_P;
+    e >>= 1n;
+  }
+  return res;
+}
+
+function bytesToLeBigInt(b) {
+  let x = 0n;
+  for (let i = b.length - 1; i >= 0; i--) x = (x << 8n) | BigInt(b[i]);
+  return x;
+}
+
+function leBigIntToBytes32(x) {
+  const out = new Uint8Array(32);
+  let v = x;
+  for (let i = 0; i < 32; i++) {
+    out[i] = Number(v & 0xffn);
+    v >>= 8n;
+  }
+  return out;
+}
+
+function x25519Node(kBytes, uBytes) {
+  const kb = new Uint8Array(kBytes);
+  kb[0] &= 248;
+  kb[31] &= 127;
+  kb[31] |= 64;
+  const k = bytesToLeBigInt(kb);
+  const u = bytesToLeBigInt(uBytes) & ((1n << 255n) - 1n);
+  let x1 = u, x2 = 1n, z2 = 0n, x3 = u, z3 = 1n, swap = 0n;
+  for (let t = 254n; t >= 0n; t--) {
+    const kt = (k >> t) & 1n;
+    swap ^= kt;
+    if (swap) {
+      [x2, x3] = [x3, x2];
+      [z2, z3] = [z3, z2];
+    }
+    swap = kt;
+    const A = modP(x2 + z2);
+    const AA = modP(A * A);
+    const B = modP(x2 - z2);
+    const BB = modP(B * B);
+    const E = modP(AA - BB);
+    const C = modP(x3 + z3);
+    const D = modP(x3 - z3);
+    const DA = modP(D * A);
+    const CB = modP(C * B);
+    x3 = modP((DA + CB) * (DA + CB));
+    z3 = modP(x1 * modP((DA - CB) * (DA - CB)));
+    x2 = modP(AA * BB);
+    z2 = modP(E * modP(AA + X25519_A24 * E));
+  }
+  if (swap) {
+    [x2, x3] = [x3, x2];
+    [z2, z3] = [z3, z2];
+  }
+  return Buffer.from(leBigIntToBytes32(modP(x2 * modPowP(z2, X25519_P - 2n))));
+}
+
 function decryptVaultNode(envelope, password) {
   const salt = Buffer.from(envelope.salt, "base64");
   const nonce = Buffer.from(envelope.nonce, "base64");
@@ -107,8 +180,32 @@ function decryptVaultNode(envelope, password) {
   return JSON.parse(Buffer.from(pt).toString("utf8"));
 }
 
+function decryptProtectedDigestNode(envelope, password) {
+  if (!envelope || !envelope.keyWrap || !envelope.ct) return null;
+  const unwrapped = decryptVaultNode(envelope.keyWrap, password);
+  if (!unwrapped || !unwrapped.sk) return null;
+  const sk = Buffer.from(unwrapped.sk, "base64");
+  const pk = Buffer.from(envelope.publicKey, "base64");
+  const epk = Buffer.from(envelope.ephemeralPublicKey, "base64");
+  const nonce = Buffer.from(envelope.nonce, "base64");
+  const mac = Buffer.from(envelope.mac, "base64");
+  const ct = Buffer.from(envelope.ct, "base64");
+  const shared = x25519Node(new Uint8Array(sk), new Uint8Array(epk));
+  if (shared.every((b) => b === 0)) return null;
+
+  const prk = crypto.createHmac("sha256", Buffer.concat([epk, pk])).update(shared).digest();
+  const encKey = crypto.createHmac("sha256", prk).update(Buffer.from("cos-digest-enc-v1\x01", "utf8")).digest();
+  const macKey = crypto.createHmac("sha256", prk).update(Buffer.from("cos-digest-mac-v1\x02", "utf8")).digest();
+  const expectedMac = crypto.createHmac("sha256", macKey).update(Buffer.concat([epk, nonce, ct])).digest();
+  if (mac.length !== expectedMac.length || !crypto.timingSafeEqual(mac, expectedMac)) {
+    return null;
+  }
+  const pt = chacha20Xor(new Uint8Array(encKey), new Uint8Array(nonce), new Uint8Array(ct));
+  return JSON.parse(Buffer.from(pt).toString("utf8"));
+}
+
 // 1. Legacy plaintext files must be gone
-for (const legacyName of ["dashboard_data.json", "dashboard_data.js"]) {
+for (const legacyName of ["dashboard_data.json", "dashboard_data.js", "daily_digest.json", "daily_digest.js"]) {
   const legacyPath = path.join(EXEC_OPS_DIR, "data", legacyName);
   assert.ok(!fs.existsSync(legacyPath), `Legacy plaintext file must not exist: ${legacyPath}`);
 }
@@ -119,9 +216,11 @@ const vaultJsonPath = path.join(EXEC_OPS_DIR, "data", "protected_vault.json");
 const vaultJsPath = path.join(EXEC_OPS_DIR, "data", "protected_vault.js");
 const museJsonPath = path.join(EXEC_OPS_DIR, "data", "muse_layer.json");
 const museJsPath = path.join(EXEC_OPS_DIR, "data", "muse_layer.js");
-const digestJsonPath = path.join(EXEC_OPS_DIR, "data", "daily_digest.json");
-const digestJsPath = path.join(EXEC_OPS_DIR, "data", "daily_digest.js");
+const digestKeyWrapPath = path.join(EXEC_OPS_DIR, "data", "digest_key_wrap.json");
+const digestJsonPath = path.join(EXEC_OPS_DIR, "data", "protected_digest.json");
+const digestJsPath = path.join(EXEC_OPS_DIR, "data", "protected_digest.js");
 const digestHtmlPath = path.join(EXEC_OPS_DIR, "digest", "index.html");
+const buildDigestPyPath = path.join(EXEC_OPS_DIR, "scripts", "build_daily_digest.py");
 const digestCronPath = path.join(SITE_ROOT, ".github", "workflows", "daily_cos_digest.yml");
 const dashHtmlPath = path.join(EXEC_OPS_DIR, "index.html");
 const deckHtmlPath = path.join(EXEC_OPS_DIR, "deck", "index.html");
@@ -136,9 +235,11 @@ for (const p of [
   vaultJsPath,
   museJsonPath,
   museJsPath,
+  digestKeyWrapPath,
   digestJsonPath,
   digestJsPath,
   digestHtmlPath,
+  buildDigestPyPath,
   digestCronPath,
   dashHtmlPath,
   deckHtmlPath,
@@ -239,21 +340,32 @@ const pptxBuf = fs.readFileSync(pptxExportPath);
 assert.ok(pptxBuf.subarray(0, 2).toString("ascii") === "PK", "PPTX export must start with PK");
 assert.ok(pptxBuf.length > 15000, `PPTX export size must be > 15000 bytes, got ${pptxBuf.length}`);
 
-// 3c. Validate Chief of Staff Live Daily Digest data, workflow, & page
+// 3c. Validate Chief of Staff Encrypted Daily Digest envelope, keyWrap, & workflow
+const digestKeyWrapRaw = fs.readFileSync(digestKeyWrapPath, "utf8");
+const digestKeyWrap = JSON.parse(digestKeyWrapRaw);
+assert.equal(digestKeyWrap.v, 1, "digest_key_wrap.json v must === 1");
+assert.equal(Buffer.from(digestKeyWrap.publicKey, "base64").length, 32, "digest_key_wrap.json publicKey must be 32 bytes");
+assert.ok(Number(digestKeyWrap.wrappedSecretKey?.iter) >= 200000, "digest_key_wrap iter must be >= 200000");
+
 const digestJsonRaw = fs.readFileSync(digestJsonPath, "utf8");
 const digestJsRaw = fs.readFileSync(digestJsPath, "utf8");
-const digestData = JSON.parse(digestJsonRaw);
-const digestPrefix = "window.COS_DAILY_DIGEST = ";
-assert.ok(digestJsRaw.startsWith(digestPrefix), "daily_digest.js missing window.COS_DAILY_DIGEST prefix");
-assert.deepEqual(JSON.parse(digestJsRaw.slice(digestPrefix.length).replace(/;\s*$/, "")), digestData);
-assert.ok(typeof digestData.digestDatePt === "string" && digestData.digestDatePt.length > 0, "daily_digest.json missing digestDatePt");
-assert.ok(Array.isArray(digestData.domainChecks) && digestData.domainChecks.length === 5, "daily_digest.json domainChecks.length must === 5");
-assert.ok(Array.isArray(digestData.equityWatch) && digestData.equityWatch.length === 5, "daily_digest.json equityWatch.length must === 5");
-assert.ok(
-  digestData.equityWatch.every((e) => ["ALIGNED", "WATCH DRIFT", "UNDER REVIEW", "THESIS REVIEW REQUIRED"].includes(e.digestSignal)),
-  "daily_digest.json contains invalid equityWatch digestSignal"
-);
-assert.ok(Array.isArray(digestData.actionAlerts) && digestData.actionAlerts.length >= 1, "daily_digest.json actionAlerts.length must be >= 1");
+const digestEnv = JSON.parse(digestJsonRaw);
+const digestPrefix = "window.COS_PROTECTED_DIGEST = ";
+assert.ok(digestJsRaw.startsWith(digestPrefix), "protected_digest.js missing window.COS_PROTECTED_DIGEST prefix");
+assert.deepEqual(JSON.parse(digestJsRaw.slice(digestPrefix.length).replace(/;\s*$/, "")), digestEnv);
+assert.equal(digestEnv.v, 1, "protected_digest.json v must === 1");
+assert.equal(digestEnv.alg, "X25519-CHACHA20-HMAC-SHA256");
+assert.ok(typeof digestEnv.publicMeta?.digestDatePt === "string" && digestEnv.publicMeta.digestDatePt.length > 0, "protected_digest.json missing publicMeta.digestDatePt");
+assert.equal(Buffer.from(digestEnv.publicKey, "base64").length, 32, "protected_digest.json publicKey must be 32 bytes");
+assert.equal(Buffer.from(digestEnv.ephemeralPublicKey, "base64").length, 32, "protected_digest.json ephemeralPublicKey must be 32 bytes");
+assert.equal(Buffer.from(digestEnv.nonce, "base64").length, 12, "protected_digest.json nonce must be 12 bytes");
+assert.equal(Buffer.from(digestEnv.mac, "base64").length, 32, "protected_digest.json mac must be 32 bytes");
+assert.ok(Buffer.from(digestEnv.ct, "base64").length > 200, "protected_digest.json ct must be > 200 bytes");
+assert.ok(Number(digestEnv.keyWrap?.iter) >= 200000, "protected_digest.json keyWrap.iter must be >= 200000");
+assert.ok(!/Grab Holdings|PayPal Holdings|Appen Limited|HOLD \/ UNDER REVIEW/i.test(digestJsonRaw), "Plaintext equity findings leaked in protected_digest.json");
+
+const buildDigestPyRaw = fs.readFileSync(buildDigestPyPath, "utf8");
+const digestCronRaw = fs.readFileSync(digestCronPath, "utf8");
 
 // 4. Validate root index.html integration cleanly preserves existing sections
 const rootHtml = fs.readFileSync(rootHtmlPath, "utf8");
@@ -318,9 +430,29 @@ for (const reqId of [
 ]) {
   assert.ok(dashHtml.includes(reqId), `executive-ops/index.html missing required element ${reqId}`);
 }
-for (const reqDigestId of ['id="digest-alerts"', 'id="digest-domains"', 'id="digest-equities"', 'id="digest-pulse"']) {
-  assert.ok(digestHtml.includes(reqDigestId), `executive-ops/digest/index.html missing required element ${reqDigestId}`);
+for (const reqDigestToken of [
+  'name="robots" content="noindex, nofollow"',
+  'id="digest-locked-card"',
+  'id="digest-unlocked-panel"',
+  'id="digest-alerts"',
+  'id="digest-domains"',
+  'id="digest-equities"',
+  'id="digest-pulse"',
+]) {
+  assert.ok(digestHtml.includes(reqDigestToken), `executive-ops/digest/index.html missing required element ${reqDigestToken}`);
 }
+assert.ok(
+  !/Grab Holdings|PayPal Holdings|Appen Limited|daily_digest\.json|daily_digest\.js|HOLD \/ UNDER REVIEW/i.test(digestHtml),
+  "executive-ops/digest/index.html must not contain plaintext digest findings or legacy daily_digest.* references"
+);
+assert.ok(
+  !/daily_digest\.json|daily_digest\.js/i.test(rootHtml) && !/daily_digest\.json|daily_digest\.js/i.test(dashHtml),
+  "root index.html and executive-ops/index.html must reference protected_digest.*, not daily_digest.*"
+);
+assert.ok(
+  !/Grab Holdings|PayPal Holdings|Appen Limited|HOLD \/ UNDER REVIEW/i.test(rootHtml),
+  "root index.html must not expose plaintext equity digest findings"
+);
 
 function validateHtmlDomAndScripts(htmlText, label, minScripts) {
   const htmlIds = new Set([...htmlText.matchAll(/id=["']([^"']+)["']/g)].map((m) => m[1]));
@@ -398,8 +530,9 @@ const allFiles = [
   { name: "executive-ops/data/public_overview.js", text: pubJsRaw, publicOnly: true },
   { name: "executive-ops/data/muse_layer.json", text: museJsonRaw, publicOnly: true },
   { name: "executive-ops/data/muse_layer.js", text: museJsRaw, publicOnly: true },
-  { name: "executive-ops/data/daily_digest.json", text: digestJsonRaw, publicOnly: true },
-  { name: "executive-ops/data/daily_digest.js", text: digestJsRaw, publicOnly: true },
+  { name: "executive-ops/data/digest_key_wrap.json", text: digestKeyWrapRaw, publicOnly: false },
+  { name: "executive-ops/data/protected_digest.json", text: digestJsonRaw, publicOnly: false },
+  { name: "executive-ops/data/protected_digest.js", text: digestJsRaw, publicOnly: false },
   { name: "executive-ops/digest/index.html", text: digestHtml, publicOnly: true },
   { name: "executive-ops/deck/index.html", text: deckHtml, publicOnly: true },
   ...agentPages.map((ap) => ({
@@ -426,8 +559,9 @@ for (const f of allFiles) {
 // 7. Optional full Node decryption verification when EXEC_OPS_DASHBOARD_PASSWORD is supplied
 const pw = process.env.EXEC_OPS_DASHBOARD_PASSWORD;
 let decryptedSummary = "skipped (no env pw)";
+let digestSummary = "skipped (no env pw)";
 if (pw) {
-  assert.equal(decryptVaultNode(vaultEnv, "wrong-password-123"), null, "Wrong password must fail HMAC verification");
+  assert.equal(decryptVaultNode(vaultEnv, "wrong-password-123"), null, "Wrong password must fail vault HMAC verification");
   const dec = decryptVaultNode(vaultEnv, pw);
   assert.ok(dec && Array.isArray(dec.areas), "Correct password must decrypt vault JSON cleanly");
 
@@ -444,13 +578,35 @@ if (pw) {
   for (const re of FORBIDDEN_ALL) {
     assert.ok(!re.test(decTxt), `PRIVACY/NDA LEAK (${re}) inside decrypted vault JSON`);
   }
+
+  assert.equal(decryptProtectedDigestNode(digestEnv, "wrong-password-123"), null, "Wrong password must fail digest HMAC verification");
+  const decDigest = decryptProtectedDigestNode(digestEnv, pw);
+  assert.ok(decDigest && Array.isArray(decDigest.domainChecks), "Correct password must decrypt protected_digest.json cleanly");
+  assert.equal(decDigest.domainChecks.length, 5, "Decrypted digest domainChecks.length must === 5");
+  assert.equal(decDigest.equityWatch.length, 5, "Decrypted digest equityWatch.length must === 5");
+  assert.ok(Array.isArray(decDigest.actionAlerts) && decDigest.actionAlerts.length >= 1, "Decrypted digest actionAlerts.length must be >= 1");
+  assert.ok(
+    decDigest.equityWatch.every((e) => ["ALIGNED", "WATCH DRIFT", "UNDER REVIEW", "THESIS REVIEW REQUIRED"].includes(e.digestSignal)),
+    "Decrypted digest contains invalid equityWatch digestSignal"
+  );
+  const decDigestTxt = JSON.stringify(decDigest);
+  for (const re of FORBIDDEN_ALL) {
+    assert.ok(!re.test(decDigestTxt), `PRIVACY/NDA LEAK (${re}) inside decrypted digest JSON`);
+  }
+
   // Confirm plaintext passcode is NEVER stored in any repository file
-  for (const f of [...allFiles, { name: "verify_dashboard.mjs", text: fs.readFileSync(path.join(__dirname, "verify_dashboard.mjs"), "utf8") }]) {
+  for (const f of [
+    ...allFiles,
+    { name: "verify_dashboard.mjs", text: fs.readFileSync(path.join(__dirname, "verify_dashboard.mjs"), "utf8") },
+    { name: "build_daily_digest.py", text: buildDigestPyRaw },
+    { name: "daily_cos_digest.yml", text: digestCronRaw },
+  ]) {
     assert.ok(!f.text.includes(pw), `SECURITY FAILURE: plaintext password found in ${f.name}`);
   }
   decryptedSummary = `decrypted (${dec.summary.publicAreasCount} areas x P0-P5, ${dec.summary.totalTasks} tasks, ${dec.summary.doneTasks} done)`;
+  digestSummary = `decrypted (${decDigest.domainChecks.length} domains, ${decDigest.equityWatch.length} equities, 0 leaks)`;
 }
 
 console.log(
-  `VERIFIED: executive-ops two-tier showcase (6 public workstreams, ${inlineScriptsChecked} inline scripts, ${referencedIds.length} DOM refs, vault=${decryptedSummary}, 0 leaks)`
+  `VERIFIED: executive-ops two-tier showcase (6 public workstreams, ${inlineScriptsChecked} inline scripts, ${referencedIds.length} DOM refs, vault=${decryptedSummary}, digest=${digestSummary}, 0 leaks)`
 );

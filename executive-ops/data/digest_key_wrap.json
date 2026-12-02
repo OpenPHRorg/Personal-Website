@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "alg": "X25519-PBKDF2-CHACHA20-HMAC-SHA256",
+  "createdUtc": "2026-12-02T15:29:57Z",
+  "publicKey": "KdjovHjwe4ZDSynGA6m7F5giBhZVkZjVxwo1dqJsSQk=",
+  "wrappedSecretKey": {
+    "v": 1,
+    "iter": 210000,
+    "salt": "1mFWH+/eWcOOboUjz8O/Hw==",
+    "nonce": "/YfTYRXYob4MJ57V",
+    "mac": "Rt2264+NNsgxRhTyhz5AZtsELt0VVyhJsnX2FbWU8B8=",
+    "ct": "lr80nXwuw/mDX6TelDWO+52DW/wYEs8Vto0lCvHPZDQ3OP1OfwJjMiAVLa4WB1HCrY+EVDE="
+  }
+}
