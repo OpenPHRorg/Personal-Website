@@ -1,39 +1,39 @@
 {
-  "exportedAt": "2026-12-06T03:02:43+00:00",
+  "exportedAt": "2026-12-06T05:15:00+00:00",
   "kpis": {
     "activeWorkstreams": 6,
-    "verifiedCycles": 12,
-    "costEfficientSharePct": 94.8,
-    "frontierSharePct": 5.2,
+    "verifiedCycles": 16,
+    "costEfficientSharePct": 96.2,
+    "frontierSharePct": 3.8,
     "priorityTiers": 6,
     "independentVerificationPct": 100
   },
   "engineeringTotals": {
-    "totalCommits": 1841,
-    "commits30d": 181,
+    "totalCommits": 1847,
+    "commits30d": 186,
     "totalMergedPrs": 33,
-    "totalVerifiedSprints": 24,
+    "totalVerifiedSprints": 28,
     "totalQaGates": 13,
-    "roadmapDone": 24,
+    "roadmapDone": 28,
     "roadmapTotal": 47
   },
   "tokenTelemetry": {
-    "totalTokens": 686603689,
-    "inputTokens": 64814705,
-    "cacheReadTokens": 616839015,
-    "outputTokens": 4949969,
-    "cacheHitPct": 90.5,
+    "totalTokens": 715512408,
+    "inputTokens": 67877953,
+    "cacheReadTokens": 642335533,
+    "outputTokens": 5298922,
+    "cacheHitPct": 90.4,
     "cachedShareOfTotalPct": 89.8,
-    "freshInputShareOfTotalPct": 9.4,
+    "freshInputShareOfTotalPct": 9.5,
     "outputShareOfTotalPct": 0.7,
-    "publicSessions": 68,
-    "reasoningTurns": 4045,
+    "publicSessions": 88,
+    "reasoningTurns": 4459,
     "unitEconomics": {
       "preflightTokens": 0,
       "avgChiefOfStaffTokens": 32742,
-      "avgLeadTokens": 179660,
-      "avgBuilderTokens": 237795,
-      "avgVerifierTokens": 74970
+      "avgLeadTokens": 367026,
+      "avgBuilderTokens": 385551,
+      "avgVerifierTokens": 79994
     }
   },
   "workstreams": [
@@ -45,19 +45,19 @@
       "status": "Active",
       "summary": "Open-source clinical navigation, hospital price transparency, and patient-centered care guides.",
       "analytics": {
-        "commitsTotal": 564,
-        "commits30d": 26,
+        "commitsTotal": 568,
+        "commits30d": 29,
         "mergedPrs": 26,
-        "verifiedSprints": 7,
+        "verifiedSprints": 11,
         "qaGates": 5,
         "qaSummary": "Clinical, Pivot & SEO Gates",
-        "roadmapDone": 7,
+        "roadmapDone": 11,
         "roadmapTotal": 11,
-        "tokensTotal": 516865979,
-        "cacheHitPct": 91.3,
-        "sessions": 46,
-        "turns": 3189,
-        "tokenNote": "46 public sessions"
+        "tokensTotal": 532801836,
+        "cacheHitPct": 91.2,
+        "sessions": 66,
+        "turns": 3537,
+        "tokenNote": "66 public sessions"
       }
     },
     {
@@ -114,8 +114,8 @@
       "status": "Active",
       "summary": "ZIP-level Bay Area municipal property tax and business activity audits powered by public Census datasets.",
       "analytics": {
-        "commitsTotal": 10,
-        "commits30d": 2,
+        "commitsTotal": 11,
+        "commits30d": 3,
         "mergedPrs": 0,
         "verifiedSprints": 3,
         "qaGates": 1,
@@ -160,18 +160,18 @@
       "status": "Active",
       "summary": "Central portfolio hub and governance showcase documenting repeatable, cost-disciplined AI operations.",
       "analytics": {
-        "commitsTotal": 88,
-        "commits30d": 18,
+        "commitsTotal": 89,
+        "commits30d": 19,
         "mergedPrs": 0,
         "verifiedSprints": 8,
         "qaGates": 3,
         "qaSummary": "Crypto, Redaction & Leak Gates",
         "roadmapDone": 8,
         "roadmapTotal": 11,
-        "tokensTotal": 151946225,
-        "cacheHitPct": 87.4,
+        "tokensTotal": 164919087,
+        "cacheHitPct": 87.5,
         "sessions": 13,
-        "turns": 657,
+        "turns": 723,
         "tokenNote": "Includes cross-portfolio AI Ops hub"
       }
     }
