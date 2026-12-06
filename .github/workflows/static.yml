@@ -27,6 +27,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Verify Bay Area Property Tax Tracker
+        run: node bay-area-property-tax/scripts/verify_tracker.mjs
+      - name: Verify Executive Ops Dashboard
+        run: node executive-ops/scripts/verify_dashboard.mjs
       - name: Setup Pages
         uses: actions/configure-pages@v6
       - name: Upload artifact
