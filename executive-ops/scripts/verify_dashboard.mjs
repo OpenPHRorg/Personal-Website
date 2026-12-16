@@ -367,44 +367,45 @@ assert.ok(!/Grab Holdings|PayPal Holdings|Appen Limited|HOLD \/ UNDER REVIEW/i.t
 const buildDigestPyRaw = fs.readFileSync(buildDigestPyPath, "utf8");
 const digestCronRaw = fs.readFileSync(digestCronPath, "utf8");
 
-// 4. Validate root index.html integration cleanly preserves existing sections
+// 4. Validate root index.html Builder-Advisor integration cleanly preserves existing sections
 const rootHtml = fs.readFileSync(rootHtmlPath, "utf8");
 const navMatches = rootHtml.match(/href="executive-ops\/"/g) || [];
 assert.ok(navMatches.length >= 2, `Expected >= 2 AI Ops links in root index.html, found ${navMatches.length}`);
 for (const anchor of ['href="#experimental-work"', 'href="#expertise"', 'href="#portfolio"']) {
   assert.ok(rootHtml.includes(anchor), `Root index.html missing expected section link: ${anchor}`);
 }
-for (const removedId of ['id="products"', 'id="ai-agents"']) {
-  assert.ok(!rootHtml.includes(removedId), `Root index.html still contains removed section ${removedId}`);
+for (const removedId of ['id="products"', 'id="ai-agents"', 'id="cos-daily-digest"', 'id="home-workstreams-tbody"']) {
+  assert.ok(!rootHtml.includes(removedId), `Root index.html must not contain moved/removed section ${removedId}`);
 }
 assert.ok(rootHtml.includes('id="experimental-work"'), "Root index.html missing #experimental-work section");
-assert.ok(rootHtml.includes('id="cos-daily-digest"'), "Root index.html missing #cos-daily-digest section");
-assert.ok(rootHtml.includes("executive-ops/digest/"), "Root index.html missing link to executive-ops/digest/");
+assert.ok(rootHtml.includes('id="inspect-live-agent-work"'), "Root index.html missing #inspect-live-agent-work strip");
+assert.ok(rootHtml.includes('id="reference-architectures"'), "Root index.html missing #reference-architectures grid");
 assert.ok(rootHtml.includes('id="live-agents"'), "Root index.html missing #live-agents section");
-assert.ok(rootHtml.includes('id="home-live-agents-grid"'), "Root index.html missing #home-live-agents-grid");
+assert.ok(rootHtml.includes("executive-ops/digest/"), "Root index.html missing link to executive-ops/digest/");
 assert.ok(!rootHtml.includes("Vivid Vision Advisory"), "Root index.html must list LIVE agents only (must not include Vivid Vision Advisory)");
-for (const cardTitle of [
-  "OpenPHR &amp; CareHub",
-  "AI Investing",
-  "VC Intelligence",
-  "Civic Analytics",
-  "AI Operating Model",
+for (const requiredCopy of [
+  "I Build",
+  "Production AI Agents",
+  "90.7% Prompt Cache Hit",
+  "Led Mendel AI Exit",
+  "Sold Patent to Meta (MIT)",
+  "Autonomous Executive",
+  "Vertical Healthcare",
+  "Deterministic Financial",
+  "LLM Unit-Economics",
+  "Live Agent Output",
+  "https://openphr.org",
+  "https://investing.calebli.com",
+  "executive-ops/deck/",
+  "executive-ops/#agents",
 ]) {
-  assert.ok(rootHtml.includes(cardTitle), `Root index.html missing workstream card: ${cardTitle}`);
+  assert.ok(rootHtml.includes(requiredCopy), `Root index.html missing expected Builder-Advisor token: ${requiredCopy}`);
 }
 for (const ag of museData.agents) {
   assert.ok(
     rootHtml.includes(`executive-ops/agents/${ag.slug}/`),
     `Root index.html missing click-through link for live agent: ${ag.slug}`
   );
-}
-for (const museToken of [
-  "Muse Agent Layer",
-  "executive-ops/#muse-layer",
-  "executive-ops/#agents",
-  "executive-ops/deck/",
-]) {
-  assert.ok(rootHtml.includes(museToken), `Root index.html missing expected Muse token: ${museToken}`);
 }
 
 // 5. Validate HTML DOM IDs, inline JS syntax, and zero dev/task leaks on public HTML
