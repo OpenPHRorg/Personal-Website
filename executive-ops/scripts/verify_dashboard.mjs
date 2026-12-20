@@ -226,6 +226,9 @@ const dashHtmlPath = path.join(EXEC_OPS_DIR, "index.html");
 const deckHtmlPath = path.join(EXEC_OPS_DIR, "deck", "index.html");
 const pdfExportPath = path.join(EXEC_OPS_DIR, "exports", "muse-agent-layer-sep-nov-2026.pdf");
 const pptxExportPath = path.join(EXEC_OPS_DIR, "exports", "muse-agent-layer-sep-nov-2026.pptx");
+const commandHtmlPath = path.join(SITE_ROOT, "command", "index.html");
+const commandJsonPath = path.join(SITE_ROOT, "command", "data", "tactical_ops.json");
+const commandJsPath = path.join(SITE_ROOT, "command", "data", "tactical_ops.js");
 const rootHtmlPath = path.join(SITE_ROOT, "index.html");
 
 for (const p of [
@@ -245,6 +248,9 @@ for (const p of [
   deckHtmlPath,
   pdfExportPath,
   pptxExportPath,
+  commandHtmlPath,
+  commandJsonPath,
+  commandJsPath,
   rootHtmlPath,
 ]) {
   assert.ok(fs.existsSync(p), `Missing required file: ${p}`);
@@ -367,6 +373,34 @@ assert.ok(!/Grab Holdings|PayPal Holdings|Appen Limited|HOLD \/ UNDER REVIEW/i.t
 const buildDigestPyRaw = fs.readFileSync(buildDigestPyPath, "utf8");
 const digestCronRaw = fs.readFileSync(digestCronPath, "utf8");
 
+// 3d. Validate StarCraft Command Center HUD (command/) parity & schema
+const commandJsonRaw = fs.readFileSync(commandJsonPath, "utf8");
+const commandJsRaw = fs.readFileSync(commandJsPath, "utf8");
+const commandHtml = fs.readFileSync(commandHtmlPath, "utf8");
+const commandData = JSON.parse(commandJsonRaw);
+const commandPrefix = "window.COMMAND_TACTICAL_OPS = ";
+assert.ok(commandJsRaw.startsWith(commandPrefix), "tactical_ops.js missing window.COMMAND_TACTICAL_OPS prefix");
+assert.deepEqual(JSON.parse(commandJsRaw.slice(commandPrefix.length).replace(/;\s*$/, "")), commandData);
+assert.ok(Array.isArray(commandData.pods) && commandData.pods.length === 6, "tactical_ops.json pods.length must === 6");
+assert.ok(Array.isArray(commandData.activeLoops) && commandData.activeLoops.length >= 4, "tactical_ops.json activeLoops.length must be >= 4");
+assert.ok(Array.isArray(commandData.recommendations) && commandData.recommendations.length >= 4, "tactical_ops.json recommendations.length must be >= 4");
+for (const reqCmdId of [
+  'id="hud-resource-bar"',
+  'id="tactical-minimap"',
+  'id="adjutant-panel"',
+  'id="pods-grid"',
+  'id="active-loops-panel"',
+  'id="cos-recommendations"',
+  'id="command-card"',
+  'id="selected-pod-panel"',
+]) {
+  assert.ok(commandHtml.includes(reqCmdId), `command/index.html missing required element ${reqCmdId}`);
+}
+assert.ok(
+  !/Grab Holdings|PayPal Holdings|Appen Limited|daily_digest\.json|daily_digest\.js|HOLD \/ UNDER REVIEW/i.test(commandHtml + commandJsonRaw),
+  "command/ must not leak plaintext equity digest findings or legacy daily_digest.* references"
+);
+
 // 4. Validate root index.html Builder-Advisor integration cleanly preserves existing sections
 const rootHtml = fs.readFileSync(rootHtmlPath, "utf8");
 const navMatches = rootHtml.match(/href="executive-ops\/"/g) || [];
@@ -398,6 +432,7 @@ for (const requiredCopy of [
   "https://investing.calebli.com",
   "executive-ops/deck/",
   "executive-ops/#agents",
+  'href="command/"',
 ]) {
   assert.ok(rootHtml.includes(requiredCopy), `Root index.html missing expected Builder-Advisor token: ${requiredCopy}`);
 }
@@ -428,6 +463,7 @@ for (const reqId of [
   'id="public-workstreams-tbody"',
   "exports/muse-agent-layer-sep-nov-2026.pdf",
   "exports/muse-agent-layer-sep-nov-2026.pptx",
+  'href="../command/"',
 ]) {
   assert.ok(dashHtml.includes(reqId), `executive-ops/index.html missing required element ${reqId}`);
 }
@@ -480,6 +516,7 @@ const dashChecks = validateHtmlDomAndScripts(dashHtml, "executive-ops/index.html
 const rootChecks = validateHtmlDomAndScripts(rootHtml, "Personal-Website/index.html", 2);
 const deckChecks = validateHtmlDomAndScripts(deckHtml, "executive-ops/deck/index.html", 2);
 const digestChecks = validateHtmlDomAndScripts(digestHtml, "executive-ops/digest/index.html", 2);
+const commandChecks = validateHtmlDomAndScripts(commandHtml, "command/index.html", 2);
 const agentChecks = agentPages.map((ap) =>
   validateHtmlDomAndScripts(ap.text, `executive-ops/agents/${ap.slug}/index.html`, 2)
 );
@@ -488,12 +525,14 @@ const inlineScriptsChecked =
   rootChecks.scriptsChecked +
   deckChecks.scriptsChecked +
   digestChecks.scriptsChecked +
+  commandChecks.scriptsChecked +
   agentChecks.reduce((acc, c) => acc + c.scriptsChecked, 0);
 const referencedIds = [
   ...dashChecks.referencedIds,
   ...rootChecks.referencedIds,
   ...deckChecks.referencedIds,
   ...digestChecks.referencedIds,
+  ...commandChecks.referencedIds,
   ...agentChecks.flatMap((c) => c.referencedIds),
 ];
 
@@ -543,6 +582,9 @@ const allFiles = [
   })),
   { name: "executive-ops/data/protected_vault.json", text: vaultJsonRaw, publicOnly: false },
   { name: "executive-ops/data/protected_vault.js", text: vaultJsRaw, publicOnly: false },
+  { name: "command/index.html", text: commandHtml, publicOnly: true },
+  { name: "command/data/tactical_ops.json", text: commandJsonRaw, publicOnly: true },
+  { name: "command/data/tactical_ops.js", text: commandJsRaw, publicOnly: true },
   { name: "Personal-Website/index.html", text: rootHtml, publicOnly: true },
 ];
 
