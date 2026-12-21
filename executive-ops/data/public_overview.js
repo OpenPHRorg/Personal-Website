@@ -1,16 +1,16 @@
 window.EXEC_OPS_PUBLIC = {
-  "exportedAt": "2026-12-21T03:06:19+00:00",
+  "exportedAt": "2026-12-21T16:00:30+00:00",
   "kpis": {
     "activeWorkstreams": 6,
-    "verifiedCycles": 22,
-    "costEfficientSharePct": 97.2,
-    "frontierSharePct": 2.8,
+    "verifiedCycles": 26,
+    "costEfficientSharePct": 97.6,
+    "frontierSharePct": 2.4,
     "priorityTiers": 6,
     "independentVerificationPct": 100
   },
   "engineeringTotals": {
-    "totalCommits": 1887,
-    "commits30d": 139,
+    "totalCommits": 1893,
+    "commits30d": 144,
     "totalMergedPrs": 33,
     "totalVerifiedSprints": 28,
     "totalQaGates": 13,
@@ -18,22 +18,22 @@ window.EXEC_OPS_PUBLIC = {
     "roadmapTotal": 47
   },
   "tokenTelemetry": {
-    "totalTokens": 926907328,
-    "inputTokens": 91147289,
-    "cacheReadTokens": 828846603,
-    "outputTokens": 6913436,
-    "cacheHitPct": 90.1,
-    "cachedShareOfTotalPct": 89.4,
-    "freshInputShareOfTotalPct": 9.8,
+    "totalTokens": 948019019,
+    "inputTokens": 95310847,
+    "cacheReadTokens": 845652833,
+    "outputTokens": 7055339,
+    "cacheHitPct": 89.9,
+    "cachedShareOfTotalPct": 89.2,
+    "freshInputShareOfTotalPct": 10.1,
     "outputShareOfTotalPct": 0.7,
-    "publicSessions": 123,
-    "reasoningTurns": 5480,
+    "publicSessions": 141,
+    "reasoningTurns": 5703,
     "unitEconomics": {
       "preflightTokens": 0,
       "avgChiefOfStaffTokens": 32742,
-      "avgLeadTokens": 447095,
-      "avgBuilderTokens": 380366,
-      "avgVerifierTokens": 91664
+      "avgLeadTokens": 451292,
+      "avgBuilderTokens": 362506,
+      "avgVerifierTokens": 104085
     }
   },
   "workstreams": [
@@ -45,19 +45,19 @@ window.EXEC_OPS_PUBLIC = {
       "status": "Active",
       "summary": "Open-source clinical navigation, hospital price transparency, and patient-centered care guides.",
       "analytics": {
-        "commitsTotal": 590,
-        "commits30d": 32,
+        "commitsTotal": 594,
+        "commits30d": 36,
         "mergedPrs": 26,
         "verifiedSprints": 11,
         "qaGates": 5,
         "qaSummary": "Clinical, Pivot & SEO Gates",
         "roadmapDone": 11,
         "roadmapTotal": 11,
-        "tokensTotal": 709668516,
+        "tokensTotal": 714546548,
         "cacheHitPct": 90.9,
-        "sessions": 100,
-        "turns": 4451,
-        "tokenNote": "100 public sessions"
+        "sessions": 118,
+        "turns": 4639,
+        "tokenNote": "118 public sessions"
       }
     },
     {
@@ -92,7 +92,7 @@ window.EXEC_OPS_PUBLIC = {
       "summary": "Tracks late-stage private company valuation signals derived from quarterly institutional mutual fund marks.",
       "analytics": {
         "commitsTotal": 318,
-        "commits30d": 31,
+        "commits30d": 30,
         "mergedPrs": 1,
         "verifiedSprints": 3,
         "qaGates": 1,
@@ -160,18 +160,18 @@ window.EXEC_OPS_PUBLIC = {
       "status": "Active",
       "summary": "Central portfolio hub and governance showcase documenting repeatable, cost-disciplined AI operations.",
       "analytics": {
-        "commitsTotal": 107,
-        "commits30d": 37,
+        "commitsTotal": 109,
+        "commits30d": 39,
         "mergedPrs": 0,
         "verifiedSprints": 8,
         "qaGates": 3,
         "qaSummary": "Crypto, Redaction & Leak Gates",
         "roadmapDone": 8,
         "roadmapTotal": 11,
-        "tokensTotal": 199447327,
-        "cacheHitPct": 86.7,
+        "tokensTotal": 215680986,
+        "cacheHitPct": 86.2,
         "sessions": 14,
-        "turns": 830,
+        "turns": 865,
         "tokenNote": "Includes cross-portfolio AI Ops hub"
       }
     }

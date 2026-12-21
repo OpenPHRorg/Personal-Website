@@ -2,11 +2,11 @@
   "meta": {
     "commandTitle": "CHIEF OF STAFF // TACTICAL COMMAND HUD",
     "sector": "CALEBLI.COM \u2014 PORTFOLIO SECTOR",
-    "generatedAtUtc": "2026-12-21T03:06:37Z",
+    "generatedAtUtc": "2026-12-21T16:00:52Z",
     "dailyCycleCap": 2,
     "cyclesRemainingToday": 2,
     "activePodsCount": 6,
-    "totalVerifiedCycles": 22,
+    "totalVerifiedCycles": 26,
     "musePeriod": "Sep\u2013Nov 2026"
   },
   "pods": [
@@ -151,7 +151,7 @@
       "type": "ON-DEMAND",
       "status": "STANDBY",
       "schedule": "Cap: Max 2 Cycles / Day",
-      "costTier": "97.2% High-Speed \u2022 2.8% Frontier",
+      "costTier": "97.6% High-Speed \u2022 2.4% Frontier",
       "detail": "Zero-token preflight -> 1 frontier triage call -> bounded builder edits -> independent QA sign-off."
     },
     {
@@ -235,6 +235,42 @@
   ],
   "recentCycles": [
     {
+      "date": "2026-12-21",
+      "podId": "openphr",
+      "mode": "execute",
+      "outcome": "pass",
+      "frontierCalls": 0,
+      "highSpeedCalls": 2,
+      "verifierCalls": 1
+    },
+    {
+      "date": "2026-12-21",
+      "podId": "openphr",
+      "mode": "execute",
+      "outcome": "pass",
+      "frontierCalls": 0,
+      "highSpeedCalls": 3,
+      "verifierCalls": 2
+    },
+    {
+      "date": "2026-12-21",
+      "podId": "openphr",
+      "mode": "execute",
+      "outcome": "pass",
+      "frontierCalls": 0,
+      "highSpeedCalls": 3,
+      "verifierCalls": 2
+    },
+    {
+      "date": "2026-12-21",
+      "podId": "openphr",
+      "mode": "execute",
+      "outcome": "pass",
+      "frontierCalls": 0,
+      "highSpeedCalls": 3,
+      "verifierCalls": 2
+    },
+    {
       "date": "2026-12-20",
       "podId": "openphr",
       "mode": "execute",
@@ -284,42 +320,6 @@
       "podId": "openphr",
       "mode": "execute",
       "outcome": "fail",
-      "frontierCalls": 0,
-      "highSpeedCalls": 3,
-      "verifierCalls": 2
-    },
-    {
-      "date": "2026-12-05",
-      "podId": "openphr",
-      "mode": "execute",
-      "outcome": "pass",
-      "frontierCalls": 0,
-      "highSpeedCalls": 3,
-      "verifierCalls": 2
-    },
-    {
-      "date": "2026-12-05",
-      "podId": "openphr",
-      "mode": "execute",
-      "outcome": "fail",
-      "frontierCalls": 0,
-      "highSpeedCalls": 3,
-      "verifierCalls": 2
-    },
-    {
-      "date": "2026-12-05",
-      "podId": "openphr",
-      "mode": "execute",
-      "outcome": "pass",
-      "frontierCalls": 0,
-      "highSpeedCalls": 3,
-      "verifierCalls": 2
-    },
-    {
-      "date": "2026-12-05",
-      "podId": "openphr",
-      "mode": "execute",
-      "outcome": "pass",
       "frontierCalls": 0,
       "highSpeedCalls": 3,
       "verifierCalls": 2
